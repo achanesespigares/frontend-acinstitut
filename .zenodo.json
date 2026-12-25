@@ -1,0 +1,33 @@
+{
+  "title": "Mirar y ver · FrontEnd · cómo piensa una página",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "version": "0.1.0",
+  "language": "spa",
+  "access_right": "open",
+  "license": "cc-by-nc-nd-4.0",
+  "creators": [
+    {
+      "name": "Chanes Espigares, Antonio"
+    }
+  ],
+  "imprint_publisher": "AC Institut",
+  "description": "<p>Libro de FrontEnd para ver de qué cajas está hecha una página, quién decide su tamaño y qué las hace cambiar. Las tres primeras partes no piden saber programar, y hasta la última no hay que instalar nada. Las páginas de ejemplo funcionan de verdad dentro del libro. Dos rutas (base y a fondo). La parte VII, sobre herramientas, lleva su fecha: esta versión la guarda como estaba el día de su publicación, y la de la web se sigue revisando.</p><p>Son 27 capítulos. Se lee en <a href=\"https://frontend.antonychanes.com\">frontend.antonychanes.com</a>. Esta copia guarda el texto, los visualizadores, los datos y los programas con los que se construye. Forma parte de la colección «Mirar y ver», de AC Institut.</p><p>Lo que no es del autor conserva sus condiciones: las páginas de ejemplo de los capítulos 25 y 26 llevan dentro React, Vue, Svelte y Astro (licencia MIT, con su texto en paginas/LICENCIAS-DE-TERCEROS.txt).</p>",
+  "keywords": [
+    "HTML",
+    "CSS",
+    "FrontEnd",
+    "JavaScript",
+    "accesibilidad",
+    "diseño web",
+    "educación",
+    "visualización",
+    "Jupyter Book"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://frontend.antonychanes.com",
+      "relation": "isSourceOf"
+    }
+  ]
+}

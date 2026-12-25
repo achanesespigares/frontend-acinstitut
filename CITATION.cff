@@ -5,6 +5,20 @@ type: software
 authors:
   - family-names: "Chanes Espigares"
     given-names: "Antonio"
+version: 0.1.0
+date-released: 2026-12-25
 license: CC-BY-NC-ND-4.0
+url: "https://frontend.antonychanes.com"
 repository-code: "https://github.com/achanesespigares/frontend-acinstitut"
-keywords: ["HTML", "CSS", "FrontEnd", "accesibilidad", "diseño web", "educación", "Jupyter Book"]
+keywords: ["HTML", "CSS", "FrontEnd", "JavaScript", "accesibilidad", "diseño web", "educación", "visualización", "Jupyter Book"]
+preferred-citation:
+  type: book
+  title: "Mirar y ver · FrontEnd · cómo piensa una página"
+  authors:
+    - family-names: "Chanes Espigares"
+      given-names: "Antonio"
+  publisher:
+    name: "AC Institut"
+  year: 2026
+  version: 0.1.0
+  url: "https://frontend.antonychanes.com"
