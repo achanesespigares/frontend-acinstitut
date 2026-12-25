@@ -35,11 +35,11 @@ Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 
 **Parte IV · Que responda**
 
-14. Evento, estado, pintar
-15. Lo que ya sabe hacer solo
-16. Traer datos
-17. Que se mueva
-18. De un cambio a un píxel (A fondo)
+14. [Evento, estado, pintar](capitulos/14-estado.md)
+15. [Lo que ya sabe hacer solo](capitulos/15-solo.md)
+16. [Traer datos](capitulos/16-datos.md)
+17. [Que se mueva](capitulos/17-mover.md)
+18. [De un cambio a un píxel](capitulos/18-pixel.md) (A fondo)
 
 **Parte V · Que le sirva a todo el mundo**
 

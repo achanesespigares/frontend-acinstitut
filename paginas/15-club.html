@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Peón de Papel</title>
+  <style>
+    body {
+      max-width: 45rem;
+      margin-inline: auto;
+      padding: 1rem;
+      color: #222;
+      background: #fff;
+      font: 1rem/1.5 Georgia, "Times New Roman", serif;
+    }
+    h1, a { color: #7A1F36; }
+    button { font: inherit; min-height: 44px; padding: 0 1rem; }
+    dialog { border: 2px solid #7A1F36; }
+  </style>
+</head>
+<body>
+  <h1>El Peón de Papel</h1>
+
+  <button commandfor="ficha" command="show-modal">Apúntate al torneo</button>
+  <p id="aviso" role="status"></p>
+
+  <dialog id="ficha" aria-labelledby="titulo">
+    <form method="dialog">
+      <h2 id="titulo">Torneo de invierno</h2>
+      <p><label>Tu nombre <input name="nombre" required></label></p>
+      <button value="si">Apuntarme</button>
+      <button value="no" formnovalidate>Ahora no</button>
+    </form>
+  </dialog>
+
+  <h2>Dudas</h2>
+  <details name="dudas">
+    <summary>¿Hay que traer tablero?</summary>
+    <p>No. El club tiene doce.</p>
+  </details>
+  <details name="dudas">
+    <summary>¿Desde qué edad?</summary>
+    <p>Desde los seis años.</p>
+  </details>
+
+  <script>
+    const ficha = document.querySelector("#ficha");
+    const aviso = document.querySelector("#aviso");
+    ficha.addEventListener("close", () => {
+      aviso.textContent = ficha.returnValue === "si" ? "Apuntado. ¡Nos vemos en enero!" : "";
+    });
+  </script>
+</body>
+</html>

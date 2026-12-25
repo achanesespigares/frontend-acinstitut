@@ -2,6 +2,7 @@
 // Nada está dibujado: el trozo de página se monta con ese HTML y ese CSS, aislado del resto, y las medidas las da el navegador de quien lee.
 // Con «marco», la página va en un marco propio, con su barra y su html (para rem, fixed, sticky y popover). Con «ve» se enseña ese texto en vez del CSS.
 // Con «pantalla» (el nombre de un mando), el marco tiene de verdad ese ancho y se enseña encogido: sus @media responden como en esa ventana. «vidrio» fija cuánto mide en la página, como un móvil, y «anchos» traduce el valor del mando a píxeles. Con «rehaz» se vuelve a montar el HTML en cada cambio.
+// Con «js», el marco ejecuta ese programa de verdad (y antes el de «antes», que no se enseña), y vuelve a empezar al cambiar un mando. «recarga» hace lo mismo sin programa. «liso» no resalta lo que cambian los mandos.
 // En el capítulo: html, css (con huecos {nombre}), base (colores y letra, que no se enseñan), mandos, capas (qué caja se pinta por capas) y lee (qué se cuenta).
 const ESTILOS = `
 .vv{ --acento:#7A1F36; --suave:#F6F0EE; --oscuro:#5A1628; --verde:#0b6b62; --banda:#6B6B6B; --fila:#D4D4D4; --fondo:#F4F4F4; --sub:#333; --tinta:#111;
@@ -167,23 +168,82 @@ export const LEE = {
     const l = +v.lado, h = +v.hueco, c = R.querySelector(".dedo"), r = c.offsetWidth / 2, cx = c.offsetLeft + r, cy = c.offsetTop + r, n = [...R.querySelectorAll(".boton")].filter(b => { const x = Math.max(b.offsetLeft, Math.min(cx, b.offsetLeft + b.offsetWidth)), y = Math.max(b.offsetTop, Math.min(cy, b.offsetTop + b.offsetHeight)); return (x - cx) ** 2 + (y - cy) ** 2 < r * r - .01; }).length;
     return "El dedo toca **" + (n === 1 ? "un botón" : n + " botones") + "**. " + (l >= 44 ? "Con 44 o más, cumplen también la recomendación exigente." : l >= 24 ? "Con 24 o más, cumplen el mínimo de la norma." : l + h >= 24 ? "Miden menos de 24, pero están lo bastante separados: la norma lo admite." : "Miden menos de 24 y están pegados: **no cumplen** la norma.");
   },
+  filtro(R, v, i) {
+    const n = [...R.querySelectorAll("li")].filter(x => !x.hidden).length, d = i.vale("dia");
+    return "El estado: `dia` vale **«" + d + "»**. Se ven " + n + (n === 1 ? " clase." : " clases.") + (i.ev ? " Has pulsado, y `pinta()` ha tocado **" + i.tocadas.size + "** piezas." : " Todavía no has pulsado nada.");
+  },
+  verdad(R, v, i) {
+    const a = R.querySelector("#arriba").textContent, b = R.querySelector("#abajo").textContent;
+    return "Arriba pone **" + a + "** y abajo, **" + b + "**. " + (a !== b ? "La página **se contradice**. ¿Cuántos hay de verdad? No hay manera de saberlo." : v.modo.includes("pinta") ? "El estado dice " + i.vale("apuntados") + ". Los dos salen de ahí, y no pueden discrepar." : i.ev ? "De momento, de acuerdo." : "Pulsa los dos botones unas cuantas veces.");
+  },
+  oido(R, v, i) {
+    const n = R.querySelectorAll("li").length, q = i.ev && /Quitar/.test(i.ev.texto);
+    return "Hay " + n + (n === 1 ? " clase. " : " clases. ") + (!i.ev ? "Añade una, y después quítala." : q && !i.tocadas.size ? "Has pulsado «Quitar» y no ha pasado nada: **nadie escucha ese botón**. Nació después." : q ? "El clic ha llegado, y la clase se ha ido." : "Ahora quita la nueva.");
+  },
+  foco(R, v, i) {
+    const t = i.vale("texto"); if (i.teclea) i.perdida = R.activeElement === R.body || !R.activeElement; const d = i.perdida;
+    return !i.ev ? "Escribe tu nombre, a velocidad normal." : "El estado: `texto` vale «" + t + "». " + (d ? "Pero la casilla en la que escribías **ya no existe**: hay otra en su sitio, y el cursor se ha perdido." : "La casilla es la de siempre, y puedes seguir.");
+  },
+  dudas(R, v, i) {
+    const n = R.querySelectorAll("details[open]").length;
+    return (n ? (n === 1 ? "Hay **una** abierta." : "Hay **" + n + "** abiertas.") : "Todas cerradas.") + (v.nombre ? " Comparten nombre: al abrir una, se cierra la otra." : " Cada una va por su cuenta.") + " Prueba también con el tabulador y la barra espaciadora.";
+  },
+  ventana(R, v, i) {
+    const f = R.querySelector("#ficha"), o = f.localName === "dialog" ? f.open : !f.hidden, d = R.querySelector("#detras").getBoundingClientRect(), x = R.elementFromPoint(d.left + d.width / 2, d.top + d.height / 2);
+    if (!o) return i.ev ? (/Escape/.test(i.ev.tecla) ? "Escape la ha cerrado, y el teclado ha vuelto **al botón que la abrió**." : "Cerrada.") : "Ábrela y prueba tres cosas: la tecla Escape, el tabulador y el botón de detrás.";
+    return "Abierta. El teclado está **" + (f.contains(R.activeElement) ? "dentro" : "fuera, en la página") + "**. Lo de detrás " + (x && x.id === "detras" ? "**se puede pulsar**" : "**no se puede pulsar**") + "." + (i.ev && /Escape/.test(i.ev.tecla) ? " Has pulsado Escape, y **no se entera**." : "");
+  },
+  trae(R, v, i) {
+    const z = R.querySelector("#zona").innerText.trim().replace(/\s+/g, " "), callada = !v.modo.includes("estado");
+    if (!i.ev) return "Pulsa «Ver las clases» y fíjate en qué te dice mientras esperas.";
+    if (!callada) return "La página dice: **«" + z + "»**. En ningún momento se queda callada.";
+    if (z) return "Han llegado. Hasta ese momento, la página **no ha dicho nada**.";
+    if (performance.now() - i.ev.t < v.tarda + 60) return "Has pulsado, y la página **no dice nada**. ¿Se ha enterado?";
+    return { bien: "", vacia: "Ha llegado una lista **vacía**, y la página está en blanco. Parece rota, y no lo está.", 500: "El servidor ha contestado que ha fallado, y la página **se lo calla**.", red: "No ha llegado a salir de tu casa, y la página **se lo calla**." }[v.resp];
+  },
+  carrera(R, v, i) {
+    const m = i.vale("marcado"), c = i.vale("clases"), q = c && c.length && c[0].split(" · ")[0].toLowerCase();
+    return !m ? "Pulsa **Lunes** y, sin esperar, **Martes**. El lunes tarda dos segundos; el martes, un instante." : !q ? "Has pedido el **" + m + "**. Aún no ha llegado nada." : q === m ? "Marcado, el **" + m + "**. Y en la lista, las clases del **" + q + "**. Cuadra… de momento." : "Marcado, el **" + m + "**. En la lista, las clases del **" + q + "**. La página **miente**.";
+  },
+  salto(R, v) {
+    const t = +v.t;
+    return t === 0 ? "**Salta.** Estaba en un sitio y está en otro: el ojo tiene que volver a buscarla." : t < 100 ? t + " milésimas: casi no da tiempo a verlo." : t <= 500 ? t + " milésimas. Se sigue con la vista, y no hace esperar." : t + " milésimas. La primera vez tiene gracia. A la décima, **estás esperando**.";
+  },
+  quitada(R, v, i) {
+    const n = R.querySelectorAll("li").length, q = i.vale("ida");
+    return !q ? "Mira la lista, sin fijarte en ninguna, y pulsa «Quitar una»." : "Quedan " + n + ". Se ha ido la del **" + q + "**. " + (v.modo.includes("start") ? "Las demás se han movido a su sitio nuevo **delante de ti**." : "¿Has visto cuál era, o has tenido que repasarlas?");
+  },
+  entra(R, v, i) {
+    const x = R.querySelector("#aviso"), a = x.matches(":popover-open"); if (i.ev && i.ev !== i.antes) { i.antes = i.ev; i.anda = x.getAnimations().length > 0; }
+    return !i.ev ? "Ábrelo y ciérralo un par de veces." : (a ? "Abierto. " : "Cerrado. ") + (!v.regla.includes("starting") ? "De golpe, al entrar y al salir." : a ? "Ha entrado poco a poco, **desde lo que dice** `@starting-style`." : i.anda ? "Tu navegador ha **esperado** a que acabe de irse antes de quitarlo." : "Tu navegador lo ha quitado **de golpe**: todavía no sabe esperar a que se vaya.");
+  },
 };
 const MEMO = new Map();
 function render({ model, el }) {
-  const raiz = location.pathname.includes("/capitulos/") ? location.origin + location.pathname.split("/capitulos/")[0] + "/paginas/" : new URL("paginas/", document.baseURI).href, g = k => (k === "html" ? model.get(k).replaceAll("{paginas}", raiz) : model.get(k)), T = g("titulo"), M = g("mandos") || [], V = MEMO.get(T + g("lee") + g("css")) || Object.fromEntries(M.map(m => [m.nombre, m.valor])); MEMO.set(T + g("lee") + g("css"), V);
+  const raiz = location.pathname.includes("/capitulos/") ? location.origin + location.pathname.split("/capitulos/")[0] + "/paginas/" : new URL("paginas/", document.baseURI).href, g = k => (k === "html" ? model.get(k).replaceAll("{paginas}", raiz) : model.get(k)), T = g("titulo"), M = g("mandos") || [], CLAVE = T + g("etiqueta") + g("lee"), V = MEMO.get(CLAVE) || Object.fromEntries(M.map(m => [m.nombre, m.valor])); MEMO.set(CLAVE, V);
   el.innerHTML = "<style>" + ESTILOS + '</style><div class="vv"><div class="vv-cab"><span class="vv-tit"></span><span class="vv-etq"></span></div><p class="vv-idea"></p><div class="vv-man">' + M.map((m, i) => m.opciones
     ? '<div class="vv-ops" role="group" data-i="' + i + '">' + m.opciones.map(o => '<button type="button" data-v="' + esc(o[0]) + '">' + esc(o[1]) + "</button>").join("") + "</div>"
     : '<label class="vv-des">' + esc(m.texto) + ': <b></b><input type="range" data-i="' + i + '" min="' + m.min + '" max="' + m.max + '" step="' + (m.paso || 1) + '"></label>').join("") + '</div><div class="vv-dos' + (g("ancho") ? " apila" : "") + '"><pre class="vv-cod"></pre><div class="vv-esc"><div class="vv-caj"></div></div></div>' + (g("capas") ? '<ul class="vv-ley">' + Object.entries(TONO).map(([k, t]) => '<li><i style="background:' + t + '"></i><span data-k="' + k + '"></span></li>').join("") + "</ul>" : "") + '<p class="vv-narr" aria-live="polite"></p></div>';
   const q = s => el.querySelector(s), E = q(".vv-esc"), C = q(".vv-caj"), L = g("lienzo");
   q(".vv-tit").textContent = T; q(".vv-etq").textContent = g("etiqueta") || ""; q(".vv-idea").innerHTML = md(g("idea") || "");
-  const pon = (t, f) => t.replace(/\{(\w+)\}/g, (x, k) => (k in V ? f(V[k]) : x)), cuenta = M.find(m => m.cuenta), ve = g("ve") || g("css"), letra = "font:16px/1.4 Arimo,'Liberation Sans',Arial,sans-serif;color:#111;";
-  let R, css, H, todos = [];
+  const pon = (t, f) => t.replace(/\{(\w+)\}/g, (x, k) => (k in V ? f(V[k]) : x)), cuenta = M.find(m => m.cuenta), PROG = g("js"), RECARGA = PROG || g("recarga"), CSS = g("css") || "", ve = g("ve") || PROG || CSS, letra = "font:16px/1.4 Arimo,'Liberation Sans',Arial,sans-serif;color:#111;";
+  let R, css, H, carga, todos = [];
   const lista = x => { R = x; css = R.querySelectorAll("style")[1]; H = R.querySelector(".hoja"); todos = cuenta ? [...H.querySelectorAll(cuenta.cuenta)] : []; };
   const cuerpo = (raiz, hoja) => "<style>" + raiz + ".hoja{" + hoja + "}" + (g("base") || "") + "</style><style></style>";
+  if (PROG) q(".vv").append(q(".vv-cod"));   // con programa, primero la página y lo que se cuenta; el código, después
   if (g("marco")) {
-    const f = document.createElement("iframe"); f.title = T; f.style.height = g("marco") + "px"; C.append(f);
-    f.onload = () => { lista(f.contentDocument); f.contentWindow.addEventListener("scroll", cuenta_, { passive: true }); f.contentWindow.addEventListener("resize", cuenta_); pinta(); };
-    f.srcdoc = '<!doctype html><html lang="es"><head>' + cuerpo("body{margin:0;" + letra + "}", "") + '</head><body><div class="hoja">' + g("html") + "</div></body></html>";
+    carga = () => { H = null; const f = document.createElement("iframe"); f.title = T; f.style.height = g("marco") + "px";
+    f.onload = () => {
+      lista(f.contentDocument); const w = f.contentWindow; w.addEventListener("scroll", cuenta_, { passive: true }); w.addEventListener("resize", cuenta_);
+      if (RECARGA) {
+        R.addEventListener("pointerdown", () => w.focus(), true);   // si no, Firefox no le da el teclado a un marco nuevo
+        I.ev = null; I.tocadas = new Set(); I.teclea = I.perdida = false; I.vale = x => { try { return w.eval(x); } catch (e) { return undefined; } };
+        new w.MutationObserver(l => { l.forEach(m => I.tocadas.add(m.target)); cuenta_(); }).observe(R.body, { subtree: true, childList: true, attributes: true, characterData: true });
+        for (const t of ["click", "input", "keydown"]) R.addEventListener(t, e => { I.ev = { tipo: t, texto: e.target.textContent || "", tecla: e.key || "", t: performance.now() }; I.teclea = t === "input"; I.tocadas = new Set(); for (const d of [30, 700, 1600, 2600, 3200, 4200]) setTimeout(() => f.isConnected && H && cuenta_(), d); }, true);
+      }
+      pinta();
+    };
+    f.srcdoc = '<!doctype html><html lang="es"><head>' + cuerpo("body{margin:0;" + letra + "}", "") + '</head><body><div class="hoja">' + pon(g("html"), v => v) + "</div>" + (PROG ? "<script>" + pon(g("antes") || "", v => v) + "</" + "script><script>" + pon(PROG, v => v) + "</" + "script>" : "") + "</body></html>"; C.replaceChildren(f); }; carga();
   } else {
     const o = C.attachShadow({ mode: "open" });
     o.innerHTML = cuerpo(":host{all:initial;display:block}", "position:relative;" + letra + (L ? "width:" + L + "px;transform-origin:0 0;" : "")) + '<div class="hoja">' + g("html") + "</div>"; lista(o);
@@ -204,7 +264,7 @@ function render({ model, el }) {
   }
   function pinta() {
     M.forEach((m, i) => { if (m.opciones) el.querySelectorAll('.vv-ops[data-i="' + i + '"] button').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === String(V[m.nombre]))); else { const x = q('input[data-i="' + i + '"]'); x.value = V[m.nombre]; x.previousElementSibling.textContent = String(V[m.nombre]).replace(".", ",") + (m.unidad || ""); } });
-    if (H) css.textContent = pon(g("css"), v => v); q(".vv-cod").innerHTML = ve.split(/(\{\w+\})/).map(s => { const k = s.slice(1, -1); return /^\{\w+\}$/.test(s) && k in V ? V[k] === "" ? "" : "<mark>" + esc(V[k]) + "</mark>" : esc(s); }).join("");
+    if (H) css.textContent = pon(CSS, v => v); q(".vv-cod").innerHTML = ve.split(/(\{\w+\})/).map(s => { const k = s.slice(1, -1); return /^\{\w+\}$/.test(s) && k in V ? V[k] === "" ? "" : g("liso") ? esc(V[k]) : "<mark>" + esc(V[k]) + "</mark>" : esc(s); }).join("");
     if (P) pantalla();
     if (!H) return;
     if (g("rehaz")) { H.innerHTML = ""; void H.offsetWidth; H.innerHTML = g("html"); H.querySelectorAll("img").forEach(m => { m.onload = cuenta_; }); }
@@ -212,8 +272,8 @@ function render({ model, el }) {
     if (L) { const p = E.clientWidth - 28, k = Math.min(1, p / L); H.style.transform = k < 1 ? "scale(" + k + ")" : ""; C.style.width = L * k + "px"; C.style.margin = "0 auto"; C.style.height = H.offsetHeight * k + "px"; }
     if (g("capas")) capas(); cuenta_();
   }
-  el.querySelectorAll("input").forEach(x => x.oninput = () => { V[M[x.dataset.i].nombre] = +x.value; pinta(); });
-  el.querySelectorAll(".vv-ops button").forEach(b => b.onclick = () => { V[M[b.parentElement.dataset.i].nombre] = b.dataset.v; pinta(); });
+  el.querySelectorAll("input").forEach(x => x.oninput = () => { V[M[x.dataset.i].nombre] = +x.value; if (RECARGA) carga(); pinta(); });
+  el.querySelectorAll(".vv-ops button").forEach(b => b.onclick = () => { V[M[b.parentElement.dataset.i].nombre] = b.dataset.v; if (RECARGA) carga(); pinta(); });
   let w = 0; const o = new ResizeObserver(() => { if (E.clientWidth !== w) { w = E.clientWidth; if (w) pinta(); } }); o.observe(E); pinta(); if (document.fonts) document.fonts.ready.then(() => E.isConnected && pinta());
   return () => o.disconnect();
 }

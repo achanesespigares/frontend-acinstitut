@@ -1,0 +1,401 @@
+== chromium 159.0.8154.112
+bien 760 · filtro, al empezar: «El estado: dia vale «todas». Se ven 5 clases. Todavía no has pulsado nada.» → True 
+bien 760 · miércoles: «El estado: dia vale «miercoles». Se ven 1 clase. Has pulsado, y pinta() ha tocado 7 piezas.» → True 
+bien 760 · lunes: «El estado: dia vale «lunes». Se ven 2 clases. Has pulsado, y pinta() ha tocado 8 piezas.» → True 
+bien 760 · lo que se ve: apuntar: «Arriba pone 3 y abajo, 3. De momento, de acuerdo.» → True 
+bien 760 · lo que se ve: borrar: «Arriba pone 2 y abajo, 3. La página se contradice. ¿Cuántos hay de verdad? No hay manera de saberlo.» → True 
+bien 760 · lo que se sabe: «Arriba pone 1 y abajo, 1. El estado dice 1. Los dos salen de ahí, y no pueden discrepar.» → True 
+bien 760 · nadie escucha: «Hay 3 clases. Has pulsado «Quitar» y no ha pasado nada: nadie escucha ese botón. Nació después.» → True 
+bien 760 · los de antes sí: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 760 · un oído en la lista: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 760 · tirándolo: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 760 · solo ha entrado una letra: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 760 · tocando lo justo: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 760 · y sigue: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 760 · sin nombre: «Hay 2 abiertas. Cada una va por su cuenta. Prueba también con el tabulador y la barra espaciadora.» → True 
+bien 760 · con nombre: «Hay una abierta. Comparten nombre: al abrir una, se cierra la otra. Prueba también con el tabulador y la barra espaciado» → True 
+bien 760 · a mano: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar.» → True 
+bien 760 · a mano, Escape: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar. Has pulsado Escape, y no se entera.» → True 
+bien 760 · dialog: «Abierta. El teclado está dentro. Lo de detrás no se puede pulsar.» → True 
+bien 760 · dialog, Escape: «Escape la ha cerrado, y el teclado ha vuelto al botón que la abrió.» → True 
+bien y el teclado vuelve al botón → True 
+bien 760 · solo bien: esperando: «Has pulsado, y la página no dice nada. ¿Se ha enterado?» → True 
+bien 760 · solo bien: llegan: «Han llegado. Hasta ese momento, la página no ha dicho nada.» → True 
+bien 760 · solo bien, caso 3: «Ha llegado una lista vacía, y la página está en blanco. Parece rota, y no lo está.» → True 
+bien 760 · solo bien, caso 4: «El servidor ha contestado que ha fallado, y la página se lo calla.» → True 
+bien 760 · solo bien, caso 5: «No ha llegado a salir de tu casa, y la página se lo calla.» → True 
+bien 760 · los cuatro, caso 2: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 2: «La página dice: «Lunes: iniciación Miércoles: finales de torre». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 3: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 3: «La página dice: «Esta semana no hay clases.». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 4: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 4: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 5: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 5: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 760 · con 4000 se cansa a los 3000: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 760 · carrera, al medio segundo: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien 760 · carrera, al final: «Marcado, el martes. En la lista, las clases del lunes. La página miente.» → True 
+bien 760 · cancelando: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien la ficha va de camino → 1 
+bien 760 · 1000: «1000 milésimas. La primera vez tiene gracia. A la décima, estás esperando.» → True 
+bien 760 · 0: «Salta. Estaba en un sitio y está en otro: el ojo tiene que volver a buscarla.» → True 
+bien 760 · 50: «50 milésimas: casi no da tiempo a verlo.» → True 
+bien 760 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
+bien 760 · quitar, de golpe: «Quedan 6. Se ha ido la del viernes. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
+bien y es la que dice → False 
+bien 760 · quitar, con camino: «Quedan 6. Se ha ido la del viernes. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien y es la que dice → False 
+bien sin reglas, ninguna animación → 0 
+bien con ellas, entra animado → True 
+bien y sale animado, solo en Chrome (overlay) → [True, 'block'] 
+bien 760 · y lo cuenta: «Cerrado. Tu navegador ha esperado a que acabe de irse antes de quitarlo.» → True 
+bien hasta que se va → none 
+bien 760 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 105 veces más, y con 147 ms se pierden 8 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 603 ms. Por encima de 500 parece roto.» → True 
+bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 15 ms. Por debajo de 200 se nota inmediat» → True 
+bien y acaba → Calculado. 
+bien 330 · filtro, al empezar: «El estado: dia vale «todas». Se ven 5 clases. Todavía no has pulsado nada.» → True 
+bien 330 · miércoles: «El estado: dia vale «miercoles». Se ven 1 clase. Has pulsado, y pinta() ha tocado 7 piezas.» → True 
+bien 330 · lunes: «El estado: dia vale «lunes». Se ven 2 clases. Has pulsado, y pinta() ha tocado 8 piezas.» → True 
+bien 330 · lo que se ve: apuntar: «Arriba pone 3 y abajo, 3. De momento, de acuerdo.» → True 
+bien 330 · lo que se ve: borrar: «Arriba pone 2 y abajo, 3. La página se contradice. ¿Cuántos hay de verdad? No hay manera de saberlo.» → True 
+bien 330 · lo que se sabe: «Arriba pone 1 y abajo, 1. El estado dice 1. Los dos salen de ahí, y no pueden discrepar.» → True 
+bien 330 · nadie escucha: «Hay 3 clases. Has pulsado «Quitar» y no ha pasado nada: nadie escucha ese botón. Nació después.» → True 
+bien 330 · los de antes sí: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 330 · un oído en la lista: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 330 · tirándolo: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 330 · solo ha entrado una letra: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 330 · tocando lo justo: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 330 · y sigue: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 330 · sin nombre: «Hay 2 abiertas. Cada una va por su cuenta. Prueba también con el tabulador y la barra espaciadora.» → True 
+bien 330 · con nombre: «Hay una abierta. Comparten nombre: al abrir una, se cierra la otra. Prueba también con el tabulador y la barra espaciado» → True 
+bien 330 · a mano: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar.» → True 
+bien 330 · a mano, Escape: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar. Has pulsado Escape, y no se entera.» → True 
+bien 330 · dialog: «Abierta. El teclado está dentro. Lo de detrás no se puede pulsar.» → True 
+bien 330 · dialog, Escape: «Escape la ha cerrado, y el teclado ha vuelto al botón que la abrió.» → True 
+bien y el teclado vuelve al botón → True 
+bien 330 · solo bien: esperando: «Has pulsado, y la página no dice nada. ¿Se ha enterado?» → True 
+bien 330 · solo bien: llegan: «Han llegado. Hasta ese momento, la página no ha dicho nada.» → True 
+bien 330 · solo bien, caso 3: «Ha llegado una lista vacía, y la página está en blanco. Parece rota, y no lo está.» → True 
+bien 330 · solo bien, caso 4: «El servidor ha contestado que ha fallado, y la página se lo calla.» → True 
+bien 330 · solo bien, caso 5: «No ha llegado a salir de tu casa, y la página se lo calla.» → True 
+bien 330 · los cuatro, caso 2: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 2: «La página dice: «Lunes: iniciación Miércoles: finales de torre». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 3: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 3: «La página dice: «Esta semana no hay clases.». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 4: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 4: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 5: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 5: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 330 · con 4000 se cansa a los 3000: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 330 · carrera, al medio segundo: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien 330 · carrera, al final: «Marcado, el martes. En la lista, las clases del lunes. La página miente.» → True 
+bien 330 · cancelando: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien la ficha va de camino → 1 
+bien 330 · 1000: «1000 milésimas. La primera vez tiene gracia. A la décima, estás esperando.» → True 
+bien 330 · 0: «Salta. Estaba en un sitio y está en otro: el ojo tiene que volver a buscarla.» → True 
+bien 330 · 50: «50 milésimas: casi no da tiempo a verlo.» → True 
+bien 330 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
+bien 330 · quitar, de golpe: «Quedan 6. Se ha ido la del lunes. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
+bien y es la que dice → False 
+bien 330 · quitar, con camino: «Quedan 6. Se ha ido la del miércoles. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien y es la que dice → False 
+bien sin reglas, ninguna animación → 0 
+bien con ellas, entra animado → True 
+bien y sale animado, solo en Chrome (overlay) → [True, 'block'] 
+bien 330 · y lo cuenta: «Cerrado. Tu navegador ha esperado a que acabe de irse antes de quitarlo.» → True 
+bien hasta que se va → none 
+bien 330 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 111 veces más, y con 167 ms se pierden 9 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 602 ms. Por encima de 500 parece roto.» → True 
+bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 14 ms. Por debajo de 200 se nota inmediat» → True 
+bien y acaba → Calculado. 
+bien mismo resultado, y más caro mezclado → [True, True] 
+bien página 14 → [5, 1, 5] 
+bien ej. 5: contar sin otra variable → 5 
+bien página 14 sin programa: se ven todas → 5 
+bien página 15: sin nombre no deja → True 
+bien con nombre e Intro → Apuntado. ¡Nos vemos en enero! 
+bien ahora no →  
+bien Escape: cerrada → False 
+bien página 16 → 4 
+bien con un 500 → True 
+bien probar otra vez → 4 
+bien vacío → Esta semana no hay clases. 
+bien con doble clic, el cuarto estado → True 
+bien ej. 2: un 404 no salta → [False, 404] 
+bien página 17, movimiento no-preference → 2 
+bien página 17, movimiento reduce → 2 
+bien ej. 3 del 14 → True 
+bien fps y milésimas → [16.7, 5] 
+bien ej. 6 del 17 → 0.75 
+bien ease-out lleva más de la mitad a mitad de tiempo; ease-in, menos → [True, False] 
+bien lo que se da por presente → [True, True, True, True, True, True] 
+bien sin errores sueltos → [] 
+== firefox 155.0
+bien 760 · filtro, al empezar: «El estado: dia vale «todas». Se ven 5 clases. Todavía no has pulsado nada.» → True 
+bien 760 · miércoles: «El estado: dia vale «miercoles». Se ven 1 clase. Has pulsado, y pinta() ha tocado 7 piezas.» → True 
+bien 760 · lunes: «El estado: dia vale «lunes». Se ven 2 clases. Has pulsado, y pinta() ha tocado 8 piezas.» → True 
+bien 760 · lo que se ve: apuntar: «Arriba pone 3 y abajo, 3. De momento, de acuerdo.» → True 
+bien 760 · lo que se ve: borrar: «Arriba pone 2 y abajo, 3. La página se contradice. ¿Cuántos hay de verdad? No hay manera de saberlo.» → True 
+bien 760 · lo que se sabe: «Arriba pone 1 y abajo, 1. El estado dice 1. Los dos salen de ahí, y no pueden discrepar.» → True 
+bien 760 · nadie escucha: «Hay 3 clases. Has pulsado «Quitar» y no ha pasado nada: nadie escucha ese botón. Nació después.» → True 
+bien 760 · los de antes sí: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 760 · un oído en la lista: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 760 · tirándolo: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 760 · solo ha entrado una letra: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 760 · tocando lo justo: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 760 · y sigue: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 760 · sin nombre: «Hay 2 abiertas. Cada una va por su cuenta. Prueba también con el tabulador y la barra espaciadora.» → True 
+bien 760 · con nombre: «Hay una abierta. Comparten nombre: al abrir una, se cierra la otra. Prueba también con el tabulador y la barra espaciado» → True 
+bien 760 · a mano: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar.» → True 
+bien 760 · a mano, Escape: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar. Has pulsado Escape, y no se entera.» → True 
+bien 760 · dialog: «Abierta. El teclado está dentro. Lo de detrás no se puede pulsar.» → True 
+bien 760 · dialog, Escape: «Escape la ha cerrado, y el teclado ha vuelto al botón que la abrió.» → True 
+bien y el teclado vuelve al botón → True 
+bien 760 · solo bien: esperando: «Has pulsado, y la página no dice nada. ¿Se ha enterado?» → True 
+bien 760 · solo bien: llegan: «Han llegado. Hasta ese momento, la página no ha dicho nada.» → True 
+bien 760 · solo bien, caso 3: «Ha llegado una lista vacía, y la página está en blanco. Parece rota, y no lo está.» → True 
+bien 760 · solo bien, caso 4: «El servidor ha contestado que ha fallado, y la página se lo calla.» → True 
+bien 760 · solo bien, caso 5: «No ha llegado a salir de tu casa, y la página se lo calla.» → True 
+bien 760 · los cuatro, caso 2: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 2: «La página dice: «Lunes: iniciación Miércoles: finales de torre». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 3: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 3: «La página dice: «Esta semana no hay clases.». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 4: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 4: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 5: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 5: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 760 · con 4000 se cansa a los 3000: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 760 · carrera, al medio segundo: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien 760 · carrera, al final: «Marcado, el martes. En la lista, las clases del lunes. La página miente.» → True 
+bien 760 · cancelando: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien la ficha va de camino → 1 
+bien 760 · 1000: «1000 milésimas. La primera vez tiene gracia. A la décima, estás esperando.» → True 
+bien 760 · 0: «Salta. Estaba en un sitio y está en otro: el ojo tiene que volver a buscarla.» → True 
+bien 760 · 50: «50 milésimas: casi no da tiempo a verlo.» → True 
+bien 760 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
+bien 760 · quitar, de golpe: «Quedan 6. Se ha ido la del viernes. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
+bien y es la que dice → False 
+bien 760 · quitar, con camino: «Quedan 6. Se ha ido la del sábado. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien y es la que dice → False 
+bien sin reglas, ninguna animación → 0 
+bien con ellas, entra animado → True 
+bien y sale animado, solo en Chrome (overlay) → [False, 'none'] 
+bien 760 · y lo cuenta: «Cerrado. Tu navegador lo ha quitado de golpe: todavía no sabe esperar a que se vaya.» → True 
+bien hasta que se va → none 
+bien 760 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 71 veces más, y con 212 ms se pierden 12 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 603 ms. Por encima de 500 parece roto.» → True 
+bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 2,0 ms. Por debajo de 200 se nota inmedia» → True 
+bien y acaba → Calculado. 
+bien 330 · filtro, al empezar: «El estado: dia vale «todas». Se ven 5 clases. Todavía no has pulsado nada.» → True 
+bien 330 · miércoles: «El estado: dia vale «miercoles». Se ven 1 clase. Has pulsado, y pinta() ha tocado 7 piezas.» → True 
+bien 330 · lunes: «El estado: dia vale «lunes». Se ven 2 clases. Has pulsado, y pinta() ha tocado 8 piezas.» → True 
+bien 330 · lo que se ve: apuntar: «Arriba pone 3 y abajo, 3. De momento, de acuerdo.» → True 
+bien 330 · lo que se ve: borrar: «Arriba pone 2 y abajo, 3. La página se contradice. ¿Cuántos hay de verdad? No hay manera de saberlo.» → True 
+bien 330 · lo que se sabe: «Arriba pone 1 y abajo, 1. El estado dice 1. Los dos salen de ahí, y no pueden discrepar.» → True 
+bien 330 · nadie escucha: «Hay 3 clases. Has pulsado «Quitar» y no ha pasado nada: nadie escucha ese botón. Nació después.» → True 
+bien 330 · los de antes sí: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 330 · un oído en la lista: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 330 · tirándolo: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 330 · solo ha entrado una letra: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 330 · tocando lo justo: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 330 · y sigue: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 330 · sin nombre: «Hay 2 abiertas. Cada una va por su cuenta. Prueba también con el tabulador y la barra espaciadora.» → True 
+bien 330 · con nombre: «Hay una abierta. Comparten nombre: al abrir una, se cierra la otra. Prueba también con el tabulador y la barra espaciado» → True 
+bien 330 · a mano: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar.» → True 
+bien 330 · a mano, Escape: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar. Has pulsado Escape, y no se entera.» → True 
+bien 330 · dialog: «Abierta. El teclado está dentro. Lo de detrás no se puede pulsar.» → True 
+bien 330 · dialog, Escape: «Escape la ha cerrado, y el teclado ha vuelto al botón que la abrió.» → True 
+bien y el teclado vuelve al botón → True 
+bien 330 · solo bien: esperando: «Has pulsado, y la página no dice nada. ¿Se ha enterado?» → True 
+bien 330 · solo bien: llegan: «Han llegado. Hasta ese momento, la página no ha dicho nada.» → True 
+bien 330 · solo bien, caso 3: «Ha llegado una lista vacía, y la página está en blanco. Parece rota, y no lo está.» → True 
+bien 330 · solo bien, caso 4: «El servidor ha contestado que ha fallado, y la página se lo calla.» → True 
+bien 330 · solo bien, caso 5: «No ha llegado a salir de tu casa, y la página se lo calla.» → True 
+bien 330 · los cuatro, caso 2: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 2: «La página dice: «Lunes: iniciación Miércoles: finales de torre». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 3: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 3: «La página dice: «Esta semana no hay clases.». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 4: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 4: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 5: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 5: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 330 · con 4000 se cansa a los 3000: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 330 · carrera, al medio segundo: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien 330 · carrera, al final: «Marcado, el martes. En la lista, las clases del lunes. La página miente.» → True 
+bien 330 · cancelando: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien la ficha va de camino → 1 
+bien 330 · 1000: «1000 milésimas. La primera vez tiene gracia. A la décima, estás esperando.» → True 
+bien 330 · 0: «Salta. Estaba en un sitio y está en otro: el ojo tiene que volver a buscarla.» → True 
+bien 330 · 50: «50 milésimas: casi no da tiempo a verlo.» → True 
+bien 330 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
+bien 330 · quitar, de golpe: «Quedan 6. Se ha ido la del lunes. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
+bien y es la que dice → False 
+bien 330 · quitar, con camino: «Quedan 6. Se ha ido la del jueves. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien y es la que dice → False 
+bien sin reglas, ninguna animación → 0 
+bien con ellas, entra animado → True 
+bien y sale animado, solo en Chrome (overlay) → [False, 'none'] 
+bien 330 · y lo cuenta: «Cerrado. Tu navegador lo ha quitado de golpe: todavía no sabe esperar a que se vaya.» → True 
+bien hasta que se va → none 
+bien 330 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 72 veces más, y con 217 ms se pierden 12 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 605 ms. Por encima de 500 parece roto.» → True 
+bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 2,0 ms. Por debajo de 200 se nota inmedia» → True 
+bien y acaba → Calculado. 
+bien mismo resultado, y más caro mezclado → [True, True] 
+bien página 14 → [5, 1, 5] 
+bien ej. 5: contar sin otra variable → 5 
+bien página 14 sin programa: se ven todas → 5 
+bien página 15: sin nombre no deja → True 
+bien con nombre e Intro → Apuntado. ¡Nos vemos en enero! 
+bien ahora no →  
+bien Escape: cerrada → False 
+bien página 16 → 4 
+bien con un 500 → True 
+bien probar otra vez → 4 
+bien vacío → Esta semana no hay clases. 
+bien con doble clic, el cuarto estado → True 
+bien ej. 2: un 404 no salta → [False, 404] 
+bien página 17, movimiento no-preference → 2 
+bien página 17, movimiento reduce → 2 
+bien ej. 3 del 14 → True 
+bien fps y milésimas → [16.7, 5] 
+bien ej. 6 del 17 → 0.75 
+bien ease-out lleva más de la mitad a mitad de tiempo; ease-in, menos → [True, False] 
+bien lo que se da por presente → [True, True, True, True, True, True] 
+bien sin errores sueltos → [] 
+== webkit 26.6
+bien 760 · filtro, al empezar: «El estado: dia vale «todas». Se ven 5 clases. Todavía no has pulsado nada.» → True 
+bien 760 · miércoles: «El estado: dia vale «miercoles». Se ven 1 clase. Has pulsado, y pinta() ha tocado 7 piezas.» → True 
+bien 760 · lunes: «El estado: dia vale «lunes». Se ven 2 clases. Has pulsado, y pinta() ha tocado 8 piezas.» → True 
+bien 760 · lo que se ve: apuntar: «Arriba pone 3 y abajo, 3. De momento, de acuerdo.» → True 
+bien 760 · lo que se ve: borrar: «Arriba pone 2 y abajo, 3. La página se contradice. ¿Cuántos hay de verdad? No hay manera de saberlo.» → True 
+bien 760 · lo que se sabe: «Arriba pone 1 y abajo, 1. El estado dice 1. Los dos salen de ahí, y no pueden discrepar.» → True 
+bien 760 · nadie escucha: «Hay 3 clases. Has pulsado «Quitar» y no ha pasado nada: nadie escucha ese botón. Nació después.» → True 
+bien 760 · los de antes sí: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 760 · un oído en la lista: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 760 · tirándolo: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 760 · solo ha entrado una letra: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 760 · tocando lo justo: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 760 · y sigue: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 760 · sin nombre: «Hay 2 abiertas. Cada una va por su cuenta. Prueba también con el tabulador y la barra espaciadora.» → True 
+bien 760 · con nombre: «Hay una abierta. Comparten nombre: al abrir una, se cierra la otra. Prueba también con el tabulador y la barra espaciado» → True 
+bien 760 · a mano: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar.» → True 
+bien 760 · a mano, Escape: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar. Has pulsado Escape, y no se entera.» → True 
+bien 760 · dialog: «Abierta. El teclado está dentro. Lo de detrás no se puede pulsar.» → True 
+bien 760 · dialog, Escape: «Escape la ha cerrado, y el teclado ha vuelto al botón que la abrió.» → True 
+bien y el teclado vuelve al botón → True 
+bien 760 · solo bien: esperando: «Has pulsado, y la página no dice nada. ¿Se ha enterado?» → True 
+bien 760 · solo bien: llegan: «Han llegado. Hasta ese momento, la página no ha dicho nada.» → True 
+bien 760 · solo bien, caso 3: «Ha llegado una lista vacía, y la página está en blanco. Parece rota, y no lo está.» → True 
+bien 760 · solo bien, caso 4: «El servidor ha contestado que ha fallado, y la página se lo calla.» → True 
+bien 760 · solo bien, caso 5: «No ha llegado a salir de tu casa, y la página se lo calla.» → True 
+bien 760 · los cuatro, caso 2: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 2: «La página dice: «Lunes: iniciación Miércoles: finales de torre». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 3: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 3: «La página dice: «Esta semana no hay clases.». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 4: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 4: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 5: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 760 · los cuatro, caso 5: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 760 · con 4000 se cansa a los 3000: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 760 · carrera, al medio segundo: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien 760 · carrera, al final: «Marcado, el martes. En la lista, las clases del lunes. La página miente.» → True 
+bien 760 · cancelando: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien la ficha va de camino → 1 
+bien 760 · 1000: «1000 milésimas. La primera vez tiene gracia. A la décima, estás esperando.» → True 
+bien 760 · 0: «Salta. Estaba en un sitio y está en otro: el ojo tiene que volver a buscarla.» → True 
+bien 760 · 50: «50 milésimas: casi no da tiempo a verlo.» → True 
+bien 760 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
+bien 760 · quitar, de golpe: «Quedan 6. Se ha ido la del jueves. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
+bien y es la que dice → False 
+bien 760 · quitar, con camino: «Quedan 6. Se ha ido la del miércoles. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien y es la que dice → False 
+bien sin reglas, ninguna animación → 0 
+bien con ellas, entra animado → True 
+bien y sale animado, solo en Chrome (overlay) → [False, 'none'] 
+bien 760 · y lo cuenta: «Cerrado. Tu navegador lo ha quitado de golpe: todavía no sabe esperar a que se vaya.» → True 
+bien hasta que se va → none 
+bien 760 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 223 veces más, y con 670 ms se pierden 40 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 604 ms. Por encima de 500 parece roto.» → True 
+bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 12 ms. Por debajo de 200 se nota inmediat» → True 
+bien y acaba → Calculado. 
+bien 330 · filtro, al empezar: «El estado: dia vale «todas». Se ven 5 clases. Todavía no has pulsado nada.» → True 
+bien 330 · miércoles: «El estado: dia vale «miercoles». Se ven 1 clase. Has pulsado, y pinta() ha tocado 7 piezas.» → True 
+bien 330 · lunes: «El estado: dia vale «lunes». Se ven 2 clases. Has pulsado, y pinta() ha tocado 8 piezas.» → True 
+bien 330 · lo que se ve: apuntar: «Arriba pone 3 y abajo, 3. De momento, de acuerdo.» → True 
+bien 330 · lo que se ve: borrar: «Arriba pone 2 y abajo, 3. La página se contradice. ¿Cuántos hay de verdad? No hay manera de saberlo.» → True 
+bien 330 · lo que se sabe: «Arriba pone 1 y abajo, 1. El estado dice 1. Los dos salen de ahí, y no pueden discrepar.» → True 
+bien 330 · nadie escucha: «Hay 3 clases. Has pulsado «Quitar» y no ha pasado nada: nadie escucha ese botón. Nació después.» → True 
+bien 330 · los de antes sí: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 330 · un oído en la lista: «Hay 2 clases. El clic ha llegado, y la clase se ha ido.» → True 
+bien 330 · tirándolo: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 330 · solo ha entrado una letra: «El estado: texto vale «A». Pero la casilla en la que escribías ya no existe: hay otra en su sitio, y el cursor se ha per» → True 
+bien 330 · tocando lo justo: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 330 · y sigue: «El estado: texto vale «Ana». La casilla es la de siempre, y puedes seguir.» → True 
+bien 330 · sin nombre: «Hay 2 abiertas. Cada una va por su cuenta. Prueba también con el tabulador y la barra espaciadora.» → True 
+bien 330 · con nombre: «Hay una abierta. Comparten nombre: al abrir una, se cierra la otra. Prueba también con el tabulador y la barra espaciado» → True 
+bien 330 · a mano: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar.» → True 
+bien 330 · a mano, Escape: «Abierta. El teclado está fuera, en la página. Lo de detrás se puede pulsar. Has pulsado Escape, y no se entera.» → True 
+bien 330 · dialog: «Abierta. El teclado está dentro. Lo de detrás no se puede pulsar.» → True 
+bien 330 · dialog, Escape: «Escape la ha cerrado, y el teclado ha vuelto al botón que la abrió.» → True 
+bien y el teclado vuelve al botón → True 
+bien 330 · solo bien: esperando: «Has pulsado, y la página no dice nada. ¿Se ha enterado?» → True 
+bien 330 · solo bien: llegan: «Han llegado. Hasta ese momento, la página no ha dicho nada.» → True 
+bien 330 · solo bien, caso 3: «Ha llegado una lista vacía, y la página está en blanco. Parece rota, y no lo está.» → True 
+bien 330 · solo bien, caso 4: «El servidor ha contestado que ha fallado, y la página se lo calla.» → True 
+bien 330 · solo bien, caso 5: «No ha llegado a salir de tu casa, y la página se lo calla.» → True 
+bien 330 · los cuatro, caso 2: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 2: «La página dice: «Lunes: iniciación Miércoles: finales de torre». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 3: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 3: «La página dice: «Esta semana no hay clases.». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 4: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 4: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 5: esperando: «La página dice: «Buscando las clases…». En ningún momento se queda callada.» → True 
+bien 330 · los cuatro, caso 5: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 330 · con 4000 se cansa a los 3000: «La página dice: «No hemos podido traer las clases. Probar otra vez». En ningún momento se queda callada.» → True 
+bien 330 · carrera, al medio segundo: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien 330 · carrera, al final: «Marcado, el martes. En la lista, las clases del lunes. La página miente.» → True 
+bien 330 · cancelando: «Marcado, el martes. Y en la lista, las clases del martes. Cuadra… de momento.» → True 
+bien la ficha va de camino → 1 
+bien 330 · 1000: «1000 milésimas. La primera vez tiene gracia. A la décima, estás esperando.» → True 
+bien 330 · 0: «Salta. Estaba en un sitio y está en otro: el ojo tiene que volver a buscarla.» → True 
+bien 330 · 50: «50 milésimas: casi no da tiempo a verlo.» → True 
+bien 330 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
+bien 330 · quitar, de golpe: «Quedan 6. Se ha ido la del jueves. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
+bien y es la que dice → False 
+bien 330 · quitar, con camino: «Quedan 6. Se ha ido la del sábado. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien y es la que dice → False 
+bien sin reglas, ninguna animación → 0 
+bien con ellas, entra animado → True 
+bien y sale animado, solo en Chrome (overlay) → [False, 'none'] 
+bien 330 · y lo cuenta: «Cerrado. Tu navegador lo ha quitado de golpe: todavía no sabe esperar a que se vaya.» → True 
+bien hasta que se va → none 
+bien 330 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 187 veces más, y con 561 ms se pierden 33 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 603 ms. Por encima de 500 parece roto.» → True 
+bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 12 ms. Por debajo de 200 se nota inmediat» → True 
+bien y acaba → Calculado. 
+bien mismo resultado, y más caro mezclado → [True, True] 
+bien página 14 → [5, 1, 5] 
+bien ej. 5: contar sin otra variable → 5 
+bien página 14 sin programa: se ven todas → 5 
+bien página 15: sin nombre no deja → True 
+bien con nombre e Intro → Apuntado. ¡Nos vemos en enero! 
+bien ahora no →  
+bien Escape: cerrada → False 
+bien página 16 → 4 
+bien con un 500 → True 
+bien probar otra vez → 4 
+bien vacío → Esta semana no hay clases. 
+bien con doble clic, el cuarto estado → True 
+bien ej. 2: un 404 no salta → [False, 404] 
+bien página 17, movimiento no-preference → 2 
+bien página 17, movimiento reduce → 2 
+bien ej. 3 del 14 → True 
+bien fps y milésimas → [16.7, 5] 
+bien ej. 6 del 17 → 0.75 
+bien ease-out lleva más de la mitad a mitad de tiempo; ease-in, menos → [True, False] 
+bien lo que se da por presente → [True, True, True, True, True, True] 
+bien sin errores sueltos → [] 
+
+MAL: 0

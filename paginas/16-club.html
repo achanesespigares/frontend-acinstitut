@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Peón de Papel</title>
+  <style>
+    body {
+      max-width: 45rem;
+      margin-inline: auto;
+      padding: 1rem;
+      color: #222;
+      background: #fff;
+      font: 1rem/1.5 Georgia, "Times New Roman", serif;
+    }
+    h1, a { color: #7A1F36; }
+    button { font: inherit; min-height: 44px; padding: 0 1rem; }
+    #zona { min-height: 10rem; }
+  </style>
+</head>
+<body>
+  <h1>El Peón de Papel</h1>
+  <h2>Clases de esta semana</h2>
+  <div id="zona" role="status"></div>
+
+  <script>
+    const zona = document.querySelector("#zona");
+    let estado;
+
+    function parrafo(texto) {
+      const p = document.createElement("p");
+      p.textContent = texto;
+      return p;
+    }
+
+    function pinta() {
+      switch (estado.que) {
+        case "pidiendo":
+          zona.replaceChildren(parrafo("Buscando las clases…"));
+          break;
+        case "datos":
+          zona.replaceChildren(...estado.clases.map((c) => parrafo(c.dia + ": " + c.que)));
+          break;
+        case "vacio":
+          zona.replaceChildren(parrafo("Esta semana no hay clases."));
+          break;
+        case "fallo": {
+          const otra = document.createElement("button");
+          otra.textContent = "Probar otra vez";
+          otra.addEventListener("click", pide);
+          zona.replaceChildren(parrafo("No hemos podido traer las clases."), otra);
+        }
+      }
+    }
+
+    async function pide() {
+      estado = { que: "pidiendo" };
+      pinta();
+      try {
+        const r = await fetch("clases.json", { signal: AbortSignal.timeout(5000) });
+        if (!r.ok) throw new Error(r.status);
+        const clases = await r.json();
+        estado = clases.length ? { que: "datos", clases } : { que: "vacio" };
+      } catch {
+        estado = { que: "fallo" };
+      }
+      pinta();
+    }
+
+    pide();
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Peón de Papel</title>
+  <style>
+    body {
+      max-width: 45rem;
+      margin-inline: auto;
+      padding: 1rem;
+      color: #222;
+      background: #fff;
+      font: 1rem/1.5 Georgia, "Times New Roman", serif;
+    }
+    h1, a { color: #7A1F36; }
+    button { font: inherit; min-height: 44px; padding: 0 1rem; }
+    button[aria-pressed="true"] { background: #7A1F36; color: #fff; }
+    li { width: fit-content; }
+
+    ::view-transition-group(*) { animation-duration: 0.4s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <h1>El Peón de Papel</h1>
+  <div>
+    <button value="todas">Todas</button>
+    <button value="lunes">Lunes</button>
+    <button value="miercoles">Miércoles</button>
+  </div>
+  <ul>
+    <li data-dia="lunes">Lunes: iniciación</li>
+    <li data-dia="lunes">Lunes: partidas rápidas</li>
+    <li data-dia="martes">Martes: aperturas</li>
+    <li data-dia="miercoles">Miércoles: finales de torre</li>
+    <li data-dia="viernes">Viernes: torneo</li>
+  </ul>
+
+  <script>
+    const botones = document.querySelectorAll("button");
+    const clases = document.querySelectorAll("li");
+
+    clases.forEach((c, i) => { c.style.viewTransitionName = "clase-" + i; });
+
+    let dia = "todas";                          // el estado
+
+    function pinta() {                          // pintar
+      for (const c of clases) {
+        c.hidden = dia !== "todas" && c.dataset.dia !== dia;
+      }
+      for (const b of botones) {
+        b.setAttribute("aria-pressed", b.value === dia);
+      }
+    }
+
+    for (const b of botones) {
+      b.addEventListener("click", () => {       // el evento
+        dia = b.value;
+        if (document.startViewTransition) document.startViewTransition(pinta);
+        else pinta();
+      });
+    }
+
+    pinta();
+  </script>
+</body>
+</html>
