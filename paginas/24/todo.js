@@ -1,0 +1,1 @@
+import{n,t}from"./tarjeta.js";function e(){document.querySelector(`#total`).textContent=n.reduce((n,t)=>n+t.libres,0),document.querySelector(`#lista`).replaceChildren(...n.map(n=>t(n,r)))}function r(n){--n.libres,e()}e();

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apuntarse al torneo de invierno · El Peón de Papel</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1.5rem 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #222; background: #faf6f5; }
+    .ficha { max-width: 30rem; margin: 0 auto; padding: 2rem; border-radius: 1.25rem; background: white; box-shadow: 0 12px 40px rgb(122 31 54 / 0.15); }
+    .etiqueta { margin: 0; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7A1F36; }
+    h1 { margin: 0.25rem 0 0.5rem; font-size: 2rem; line-height: 1.15; color: #7A1F36; }
+    .datos { margin: 0 0 1.25rem; color: #555; }
+    label { display: block; margin-bottom: 0.75rem; font-weight: 600; }
+    input { display: block; width: 100%; margin-top: 0.25rem; padding: 0.875rem 1rem; border: 1px solid #767676; border-radius: 0.75rem; font: inherit; font-weight: 400; }
+    button { width: 100%; padding: 0.875rem; border: 0; border-radius: 0.75rem; font: inherit; font-weight: 600; color: white; background: #7A1F36; cursor: pointer; }
+    :focus-visible { outline: 3px solid #0b6b62; outline-offset: 2px; }
+    .hecho { margin: 1rem 0 0; border-radius: 0.75rem; color: #14532d; background: #dcfce7; }
+    .hecho:not(:empty) { padding: 0.75rem 1rem; }
+  </style>
+</head>
+<body>
+  <main class="ficha">
+    <p class="etiqueta">El Peón de Papel</p>
+    <h1>Torneo de invierno</h1>
+    <p class="datos">Sábado 16 de enero, a las 10:00 · Siete rondas · Calle del Alfil, 8</p>
+    <form>
+      <label>Tu nombre <input name="nombre" autocomplete="name" required></label>
+      <label>Tu correo <input name="correo" type="email" autocomplete="email" required></label>
+      <button>Apuntarme</button>
+      <p class="hecho" role="status"></p>
+    </form>
+  </main>
+  <script>
+    document.querySelector("form").addEventListener("submit", (e) => {
+      e.preventDefault();   // en el libro no se envía nada
+      const nombre = new FormData(e.target).get("nombre");
+      document.querySelector(".hecho").textContent = `Recibido, ${nombre}. Es un ejemplo: no se ha enviado nada.`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #222; background: white; }
+h1 { margin: 0; font-size: 1.5rem; color: #7A1F36; }
+.total { margin: 0.25rem 0 1rem; }
+.lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 0.75rem; }
+.clase { padding: 0.75rem 1rem 1rem; border: 1px solid #bbb; border-radius: 0.5rem; }
+.clase h2 { margin: 0; font-size: 1.125rem; }
+.clase p { margin: 0 0 0.5rem; }
+label { display: block; font-size: 0.9375rem; }
+input { display: block; width: 100%; margin: 0.125rem 0 0.75rem; padding: 0.5rem; border: 1px solid #767676; border-radius: 0.25rem; font: inherit; }
+button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 0; border-radius: 0.375rem; font: inherit; color: white; background: #7A1F36; cursor: pointer; }
+button:disabled { color: #444; background: #ddd; cursor: default; }
+@media (width < 30rem) {
+  .lista { grid-template-columns: 1fr; }
+  .clase { display: grid; grid-template-columns: 1fr auto; gap: 0 0.75rem; align-items: end; padding: 0.5rem 0.75rem; }
+  .clase p { margin: 0; }
+  .clase input { margin-bottom: 0; }
+}
+:focus-visible { outline: 3px solid #7A1F36; outline-offset: 2px; }

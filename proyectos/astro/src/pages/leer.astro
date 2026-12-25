@@ -1,0 +1,23 @@
+---
+import "../../../comun/club.css";
+import { clases } from "../../../comun/clases.js";
+import Clase from "../components/Clase.astro";
+const total = clases.reduce((a, c) => a + c.libres, 0);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sillas libres · El Peón de Papel</title>
+  </head>
+  <body>
+    <main>
+      <h1>Sillas libres</h1>
+      <p class="total">En el club quedan <b>{total}</b></p>
+      <div class="lista">
+        {clases.map((c) => <Clase nombre={c.nombre} libres={c.libres} />)}
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+import{n,t}from"./tarjeta.js";document.querySelector(`#total`).textContent=n.reduce((n,t)=>n+t.libres,0),document.querySelector(`#lista`).append(...n.map(n=>t(n,e)));function e(n,t){--n.libres,t.querySelector(`b`).textContent=n.libres,t.querySelector(`button`).disabled=n.libres===0}

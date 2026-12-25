@@ -1,0 +1,322 @@
+bien la misma fecha en los cuatro → 1 
+bien se midió con lo que pone package.json → {'@astrojs/react': '7.1.11', '@astrojs/svelte': '9.1.7', '@sveltejs/vite-plugin-svelte': '7.4.0', '@vitejs/plugin-react': '6.4.0', '@vitejs/plugin-vue': '6.1.2', 'astro': '7.5.3', 'axe-core': '4.14.1', 'react': '19.3.1', 'react-dom': '19.3.1', 'svelte': '5.63.0', 'vite': '8.4.6', 'vue': '3.5.48'} 
+bien versiones en el 25 → [True, True] 
+bien versiones en el 26 → [True, True, True, True] 
+bien pesos en el 25 → [True, True] 
+bien pesos en el 26 → [True, True, True, True, True, True, True] 
+bien segundos con 1,6 megabits → True 
+== chromium 159.0.8154.112
+bien 760 · tres copias → ['Libres: 3', 'Libres: 3', 'Libres: 3'] 
+bien dos de tres → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Libres: 3'], True) 
+bien las tres → True 
+bien una función → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Quedan 3 sillas'], True) 
+bien una función → (['Finales: 3', 'Finales: 3', 'Finales: 3'], True) 
+bien una función → (['Libres: 3', 'Libres: 3', 'Libres: 3'], True) 
+bien la etiqueta → ('Finales · quedan 3', True) 
+bien la etiqueta → ('Finales · completa', True) 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien la página cabe en su marco → True 
+bien todo otra vez → Se han tocado 22 piezas. «Marta» ha desaparecido. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien solo ese número → Se ha tocado 1 pieza. «Marta» sigue ahí. Arriba pone 6, y las tarjetas suman 5: no cuadra. 
+bien la página cabe en su marco → True 
+bien poner al día → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien React → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien con let → No se ha tocado ninguna pieza. La variable ya vale 2, y la página sigue diciendo 3. 
+bien la página cabe en su marco → True 
+bien con useState → Se ha tocado 1 pieza. La página dice 2. 
+bien la página cabe en su marco → True 
+bien la key es su puesto → Lo habías escrito al lado de Finales. Ahora está al lado de Iniciación. 
+bien la página cabe en su marco → True 
+bien la key es su nombre → Lo habías escrito al lado de Finales. Y ahí sigue. 
+bien la página cabe en su marco → True 
+bien a mano → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien Astro, solo leer: ni un script → 0 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien cinco encargos → True 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien 504 píxeles, y contraste 2,1 → (True, True) 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien 330 · tres copias → ['Libres: 3', 'Libres: 3', 'Libres: 3'] 
+bien dos de tres → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Libres: 3'], True) 
+bien las tres → True 
+bien una función → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Quedan 3 sillas'], True) 
+bien una función → (['Finales: 3', 'Finales: 3', 'Finales: 3'], True) 
+bien una función → (['Libres: 3', 'Libres: 3', 'Libres: 3'], True) 
+bien la etiqueta → ('Finales · quedan 3', True) 
+bien la etiqueta → ('Finales · completa', True) 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien la página cabe en su marco → True 
+bien todo otra vez → Se han tocado 22 piezas. «Marta» ha desaparecido. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien solo ese número → Se ha tocado 1 pieza. «Marta» sigue ahí. Arriba pone 6, y las tarjetas suman 5: no cuadra. 
+bien la página cabe en su marco → True 
+bien poner al día → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien React → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien con let → No se ha tocado ninguna pieza. La variable ya vale 2, y la página sigue diciendo 3. 
+bien la página cabe en su marco → True 
+bien con useState → Se ha tocado 1 pieza. La página dice 2. 
+bien la página cabe en su marco → True 
+bien la key es su puesto → Lo habías escrito al lado de Finales. Ahora está al lado de Iniciación. 
+bien la página cabe en su marco → True 
+bien la key es su nombre → Lo habías escrito al lado de Finales. Y ahí sigue. 
+bien la página cabe en su marco → True 
+bien a mano → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien Astro, solo leer: ni un script → 0 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien cinco encargos → True 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien 504 píxeles, y contraste 2,1 → (True, True) 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien contesta, y no miente → Recibido, Marta. Es un ejemplo: no se ha enviado nada. 
+bien nombres con guion → [0, 1, 1, 1] 
+bien los estilos no cruzan → ['rgb(1, 2, 3)', 'rgb(122, 31, 54)', 'texto'] 
+bien el aviso sube, si se le dice → 1 
+bien dos veces el mismo nombre → NotSupportedError 
+bien axe, con la primera: idioma y contraste, y ni nombres ni teclado → ['color-contrast', 'html-has-lang', 'landmark-one-main', 'region'] 
+bien axe, 27-revisada → [] 
+bien axe, 24/index → [] 
+bien axe, 26/react/index → [] 
+bien axe, 26/vue/index → [] 
+bien axe, 26/svelte/index → [] 
+bien axe, 26/astro/leer → [] 
+bien axe, 26/astro/isla-react → [] 
+bien sin errores sueltos → [] 
+== firefox 155.0
+bien 760 · tres copias → ['Libres: 3', 'Libres: 3', 'Libres: 3'] 
+bien dos de tres → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Libres: 3'], True) 
+bien las tres → True 
+bien una función → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Quedan 3 sillas'], True) 
+bien una función → (['Finales: 3', 'Finales: 3', 'Finales: 3'], True) 
+bien una función → (['Libres: 3', 'Libres: 3', 'Libres: 3'], True) 
+bien la etiqueta → ('Finales · quedan 3', True) 
+bien la etiqueta → ('Finales · completa', True) 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien la página cabe en su marco → True 
+bien todo otra vez → Se han tocado 22 piezas. «Marta» ha desaparecido. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien solo ese número → Se ha tocado 1 pieza. «Marta» sigue ahí. Arriba pone 6, y las tarjetas suman 5: no cuadra. 
+bien la página cabe en su marco → True 
+bien poner al día → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien React → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien con let → No se ha tocado ninguna pieza. La variable ya vale 2, y la página sigue diciendo 3. 
+bien la página cabe en su marco → True 
+bien con useState → Se ha tocado 1 pieza. La página dice 2. 
+bien la página cabe en su marco → True 
+bien la key es su puesto → Lo habías escrito al lado de Finales. Ahora está al lado de Iniciación. 
+bien la página cabe en su marco → True 
+bien la key es su nombre → Lo habías escrito al lado de Finales. Y ahí sigue. 
+bien la página cabe en su marco → True 
+bien a mano → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien Astro, solo leer: ni un script → 0 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien cinco encargos → True 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien 504 píxeles, y contraste 2,1 → (True, True) 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien 330 · tres copias → ['Libres: 3', 'Libres: 3', 'Libres: 3'] 
+bien dos de tres → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Libres: 3'], True) 
+bien las tres → True 
+bien una función → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Quedan 3 sillas'], True) 
+bien una función → (['Finales: 3', 'Finales: 3', 'Finales: 3'], True) 
+bien una función → (['Libres: 3', 'Libres: 3', 'Libres: 3'], True) 
+bien la etiqueta → ('Finales · quedan 3', True) 
+bien la etiqueta → ('Finales · completa', True) 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien la página cabe en su marco → True 
+bien todo otra vez → Se han tocado 22 piezas. «Marta» ha desaparecido. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien solo ese número → Se ha tocado 1 pieza. «Marta» sigue ahí. Arriba pone 6, y las tarjetas suman 5: no cuadra. 
+bien la página cabe en su marco → True 
+bien poner al día → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien React → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien con let → No se ha tocado ninguna pieza. La variable ya vale 2, y la página sigue diciendo 3. 
+bien la página cabe en su marco → True 
+bien con useState → Se ha tocado 1 pieza. La página dice 2. 
+bien la página cabe en su marco → True 
+bien la key es su puesto → Lo habías escrito al lado de Finales. Ahora está al lado de Iniciación. 
+bien la página cabe en su marco → True 
+bien la key es su nombre → Lo habías escrito al lado de Finales. Y ahí sigue. 
+bien la página cabe en su marco → True 
+bien a mano → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien Astro, solo leer: ni un script → 0 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien cinco encargos → True 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien 504 píxeles, y contraste 2,1 → (True, True) 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien contesta, y no miente → Recibido, Marta. Es un ejemplo: no se ha enviado nada. 
+bien nombres con guion → [0, 1, 1, 1] 
+bien los estilos no cruzan → ['rgb(1, 2, 3)', 'rgb(122, 31, 54)', 'texto'] 
+bien el aviso sube, si se le dice → 1 
+bien dos veces el mismo nombre → NotSupportedError 
+bien sin errores sueltos → [] 
+== webkit 26.6
+bien 760 · tres copias → ['Libres: 3', 'Libres: 3', 'Libres: 3'] 
+bien dos de tres → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Libres: 3'], True) 
+bien las tres → True 
+bien una función → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Quedan 3 sillas'], True) 
+bien una función → (['Finales: 3', 'Finales: 3', 'Finales: 3'], True) 
+bien una función → (['Libres: 3', 'Libres: 3', 'Libres: 3'], True) 
+bien la etiqueta → ('Finales · quedan 3', True) 
+bien la etiqueta → ('Finales · completa', True) 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien la página cabe en su marco → True 
+bien todo otra vez → Se han tocado 22 piezas. «Marta» ha desaparecido. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien solo ese número → Se ha tocado 1 pieza. «Marta» sigue ahí. Arriba pone 6, y las tarjetas suman 5: no cuadra. 
+bien la página cabe en su marco → True 
+bien poner al día → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien React → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien con let → No se ha tocado ninguna pieza. La variable ya vale 2, y la página sigue diciendo 3. 
+bien la página cabe en su marco → True 
+bien con useState → Se ha tocado 1 pieza. La página dice 2. 
+bien la página cabe en su marco → True 
+bien la key es su puesto → Lo habías escrito al lado de Finales. Ahora está al lado de Iniciación. 
+bien la página cabe en su marco → True 
+bien la key es su nombre → Lo habías escrito al lado de Finales. Y ahí sigue. 
+bien la página cabe en su marco → True 
+bien a mano → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien Astro, solo leer: ni un script → 0 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien cinco encargos → True 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien 504 píxeles, y contraste 2,1 → (True, True) 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien 330 · tres copias → ['Libres: 3', 'Libres: 3', 'Libres: 3'] 
+bien dos de tres → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Libres: 3'], True) 
+bien las tres → True 
+bien una función → (['Quedan 3 sillas', 'Quedan 3 sillas', 'Quedan 3 sillas'], True) 
+bien una función → (['Finales: 3', 'Finales: 3', 'Finales: 3'], True) 
+bien una función → (['Libres: 3', 'Libres: 3', 'Libres: 3'], True) 
+bien la etiqueta → ('Finales · quedan 3', True) 
+bien la etiqueta → ('Finales · completa', True) 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien y cabe → [True, True] 
+bien la página cabe en su marco → True 
+bien todo otra vez → Se han tocado 22 piezas. «Marta» ha desaparecido. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien solo ese número → Se ha tocado 1 pieza. «Marta» sigue ahí. Arriba pone 6, y las tarjetas suman 5: no cuadra. 
+bien la página cabe en su marco → True 
+bien poner al día → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien React → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien con let → No se ha tocado ninguna pieza. La variable ya vale 2, y la página sigue diciendo 3. 
+bien la página cabe en su marco → True 
+bien con useState → Se ha tocado 1 pieza. La página dice 2. 
+bien la página cabe en su marco → True 
+bien la key es su puesto → Lo habías escrito al lado de Finales. Ahora está al lado de Iniciación. 
+bien la página cabe en su marco → True 
+bien la key es su nombre → Lo habías escrito al lado de Finales. Y ahí sigue. 
+bien la página cabe en su marco → True 
+bien a mano → Se han tocado 4 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien las tres herramientas → Se han tocado 2 piezas. «Marta» sigue ahí. Arriba pone 5, y cuadra. 
+bien la página cabe en su marco → True 
+bien Astro, solo leer: ni un script → 0 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien la página cabe en su marco → True 
+bien la isla responde → 5 
+bien cinco encargos → True 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien 504 píxeles, y contraste 2,1 → (True, True) 
+bien cada una por su cuenta → [True, True, True, True, True, True, True] 
+bien las siete → True 
+bien contesta, y no miente → Recibido, Marta. Es un ejemplo: no se ha enviado nada. 
+bien nombres con guion → [0, 1, 1, 1] 
+bien los estilos no cruzan → ['rgb(1, 2, 3)', 'rgb(122, 31, 54)', 'texto'] 
+bien el aviso sube, si se le dice → 1 
+bien dos veces el mismo nombre → NotSupportedError 
+bien sin errores sueltos → [] 
+bien 0,9 al cubo y a la décima → (0.73, 0.35) 
+bien trece y catorce copias → (0.513, 0.488) 
+bien 2 de 7 → 29 
+MAL: 0

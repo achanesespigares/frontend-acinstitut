@@ -1,0 +1,23 @@
+{
+  "name": "club-herramientas",
+  "private": true,
+  "type": "module",
+  "description": "La misma lista de clases, con cada herramienta (capítulos 24 a 27)",
+  "scripts": {
+    "todo": "node compila.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.11",
+    "@astrojs/svelte": "9.1.7",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "@vitejs/plugin-vue": "6.1.2",
+    "astro": "7.5.3",
+    "axe-core": "4.14.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "svelte": "5.63.0",
+    "vite": "8.4.6",
+    "vue": "3.5.48"
+  }
+}

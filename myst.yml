@@ -54,6 +54,12 @@ project:
       children:
         - file: capitulos/22-papel.md
         - file: capitulos/23-tablero.md
+    - title: Parte VII · Con herramientas
+      children:
+        - file: capitulos/24-componentes.md
+        - file: capitulos/25-react.md
+        - file: capitulos/26-cual.md
+        - file: capitulos/27-pedirsela.md
 site:
   template: book-theme
   # Vuelta al hub (regla hub ↔ satélites de antonychanes.com), como en los otros libros de la colección.

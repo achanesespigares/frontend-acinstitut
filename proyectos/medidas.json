@@ -1,0 +1,79 @@
+{
+ "fecha": "2026-12-25",
+ "versiones": {
+  "@astrojs/react": "7.1.11",
+  "@astrojs/svelte": "9.1.7",
+  "@sveltejs/vite-plugin-svelte": "7.4.0",
+  "@vitejs/plugin-react": "6.4.0",
+  "@vitejs/plugin-vue": "6.1.2",
+  "astro": "7.5.3",
+  "axe-core": "4.14.1",
+  "react": "19.3.1",
+  "react-dom": "19.3.1",
+  "svelte": "5.63.0",
+  "vite": "8.4.6",
+  "vue": "3.5.48"
+ },
+ "paginas": {
+  "mano": {
+   "html": 0.3,
+   "js": 0.4,
+   "sinComprimir": 0.8,
+   "archivos": [
+    "/26/mano/index.js"
+   ]
+  },
+  "react": {
+   "html": 0.2,
+   "js": 66.1,
+   "sinComprimir": 213.3,
+   "archivos": [
+    "/26/react/index.js"
+   ]
+  },
+  "vue": {
+   "html": 0.2,
+   "js": 24.2,
+   "sinComprimir": 62.7,
+   "archivos": [
+    "/26/vue/index.js"
+   ]
+  },
+  "svelte": {
+   "html": 0.2,
+   "js": 14.4,
+   "sinComprimir": 36.5,
+   "archivos": [
+    "/26/svelte/index.js"
+   ]
+  },
+  "leer": {
+   "html": 0.8,
+   "js": 0,
+   "sinComprimir": 0,
+   "archivos": []
+  },
+  "isla-svelte": {
+   "html": 2.9,
+   "js": 17.4,
+   "sinComprimir": 43.6,
+   "archivos": [
+    "/26/astro/x/Club.kW8yCh66.js",
+    "/26/astro/x/client.CEbycnUt.js",
+    "/26/astro/x/clases.y3ni93yj.js",
+    "/26/astro/x/client.BdJXV6zG.js"
+   ]
+  },
+  "isla-react": {
+   "html": 2.9,
+   "js": 69.6,
+   "sinComprimir": 220.8,
+   "archivos": [
+    "/26/astro/x/Club.DVYqX9IS.js",
+    "/26/astro/x/react.CwP9cQlm.js",
+    "/26/astro/x/clases.y3ni93yj.js",
+    "/26/astro/x/client.CdAvjU-v.js"
+   ]
+  }
+ }
+}

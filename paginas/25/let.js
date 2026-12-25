@@ -1,0 +1,1 @@
+import{n,t}from"./jsx-runtime.js";var e=n(),r=t();e.createRoot(document.querySelector(`#club`)).render(r.jsx(function(){let n=3;return r.jsxs(`article`,{className:`clase`,children:[r.jsx(`h2`,{children:`Finales`}),r.jsxs(`p`,{children:[`Quedan `,r.jsx(`b`,{children:n})]}),r.jsx(`button`,{onClick:function(){--n,console.log(`La variable vale`,n)},children:`Apuntarme`})]})},{}));

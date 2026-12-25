@@ -4,3 +4,4 @@ _templates/
 .DS_Store
 __pycache__/
 vista/
+.astro/

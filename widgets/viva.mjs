@@ -227,6 +227,14 @@ export const LEE = {
     const s = i.vale("salto"), t = i.vale("toca"), f = !R.querySelector("#ficha").classList.contains("oculto"), g = v.modo.includes("min-height"); if (!f) return "Pulsa «Abrir la página» y ve a por «Apuntarme»."; if (!R.querySelector(".socio")) return "Falta algo por llegar…";
     return "Ha llegado el aviso, y «Apuntarme» ha bajado **" + px(s) + "**. " + (t === "socio" ? "Querías apuntarte y has tocado **«Hazte socio»**. " : t === "apuntar" ? "Le has dado a la que querías. " : "") + (g ? "Su sitio ya estaba guardado, y nada se mueve." : "Todo lo de debajo se ha movido con él.");
   },
+  copias(R, v) {
+    const t = [...R.querySelectorAll(".sillas")].map(x => x.textContent), n = new Set(t).size;
+    return v.sitios === undefined ? "Has tocado **una** línea del programa, y los " + (n === t.length || n === 1 ? "tres sitios" : "sitios") + " han cambiado a la vez." : v.sitios === 0 ? "Los tres dicen lo mismo. Ahora hay que cambiarlo." : n > 1 ? "Has cambiado **" + v.sitios + " de 3**. La página dice dos cosas distintas, y nadie te avisa." : "Los tres. Esta vez te has acordado.";
+  },
+  propia(R) {
+    const x = R.querySelector("sillas-libres"), n = x.querySelectorAll("*").length;
+    return "Tú has escrito una etiqueta vacía. Dentro hay **" + n + "** que ha puesto ella: «" + x.textContent.trim().replace(/\s+/g, " ") + "».";
+  },
   entra(R, v, i) {
     const x = R.querySelector("#aviso"), a = x.matches(":popover-open"); if (i.ev && i.ev !== i.antes) { i.antes = i.ev; i.anda = x.getAnimations().length > 0; }
     return !i.ev ? "Ábrelo y ciérralo un par de veces." : (a ? "Abierto. " : "Cerrado. ") + (!v.regla.includes("starting") ? "De golpe, al entrar y al salir." : a ? "Ha entrado poco a poco, **desde lo que dice** `@starting-style`." : i.anda ? "Tu navegador ha **esperado** a que acabe de irse antes de quitarlo." : "Tu navegador lo ha quitado **de golpe**: todavía no sabe esperar a que se vaya.");

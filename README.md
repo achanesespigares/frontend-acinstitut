@@ -1,6 +1,6 @@
 # Mirar y ver · FrontEnd · cómo piensa una página
 
-Libro de FrontEnd de la colección «Mirar y ver» (AC Institut): Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo»). En <https://frontend.antonychanes.com>. Siete partes y 27 capítulos; de momento, las partes I a VI (1 a 23). La parte VII caduca: llevará su fecha y se revisará cada mes.
+Libro de FrontEnd de la colección «Mirar y ver» (AC Institut): Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo»). En <https://frontend.antonychanes.com>. Siete partes y 27 capítulos. La parte VII (24 a 27) caduca: lleva su fecha y se revisa cada mes (abajo se dice cómo).
 
 ```
 capitulos/                 un fichero por capítulo
@@ -17,15 +17,25 @@ widgets/oye.mjs           lo que el navegador le cuenta a un lector de pantalla
 widgets/carga.mjs         doce descargas grabadas, y lo que ha tardado la página que se lee
 widgets/pagina.mjs        una página entera del club, con el ancho que elijas
 widgets/hojas.mjs         la misma página, impresa en papel paso a paso
+widgets/pintor.mjs        qué piezas toca cada versión de la misma página (a mano, React, Vue, Svelte, Astro)
+widgets/revisa.mjs        siete preguntas a una página que parece terminada
 widgets/elige.mjs          casos cortos para decidir
 widgets/{rutas,hilo}.mjs   las dos rutas y «el mismo hilo en otros libros», comunes a la colección
 paginas/                   las páginas completas que se copian y se abren con doble clic
-comprobaciones/{01,05,06,11,14,19,22}.py lo que afirman el texto y los solucionarios, medido con Chromium, Firefox y WebKit si están
+proyectos/                 las mismas páginas con cada herramienta: su código, compila.mjs y medidas.json (sale paginas/{24,25,26})
+comprobaciones/{01,05,06,11,14,19,22,24}.py lo que afirman el texto y los solucionarios, medido con Chromium, Firefox y WebKit si están
 herramientas/graba-carga.py graba las descargas del capítulo 21 en un Chrome de verdad (carga.json)
 herramientas/graba-hojas.py imprime con Chrome las hojas del capítulo 22 (paginas/hojas)
 herramientas/vista.py      vista previa en una sola página, sin MyST
 ```
 
 En `viva.mjs` nada está dibujado: el trozo de página se monta con el HTML y el CSS del capítulo, aislado del resto, y las medidas salen del navegador de quien lee. `LEE` dice qué se cuenta en cada caso.
+
+## Revisar la parte VII
+
+1. En `proyectos/`: `npm outdated`, sube las versiones en `package.json`, `npm install` y `node compila.mjs`. Salen las páginas y `medidas.json`.
+2. `python3 comprobaciones/24.py` dice qué frase o qué número del texto ya no cuadra.
+3. A mano: las recomendaciones de react.dev, vuejs.org, svelte.dev y docs.astro.build, la tabla de versiones del capítulo 26 y los estudios del 27.
+4. Cambia la fecha de los cuatro capítulos.
 
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). © Antonio Chanes Espigares · AC Institut.

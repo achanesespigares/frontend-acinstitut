@@ -43,15 +43,15 @@ bien 760 · 50: «50 milésimas: casi no da tiempo a verlo.» → True
 bien 760 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
 bien 760 · quitar, de golpe: «Quedan 6. Se ha ido la del martes. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
 bien y es la que dice → False 
-bien 760 · quitar, con camino: «Quedan 6. Se ha ido la del sábado. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien 760 · quitar, con camino: «Quedan 6. Se ha ido la del viernes. Las demás se han movido a su sitio nuevo delante de ti.» → True 
 bien y es la que dice → False 
 bien sin reglas, ninguna animación → 0 
 bien con ellas, entra animado → True 
 bien y sale animado, solo en Chrome (overlay) → [True, 'block'] 
 bien 760 · y lo cuenta: «Cerrado. Tu navegador ha esperado a que acabe de irse antes de quitarlo.» → True 
 bien hasta que se va → none 
-bien 760 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 107 veces más, y con 171 ms se pierden 10 dibujos.» → True 
-bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 606 ms. Por encima de 500 parece roto.» → True 
+bien 760 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 216 veces más, y con 324 ms se pierden 19 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 604 ms. Por encima de 500 parece roto.» → True 
 bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 14 ms. Por debajo de 200 se nota inmediat» → True 
 bien y acaba → Calculado. 
 bien 330 · filtro, al empezar: «El estado: dia vale «todas». Se ven 5 clases. Todavía no has pulsado nada.» → True 
@@ -96,7 +96,7 @@ bien 330 · 1000: «1000 milésimas. La primera vez tiene gracia. A la décima, 
 bien 330 · 0: «Salta. Estaba en un sitio y está en otro: el ojo tiene que volver a buscarla.» → True 
 bien 330 · 50: «50 milésimas: casi no da tiempo a verlo.» → True 
 bien 330 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
-bien 330 · quitar, de golpe: «Quedan 6. Se ha ido la del sábado. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
+bien 330 · quitar, de golpe: «Quedan 6. Se ha ido la del jueves. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
 bien y es la que dice → False 
 bien 330 · quitar, con camino: «Quedan 6. Se ha ido la del martes. Las demás se han movido a su sitio nuevo delante de ti.» → True 
 bien y es la que dice → False 
@@ -105,7 +105,7 @@ bien con ellas, entra animado → True
 bien y sale animado, solo en Chrome (overlay) → [True, 'block'] 
 bien 330 · y lo cuenta: «Cerrado. Tu navegador ha esperado a que acabe de irse antes de quitarlo.» → True 
 bien hasta que se va → none 
-bien 330 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 136 veces más, y con 218 ms se pierden 13 dibujos.» → True 
+bien 330 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 75 veces más, y con 180 ms se pierden 10 dibujos.» → True 
 bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 603 ms. Por encima de 500 parece roto.» → True 
 bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 13 ms. Por debajo de 200 se nota inmediat» → True 
 bien y acaba → Calculado. 
@@ -174,17 +174,17 @@ bien 760 · 1000: «1000 milésimas. La primera vez tiene gracia. A la décima, 
 bien 760 · 0: «Salta. Estaba en un sitio y está en otro: el ojo tiene que volver a buscarla.» → True 
 bien 760 · 50: «50 milésimas: casi no da tiempo a verlo.» → True 
 bien 760 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
-bien 760 · quitar, de golpe: «Quedan 6. Se ha ido la del viernes. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
+bien 760 · quitar, de golpe: «Quedan 6. Se ha ido la del martes. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
 bien y es la que dice → False 
-bien 760 · quitar, con camino: «Quedan 6. Se ha ido la del lunes. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien 760 · quitar, con camino: «Quedan 6. Se ha ido la del jueves. Las demás se han movido a su sitio nuevo delante de ti.» → True 
 bien y es la que dice → False 
 bien sin reglas, ninguna animación → 0 
 bien con ellas, entra animado → True 
 bien y sale animado, solo en Chrome (overlay) → [False, 'none'] 
 bien 760 · y lo cuenta: «Cerrado. Tu navegador lo ha quitado de golpe: todavía no sabe esperar a que se vaya.» → True 
 bien hasta que se va → none 
-bien 760 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 54 veces más, y con 215 ms se pierden 12 dibujos.» → True 
-bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 604 ms. Por encima de 500 parece roto.» → True 
+bien 760 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 59 veces más, y con 296 ms se pierden 17 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 602 ms. Por encima de 500 parece roto.» → True 
 bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 3,0 ms. Por debajo de 200 se nota inmedia» → True 
 bien y acaba → Calculado. 
 bien 330 · filtro, al empezar: «El estado: dia vale «todas». Se ven 5 clases. Todavía no has pulsado nada.» → True 
@@ -231,16 +231,16 @@ bien 330 · 50: «50 milésimas: casi no da tiempo a verlo.» → True
 bien 330 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
 bien 330 · quitar, de golpe: «Quedan 6. Se ha ido la del viernes. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
 bien y es la que dice → False 
-bien 330 · quitar, con camino: «Quedan 6. Se ha ido la del martes. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien 330 · quitar, con camino: «Quedan 6. Se ha ido la del viernes. Las demás se han movido a su sitio nuevo delante de ti.» → True 
 bien y es la que dice → False 
 bien sin reglas, ninguna animación → 0 
 bien con ellas, entra animado → True 
 bien y sale animado, solo en Chrome (overlay) → [False, 'none'] 
 bien 330 · y lo cuenta: «Cerrado. Tu navegador lo ha quitado de golpe: todavía no sabe esperar a que se vaya.» → True 
 bien hasta que se va → none 
-bien 330 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 78 veces más, y con 233 ms se pierden 13 dibujos.» → True 
-bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 603 ms. Por encima de 500 parece roto.» → True 
-bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 2,0 ms. Por debajo de 200 se nota inmedia» → True 
+bien 330 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 57 veces más, y con 226 ms se pierden 13 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 605 ms. Por encima de 500 parece roto.» → True 
+bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 3,0 ms. Por debajo de 200 se nota inmedia» → True 
 bien y acaba → Calculado. 
 bien mismo resultado, y más caro mezclado → [True, True] 
 bien página 14 → [5, 1, 5] 
@@ -309,16 +309,16 @@ bien 760 · 50: «50 milésimas: casi no da tiempo a verlo.» → True
 bien 760 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
 bien 760 · quitar, de golpe: «Quedan 6. Se ha ido la del miércoles. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
 bien y es la que dice → False 
-bien 760 · quitar, con camino: «Quedan 6. Se ha ido la del jueves. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien 760 · quitar, con camino: «Quedan 6. Se ha ido la del sábado. Las demás se han movido a su sitio nuevo delante de ti.» → True 
 bien y es la que dice → False 
 bien sin reglas, ninguna animación → 0 
 bien con ellas, entra animado → True 
 bien y sale animado, solo en Chrome (overlay) → [False, 'none'] 
 bien 760 · y lo cuenta: «Cerrado. Tu navegador lo ha quitado de golpe: todavía no sabe esperar a que se vaya.» → True 
 bien hasta que se va → none 
-bien 760 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 239 veces más, y con 717 ms se pierden 42 dibujos.» → True 
-bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 605 ms. Por encima de 500 parece roto.» → True 
-bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 13 ms. Por debajo de 200 se nota inmediat» → True 
+bien 760 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 124 veces más, y con 745 ms se pierden 44 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 607 ms. Por encima de 500 parece roto.» → True 
+bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 11 ms. Por debajo de 200 se nota inmediat» → True 
 bien y acaba → Calculado. 
 bien 330 · filtro, al empezar: «El estado: dia vale «todas». Se ven 5 clases. Todavía no has pulsado nada.» → True 
 bien 330 · miércoles: «El estado: dia vale «miercoles». Se ven 1 clase. Has pulsado, y pinta() ha tocado 7 piezas.» → True 
@@ -362,18 +362,18 @@ bien 330 · 1000: «1000 milésimas. La primera vez tiene gracia. A la décima, 
 bien 330 · 0: «Salta. Estaba en un sitio y está en otro: el ojo tiene que volver a buscarla.» → True 
 bien 330 · 50: «50 milésimas: casi no da tiempo a verlo.» → True 
 bien 330 · 500: «500 milésimas. Se sigue con la vista, y no hace esperar.» → True 
-bien 330 · quitar, de golpe: «Quedan 6. Se ha ido la del sábado. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
+bien 330 · quitar, de golpe: «Quedan 6. Se ha ido la del martes. ¿Has visto cuál era, o has tenido que repasarlas?» → True 
 bien y es la que dice → False 
-bien 330 · quitar, con camino: «Quedan 6. Se ha ido la del sábado. Las demás se han movido a su sitio nuevo delante de ti.» → True 
+bien 330 · quitar, con camino: «Quedan 6. Se ha ido la del martes. Las demás se han movido a su sitio nuevo delante de ti.» → True 
 bien y es la que dice → False 
 bien sin reglas, ninguna animación → 0 
 bien con ellas, entra animado → True 
 bien y sale animado, solo en Chrome (overlay) → [False, 'none'] 
 bien 330 · y lo cuenta: «Cerrado. Tu navegador lo ha quitado de golpe: todavía no sabe esperar a que se vaya.» → True 
 bien hasta que se va → none 
-bien 330 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 180 veces más, y con 540 ms se pierden 32 dibujos.» → True 
-bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 603 ms. Por encima de 500 parece roto.» → True 
-bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 13 ms. Por debajo de 200 se nota inmediat» → True 
+bien 330 · mezclado y por turnos: «Mismo resultado. Mezclado tarda 156 veces más, y con 624 ms se pierden 37 dibujos.» → True 
+bien todo seguido, 600: «Desde que has tocado hasta que ha cambiado algo: 605 ms. Por encima de 500 parece roto.» → True 
+bien a trozos: «Desde que has tocado hasta que ha cambiado algo: 11 ms. Por debajo de 200 se nota inmediat» → True 
 bien y acaba → Calculado. 
 bien mismo resultado, y más caro mezclado → [True, True] 
 bien página 14 → [5, 1, 5] 

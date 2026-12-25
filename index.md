@@ -6,7 +6,7 @@ subtitle: cómo piensa una página
 Las cajas de las que está hecha una página, quién decide su tamaño y qué las hace cambiar. Eso es lo que se ve en este libro.
 
 :::{note} Por dónde empezar
-Serán 27 capítulos, en siete partes. El libro se está escribiendo: los que tienen enlace ya se pueden leer. Las tres primeras partes no piden saber programar.
+Son 27 capítulos, en siete partes. Las tres primeras no piden saber programar, y hasta la última no hay que instalar nada. Esa última lleva fecha, porque caduca: se revisa cada mes.
 
 Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 :::
@@ -54,7 +54,7 @@ Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 
 **Parte VII · Con herramientas**
 
-24. Por qué existen los componentes
-25. React, con lo que ya sabes
-26. Vue, Svelte, Astro…
-27. Pedírsela a una IA
+24. [Por qué existen los componentes](capitulos/24-componentes.md)
+25. [React, con lo que ya sabes](capitulos/25-react.md)
+26. [Vue, Svelte, Astro…](capitulos/26-cual.md)
+27. [Pedírsela a una IA](capitulos/27-pedirsela.md)

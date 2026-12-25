@@ -1,0 +1,1 @@
+import{n,t}from"./tarjeta.js";var e=n.map(n=>t(n,i));function r(){document.querySelector(`#total`).textContent=n.reduce((n,t)=>n+t.libres,0),n.forEach((n,t)=>{e[t].querySelector(`b`).textContent=n.libres,e[t].querySelector(`button`).disabled=n.libres===0})}function i(n){--n.libres,r()}document.querySelector(`#lista`).append(...e),r();
