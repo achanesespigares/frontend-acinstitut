@@ -1,5 +1,7 @@
 # Mirar y ver · FrontEnd · cómo piensa una página
 
+[![DOI](https://zenodo.org/badge/github/1510819957.svg)](https://doi.org/10.5281/zenodo.25641644)
+
 Libro de FrontEnd de la colección «Mirar y ver» (AC Institut): Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo»). En <https://frontend.antonychanes.com>. Siete partes y 27 capítulos. La parte VII (24 a 27) caduca: lleva su fecha y se revisa cada mes (abajo se dice cómo).
 
 ```
@@ -37,5 +39,13 @@ En `viva.mjs` nada está dibujado: el trozo de página se monta con el HTML y el
 2. `python3 comprobaciones/24.py` dice qué frase o qué número del texto ya no cuadra.
 3. A mano: las recomendaciones de react.dev, vuejs.org, svelte.dev y docs.astro.build, la tabla de versiones del capítulo 26 y los estudios del 27.
 4. Cambia la fecha de los cuatro capítulos.
+
+## Cómo citarlo
+
+Chanes Espigares, A. (2026). *Mirar y ver · FrontEnd · cómo piensa una página* (versión 0.1.0). AC Institut. <https://doi.org/10.5281/zenodo.25641645>
+
+Ese DOI lleva siempre a la 0.1.0. Para recomendar el libro en general, usa <https://doi.org/10.5281/zenodo.25641644>, que lleva a la última versión.
+
+## Licencia
 
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). © Antonio Chanes Espigares · AC Institut.
