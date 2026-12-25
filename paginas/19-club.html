@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Peón de Papel</title>
+  <style>
+    body {
+      max-width: 45rem;
+      margin-inline: auto;
+      padding: 1rem;
+      color: #222;
+      background: #fff;
+      font: 1rem/1.5 Georgia, "Times New Roman", serif;
+    }
+    h1, h2, a { color: #7A1F36; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    button { font: inherit; min-height: 44px; padding: 0 1rem; }
+    :focus-visible { outline: 3px solid #7A1F36; outline-offset: 3px; }
+    .salta {
+      position: absolute;
+      top: -5rem;
+      padding: 0.75rem 1rem;
+      background: #7A1F36;
+      color: #fff;
+    }
+    .salta:focus { top: 0; }
+  </style>
+</head>
+<body>
+  <a class="salta" href="#contenido">Saltar al contenido</a>
+  <nav>
+    <a href="01-club.html">Inicio</a>
+    <a href="09-club.html">Clases</a>
+    <a href="15-club.html">Torneo</a>
+  </nav>
+
+  <main id="contenido" tabindex="-1">
+    <h1>Torneo de invierno</h1>
+    <form action="gracias.html">
+      <fieldset>
+        <legend>¿Qué día puedes?</legend>
+        <label><input type="radio" name="dia" value="sabado" checked> Sábado</label>
+        <label><input type="radio" name="dia" value="domingo"> Domingo</label>
+      </fieldset>
+      <p><button>Apuntarme</button></p>
+    </form>
+  </main>
+</body>
+</html>

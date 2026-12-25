@@ -213,6 +213,10 @@ export const LEE = {
     const n = R.querySelectorAll("li").length, q = i.vale("ida");
     return !q ? "Mira la lista, sin fijarte en ninguna, y pulsa «Quitar una»." : "Quedan " + n + ". Se ha ido la del **" + q + "**. " + (v.modo.includes("start") ? "Las demás se han movido a su sitio nuevo **delante de ti**." : "¿Has visto cuál era, o has tenido que repasarlas?");
   },
+  empuja(R, v, i) {
+    const s = i.vale("salto"), t = i.vale("toca"), f = !R.querySelector("#ficha").classList.contains("oculto"), g = v.modo.includes("min-height"); if (!f) return "Pulsa «Abrir la página» y ve a por «Apuntarme»."; if (!R.querySelector(".socio")) return "Falta algo por llegar…";
+    return "Ha llegado el aviso, y «Apuntarme» ha bajado **" + px(s) + "**. " + (t === "socio" ? "Querías apuntarte y has tocado **«Hazte socio»**. " : t === "apuntar" ? "Le has dado a la que querías. " : "") + (g ? "Su sitio ya estaba guardado, y nada se mueve." : "Todo lo de debajo se ha movido con él.");
+  },
   entra(R, v, i) {
     const x = R.querySelector("#aviso"), a = x.matches(":popover-open"); if (i.ev && i.ev !== i.antes) { i.antes = i.ev; i.anda = x.getAnimations().length > 0; }
     return !i.ev ? "Ábrelo y ciérralo un par de veces." : (a ? "Abierto. " : "Cerrado. ") + (!v.regla.includes("starting") ? "De golpe, al entrar y al salir." : a ? "Ha entrado poco a poco, **desde lo que dice** `@starting-style`." : i.anda ? "Tu navegador ha **esperado** a que acabe de irse antes de quitarlo." : "Tu navegador lo ha quitado **de golpe**: todavía no sabe esperar a que se vaya.");

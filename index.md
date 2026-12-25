@@ -43,9 +43,9 @@ Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 
 **Parte V · Que le sirva a todo el mundo**
 
-19. Solo con el teclado
-20. Lo que oye quien no ve
-21. Rápida de verdad
+19. [Solo con el teclado](capitulos/19-teclado.md)
+20. [Lo que oye quien no ve](capitulos/20-oido.md)
+21. [Rápida de verdad](capitulos/21-rapida.md)
 
 **Parte VI · Proyectos**
 

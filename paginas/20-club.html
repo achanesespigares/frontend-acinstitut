@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torneo de invierno · El Peón de Papel</title>
+  <style>
+    body {
+      max-width: 45rem;
+      margin-inline: auto;
+      padding: 1rem;
+      color: #222;
+      background: #fff;
+      font: 1rem/1.5 Georgia, "Times New Roman", serif;
+    }
+    h1, h2, a { color: #7A1F36; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    button, input { font: inherit; min-height: 44px; padding: 0 0.75rem; }
+    :focus-visible { outline: 3px solid #7A1F36; outline-offset: 3px; }
+    .salta {
+      position: absolute;
+      top: -5rem;
+      padding: 0.75rem 1rem;
+      background: #7A1F36;
+      color: #fff;
+    }
+    .salta:focus { top: 0; }
+  </style>
+</head>
+<body>
+  <a class="salta" href="#contenido">Saltar al contenido</a>
+  <nav>
+    <a href="01-club.html">Inicio</a>
+    <a href="09-club.html">Clases</a>
+    <a href="20-club.html" aria-current="page">Torneo</a>
+  </nav>
+
+  <main id="contenido" tabindex="-1">
+    <h1>Torneo de invierno</h1>
+    <img src="torre.svg" alt="" width="130" height="73">
+    <p>Es en enero. Lee <a href="gracias.html">las bases del torneo</a>.</p>
+
+    <h2>Clases para prepararlo</h2>
+    <p>Los martes y los jueves, de 18:00 a 20:00.</p>
+
+    <h2>Apúntate</h2>
+    <form>
+      <label>Tu nombre <input name="nombre" autocomplete="name" required></label>
+      <button>Apuntarme</button>
+    </form>
+    <p id="aviso" role="status"></p>
+  </main>
+
+  <footer>Calle del Alfil, 8</footer>
+
+  <script>
+    const ficha = document.querySelector("form");
+    const aviso = document.querySelector("#aviso");
+
+    ficha.addEventListener("submit", (e) => {
+      e.preventDefault();
+      aviso.textContent = `Apuntado: ${ficha.nombre.value}. Te esperamos en enero.`;
+    });
+  </script>
+</body>
+</html>
