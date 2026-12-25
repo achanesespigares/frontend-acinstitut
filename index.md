@@ -29,9 +29,9 @@ Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 
 **Parte III · En cualquier pantalla**
 
-11. Sin medidas fijas
-12. Cuándo cambiar de forma
-13. Lo que prefiere quien mira
+11. [Sin medidas fijas](capitulos/11-medidas.md)
+12. [Cuándo cambiar de forma](capitulos/12-forma.md)
+13. [Lo que prefiere quien mira](capitulos/13-prefiere.md)
 
 **Parte IV · Que responda**
 

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Peón de Papel</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --fondo: light-dark(#fff, #1c181a);
+      --texto: light-dark(#222, #eee);
+      --vino:  light-dark(#7A1F36, #E79AAD);
+    }
+    :root:has(#claro:checked)  { color-scheme: light; }
+    :root:has(#oscuro:checked) { color-scheme: dark; }
+
+    body {
+      max-width: 55ch;
+      margin-inline: auto;
+      padding: 1rem;
+      background: var(--fondo);
+      color: var(--texto);
+      font: 1rem/1.5 Georgia, "Times New Roman", serif;
+    }
+    h1, a { color: var(--vino); }
+
+    fieldset { border: 1px solid; }
+    label { display: inline-block; padding: 0.6rem 1rem 0.6rem 0; }
+
+    h1 { animation: entra 0.6s; }
+    @keyframes entra { from { translate: -2rem 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      h1 { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1>El Peón de Papel</h1>
+  <p>El lunes no hay clase. <a href="04-ficha.html">Apúntate al torneo</a>.</p>
+  <fieldset>
+    <legend>Colores</legend>
+    <label><input type="radio" name="tema" checked> Los de mi aparato</label>
+    <label><input type="radio" name="tema" id="claro"> Claro</label>
+    <label><input type="radio" name="tema" id="oscuro"> Oscuro</label>
+  </fieldset>
+</body>
+</html>

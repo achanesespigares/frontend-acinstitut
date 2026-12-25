@@ -7,11 +7,11 @@ import json, pathlib, re, shutil, html
 from markdown_it import MarkdownIt
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; SAL = RAIZ / "vista"
 md = MarkdownIt("commonmark", {"html": True}).enable(["table"])
-PARTES = [("", ["index", "00-como-leer"]), ("Lo que dice", ["01-navegador", "02-cosa", "03-enlaces", "04-formulario"]), ("Cómo se ve", ["05-gana", "06-caja", "07-letra", "08-fila", "09-cuadricula", "10-encima"])]
+PARTES = [("", ["index", "00-como-leer"]), ("Lo que dice", ["01-navegador", "02-cosa", "03-enlaces", "04-formulario"]), ("Cómo se ve", ["05-gana", "06-caja", "07-letra", "08-fila", "09-cuadricula", "10-encima"]), ("En cualquier pantalla", ["11-medidas", "12-forma", "13-prefiere"])]
 idc = lambda f: "inicio" if f == "index" else "c-" + f
 def formula(m):
     """Las fórmulas del libro son sumas cortas: basta con letras en cursiva y dos símbolos."""
-    t = m[1].replace(r"\cdot", "·").replace(r"\max", "máx").replace("-", "−").replace("{,}", ",").replace(r"\le", "≤")
+    t = m[1].replace(r"\cdot", "·").replace(r"\max", "máx").replace(r"\min", "mín").replace(r"\qquad", " ").replace("-", "−").replace("{,}", ",").replace(r"\le", "≤")
     t = re.sub(r"\\text\{([^}]*)\}", r"\1", t); t = re.sub(r"\\frac\{(.*)\}\{(.*)\}", r"(\1) / (\2)", t); t = re.sub(r"([A-Za-z])_(\d)", r"<i>\1</i><sub>\2</sub>", t); t = re.sub(r"(?<![\w<>/áéíóú])([A-Z])(?![\w>áéíóú])", r"<i>\1</i>", t)
     return '<span class="mat">' + re.sub(r"(?<![a-zá<>/])([a-z])(?![a-zá>])", r"<i>\1</i>", t) + "</span>"
 def bloques(lineas):
@@ -99,8 +99,8 @@ li{{margin:.35em 0}}.mat{{font-family:Georgia,'Times New Roman',serif;font-size:
 <header>{logo}<strong>FrontEnd</strong><span class="pil">Primeros capítulos</span><button>Capítulos</button></header>
 <main><nav aria-label="Capítulos">{"".join(nav)}</nav><div>{"".join(arts)}</div></main>
 <script type="module">
-import viva from "./widgets/viva.mjs"; import escribe from "./widgets/escribe.mjs"; import elige from "./widgets/elige.mjs"; import imagen from "./widgets/imagen.mjs"; import formulario from "./widgets/formulario.mjs"; import quien from "./widgets/quien.mjs"; import contraste from "./widgets/contraste.mjs"; import rutas from "./widgets/rutas.mjs"; import hilo from "./widgets/hilo.mjs";
-const W = {{ viva, escribe, elige, imagen, formulario, quien, contraste, rutas, hilo }};
+import viva from "./widgets/viva.mjs"; import escribe from "./widgets/escribe.mjs"; import elige from "./widgets/elige.mjs"; import imagen from "./widgets/imagen.mjs"; import formulario from "./widgets/formulario.mjs"; import quien from "./widgets/quien.mjs"; import contraste from "./widgets/contraste.mjs"; import pide from "./widgets/pide.mjs"; import rutas from "./widgets/rutas.mjs"; import hilo from "./widgets/hilo.mjs";
+const W = {{ viva, escribe, elige, imagen, formulario, quien, contraste, pide, rutas, hilo }};
 const N = document.querySelector("nav"), B = document.querySelector("header button");
 function ve() {{
   const id = decodeURIComponent(location.hash.slice(1)) || "inicio", a = document.getElementById(id) || document.getElementById("inicio");

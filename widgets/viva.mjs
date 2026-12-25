@@ -1,6 +1,7 @@
 // viva.mjs · Una página viva: su CSS, el resultado de verdad y lo que mide (libro de FrontEnd · AC Institut · anywidget para MyST / Jupyter Book 2)
 // Nada está dibujado: el trozo de página se monta con ese HTML y ese CSS, aislado del resto, y las medidas las da el navegador de quien lee.
 // Con «marco», la página va en un marco propio, con su barra y su html (para rem, fixed, sticky y popover). Con «ve» se enseña ese texto en vez del CSS.
+// Con «pantalla» (el nombre de un mando), el marco tiene de verdad ese ancho y se enseña encogido: sus @media responden como en esa ventana. «vidrio» fija cuánto mide en la página, como un móvil, y «anchos» traduce el valor del mando a píxeles. Con «rehaz» se vuelve a montar el HTML en cada cambio.
 // En el capítulo: html, css (con huecos {nombre}), base (colores y letra, que no se enseñan), mandos, capas (qué caja se pinta por capas) y lee (qué se cuenta).
 const ESTILOS = `
 .vv{ --acento:#7A1F36; --suave:#F6F0EE; --oscuro:#5A1628; --verde:#0b6b62; --banda:#6B6B6B; --fila:#D4D4D4; --fondo:#F4F4F4; --sub:#333; --tinta:#111;
@@ -125,10 +126,51 @@ export const LEE = {
     if (p !== m.hasAttribute("popover")) { if (p) { m.setAttribute("popover", "manual"); m.showPopover(); } else m.removeAttribute("popover"); }
     return p ? "El menú está en la **capa de arriba**: fuera de la tarjeta, por encima de la foto y sin que nadie lo recorte." : "La tarjeta corta lo que se le sale, y la foto tapa lo demás. El 9999 **no sirve de nada**.";
   },
+  movil(R, v, i) {
+    return i.W > 500 ? "El móvil hace como si midiera **" + i.W + "** y lo encoge todo hasta que cabe. Una letra de 16 se ve como si fuera de **" + es(16 * 390 / i.W) + "**." : "El móvil mide sus **" + i.W + "**, y no encoge nada. La letra de 16 se ve de 16.";
+  },
+  cabe(R, v, i) {
+    const f = R.querySelector(".foto").getBoundingClientRect().width, s = R.scrollingElement.scrollWidth - i.W;
+    return "La ventana mide " + i.W + " y la foto, **" + es(f) + "**. " + (s > 1 ? "Se sale " + px(s) + ": hay que mover la página de lado, y **también el texto**." : f < 499 ? "Cabe." : "Cabe, y no crece más de 500.");
+  },
+  pinza(R, v, i) {
+    const t = parseFloat(getComputedStyle(R.querySelector("h1")).fontSize), q = i.W * .05;
+    return "El 5 % de " + i.W + " son " + es(q) + ". " + (q < 24 ? "Es poco, y manda **el mínimo**" : q > 48 ? "Es mucho, y manda **el máximo**" : "Está entre 24 y 48, y manda **la ventana**") + ". El título sale de **" + es(t) + "**.";
+  },
+  elegida(R, v, i) {
+    const m = R.querySelector("img"), k = m.srcset.split(", ").find(x => m.currentSrc && x.startsWith(m.currentSrc)), w = k && +k.match(/(\d+)w$/)[1], d = i.densidad;
+    return w ? "El hueco mide " + i.W + " y tu pantalla pone " + es(d) + (d === 1 ? " punto" : " puntos") + " por píxel. Hacen falta " + Math.round(i.W * d) + ". Tu navegador ha pedido **la de " + w + "**." + (w > 400 && w / 2 >= i.W * d ? " Le bastaba una más pequeña, pero esta **ya la tenía**." : "") : "Pidiendo la foto…";
+  },
+  corte(R, v, i) {
+    const h = R.querySelector("header"), fila = getComputedStyle(h).flexDirection === "row", n = R.querySelector("nav").getBoundingClientRect(), t = R.querySelector("b").getBoundingClientRect(), roto = fila && (n.height > 34 || t.height > 34);
+    return "La ventana mide " + i.W + " y el corte está en " + v.corte + ". " + (fila ? "**Sí** llega: el nombre y el menú, en fila." + (roto ? " Pero no caben, y **se parten en dos líneas**: has cortado demasiado pronto." : "") : "**No** llega: uno debajo del otro.");
+  },
+  ficha(R, v, i) {
+    const p = R.querySelector("p"), dos = getComputedStyle(R.querySelector(".ficha")).gridTemplateColumns.split(" ").length > 1, a = p.getBoundingClientRect().width, w = p.style;
+    w.cssText = "white-space:nowrap;width:max-content;max-width:none"; const n = Math.round(p.textContent.length * a / p.getBoundingClientRect().width); w.cssText = ""; const libre = Math.round(i.W - 16 - p.getBoundingClientRect().right);
+    return (dos ? "La foto, al lado. " : "La foto, encima. ") + "En cada línea caben unas **" + n + " letras**. " + (dos && n < 40 ? "Son muy pocas: has cambiado **demasiado pronto**." : !dos && libre > 200 ? "Y a la derecha sobran " + libre + ": has cambiado **demasiado tarde**." : dos ? "Se lee a gusto." : "Todavía no cabe la foto al lado.");
+  },
+  huecos(R, v, i) {
+    const [a, b] = [...R.querySelectorAll(".tarjeta")].map(x => [Math.round(x.parentElement.getBoundingClientRect().width), getComputedStyle(x).display === "flex"]), t = x => (x[1] ? "en fila" : "en columna");
+    return "Ventana de " + i.W + ". La tarjeta de la izquierda tiene " + a[0] + " de hueco y va **" + t(a) + "**. La de la derecha tiene " + b[0] + " y va **" + t(b) + "**." + (b[1] && b[0] < 300 ? " Ahí no cabe, pero **la ventana no lo sabe**." : a[1] !== b[1] ? " La misma tarjeta, y cada una **a lo suyo**." : "");
+  },
+  cqi(R, v) {
+    const t = parseFloat(getComputedStyle(R.querySelector("h3")).fontSize), q = R.querySelector(".hueco").clientWidth * .08;
+    return "El 8 % del hueco son " + es(q) + ". " + (t > q + .5 ? "Es poco, y se queda en el mínimo: " : t < q - .5 ? "Es mucho, y se queda en el máximo: " : "El título mide eso: ") + "**" + es(t) + "**. La ventana no cuenta para nada.";
+  },
+  tema(R, v) {
+    const p = R.querySelector(".pagina"), n = c => c.match(/[\d.]+/g).slice(0, 3).map(x => { const y = x / 255; return y <= .04045 ? y / 12.92 : ((y + .055) / 1.055) ** 2.4; }), L = c => { const [r, g, b] = n(c); return .2126 * r + .7152 * g + .0722 * b; };
+    const f = L(getComputedStyle(p).backgroundColor), K = e => { const y = L(getComputedStyle(e).color); return (Math.max(y, f) + .05) / (Math.min(y, f) + .05); }, d = x => (Math.floor(x * 10) / 10).toFixed(1).replace(".", ","), a = K(R.querySelector("a"));
+    return (v.modo === "light dark" ? "Lo decide tu aparato, y pide **" + (f < .2 ? "oscuro" : "claro") + "**. " : "") + "Contraste del texto: " + d(K(p)) + ". Contraste del enlace: **" + d(a) + "**" + (a < 4.5 ? ". **No llega a 4,5**: ese vino era para fondo blanco." : ". Se lee.");
+  },
+  dedo(R, v) {
+    const l = +v.lado, h = +v.hueco, c = R.querySelector(".dedo"), r = c.offsetWidth / 2, cx = c.offsetLeft + r, cy = c.offsetTop + r, n = [...R.querySelectorAll(".boton")].filter(b => { const x = Math.max(b.offsetLeft, Math.min(cx, b.offsetLeft + b.offsetWidth)), y = Math.max(b.offsetTop, Math.min(cy, b.offsetTop + b.offsetHeight)); return (x - cx) ** 2 + (y - cy) ** 2 < r * r - .01; }).length;
+    return "El dedo toca **" + (n === 1 ? "un botón" : n + " botones") + "**. " + (l >= 44 ? "Con 44 o más, cumplen también la recomendación exigente." : l >= 24 ? "Con 24 o más, cumplen el mínimo de la norma." : l + h >= 24 ? "Miden menos de 24, pero están lo bastante separados: la norma lo admite." : "Miden menos de 24 y están pegados: **no cumplen** la norma.");
+  },
 };
 const MEMO = new Map();
 function render({ model, el }) {
-  const g = k => model.get(k), T = g("titulo"), M = g("mandos") || [], V = MEMO.get(T) || Object.fromEntries(M.map(m => [m.nombre, m.valor])); MEMO.set(T, V);
+  const raiz = location.pathname.includes("/capitulos/") ? location.origin + location.pathname.split("/capitulos/")[0] + "/paginas/" : new URL("paginas/", document.baseURI).href, g = k => (k === "html" ? model.get(k).replaceAll("{paginas}", raiz) : model.get(k)), T = g("titulo"), M = g("mandos") || [], V = MEMO.get(T + g("lee") + g("css")) || Object.fromEntries(M.map(m => [m.nombre, m.valor])); MEMO.set(T + g("lee") + g("css"), V);
   el.innerHTML = "<style>" + ESTILOS + '</style><div class="vv"><div class="vv-cab"><span class="vv-tit"></span><span class="vv-etq"></span></div><p class="vv-idea"></p><div class="vv-man">' + M.map((m, i) => m.opciones
     ? '<div class="vv-ops" role="group" data-i="' + i + '">' + m.opciones.map(o => '<button type="button" data-v="' + esc(o[0]) + '">' + esc(o[1]) + "</button>").join("") + "</div>"
     : '<label class="vv-des">' + esc(m.texto) + ': <b></b><input type="range" data-i="' + i + '" min="' + m.min + '" max="' + m.max + '" step="' + (m.paso || 1) + '"></label>').join("") + '</div><div class="vv-dos' + (g("ancho") ? " apila" : "") + '"><pre class="vv-cod"></pre><div class="vv-esc"><div class="vv-caj"></div></div></div>' + (g("capas") ? '<ul class="vv-ley">' + Object.entries(TONO).map(([k, t]) => '<li><i style="background:' + t + '"></i><span data-k="' + k + '"></span></li>').join("") + "</ul>" : "") + '<p class="vv-narr" aria-live="polite"></p></div>';
@@ -140,13 +182,18 @@ function render({ model, el }) {
   const cuerpo = (raiz, hoja) => "<style>" + raiz + ".hoja{" + hoja + "}" + (g("base") || "") + "</style><style></style>";
   if (g("marco")) {
     const f = document.createElement("iframe"); f.title = T; f.style.height = g("marco") + "px"; C.append(f);
-    f.onload = () => { lista(f.contentDocument); f.contentWindow.addEventListener("scroll", cuenta_, { passive: true }); pinta(); };
+    f.onload = () => { lista(f.contentDocument); f.contentWindow.addEventListener("scroll", cuenta_, { passive: true }); f.contentWindow.addEventListener("resize", cuenta_); pinta(); };
     f.srcdoc = '<!doctype html><html lang="es"><head>' + cuerpo("body{margin:0;" + letra + "}", "") + '</head><body><div class="hoja">' + g("html") + "</div></body></html>";
   } else {
     const o = C.attachShadow({ mode: "open" });
     o.innerHTML = cuerpo(":host{all:initial;display:block}", "position:relative;" + letra + (L ? "width:" + L + "px;transform-origin:0 0;" : "")) + '<div class="hoja">' + g("html") + "</div>"; lista(o);
   }
-  function cuenta_() { q(".vv-narr").innerHTML = md(LEE[g("lee")](R, V)); }
+  const P = g("pantalla"), I = {};
+  function cuenta_() { q(".vv-narr").innerHTML = md(LEE[g("lee")](R, V, I)); }
+  function pantalla() {
+    const f = C.querySelector("iframe"), W = (g("anchos") || {})[V[P]] || +V[P], a = Math.min(E.clientWidth - 30, g("vidrio") || W), k = a / W; I.W = W; I.densidad = devicePixelRatio;
+    f.style.cssText = "box-sizing:content-box;max-width:none;width:" + W + "px;height:" + g("marco") / k + "px;transform-origin:0 0;transform:scale(" + k + ");border-width:" + 1 / k + "px"; C.style.cssText = "margin:0 auto;overflow:hidden;width:" + (a + 2) + "px;height:" + (g("marco") + 2) + "px";
+  }
   function capas() {
     H.querySelectorAll(".vv-capa").forEach(x => x.remove()); const x = H.querySelector(g("capas")), m = mide(x), X = x.offsetLeft, Y = x.offsetTop;
     const pinta = (k, l, t, w, h) => { const d = document.createElement("div"); d.className = "vv-capa"; d.style.cssText = "position:absolute;z-index:-1;left:" + l + "px;top:" + t + "px;width:" + w + "px;height:" + h + "px;background:" + TONO[k]; H.append(d); };
@@ -157,8 +204,10 @@ function render({ model, el }) {
   }
   function pinta() {
     M.forEach((m, i) => { if (m.opciones) el.querySelectorAll('.vv-ops[data-i="' + i + '"] button').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === String(V[m.nombre]))); else { const x = q('input[data-i="' + i + '"]'); x.value = V[m.nombre]; x.previousElementSibling.textContent = String(V[m.nombre]).replace(".", ",") + (m.unidad || ""); } });
-    if (H) css.textContent = pon(g("css"), v => v); q(".vv-cod").innerHTML = ve.split(/(\{\w+\})/).map(s => { const k = s.slice(1, -1); return /^\{\w+\}$/.test(s) && k in V ? "<mark>" + esc(V[k]) + "</mark>" : esc(s); }).join("");
+    if (H) css.textContent = pon(g("css"), v => v); q(".vv-cod").innerHTML = ve.split(/(\{\w+\})/).map(s => { const k = s.slice(1, -1); return /^\{\w+\}$/.test(s) && k in V ? V[k] === "" ? "" : "<mark>" + esc(V[k]) + "</mark>" : esc(s); }).join("");
+    if (P) pantalla();
     if (!H) return;
+    if (g("rehaz")) { H.innerHTML = ""; void H.offsetWidth; H.innerHTML = g("html"); H.querySelectorAll("img").forEach(m => { m.onload = cuenta_; }); }
     if (cuenta) todos.forEach((x, i) => { x.style.display = i < V[cuenta.nombre] ? "" : "none"; });
     if (L) { const p = E.clientWidth - 28, k = Math.min(1, p / L); H.style.transform = k < 1 ? "scale(" + k + ")" : ""; C.style.width = L * k + "px"; C.style.margin = "0 auto"; C.style.height = H.offsetHeight * k + "px"; }
     if (g("capas")) capas(); cuenta_();

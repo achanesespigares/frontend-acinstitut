@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Peón de Papel</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #222;
+      background: #fff;
+      font: 1rem/1.5 Georgia, "Times New Roman", serif;
+    }
+    h1, h2 { color: #7A1F36; line-height: 1.2; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem); }
+    a { color: #7A1F36; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 2rem;
+      padding: 1rem;
+      border-bottom: 1px solid #ccc;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+
+    main {
+      display: grid;
+      gap: 0 2rem;
+      max-width: 70rem;
+      margin-inline: auto;
+      padding: 0 1rem 2rem;
+    }
+
+    .clases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+      gap: 1rem;
+    }
+    .clase { padding: 1rem; border: 1px solid #ccc; }
+
+    .hueco { container-type: inline-size; }
+    .torneo img { max-width: 100%; height: auto; }
+
+    /* si el torneo tiene sitio, la torre va al lado */
+    @container (width >= 28rem) {
+      .torneo { display: flex; gap: 1.5rem; }
+      .torneo img { width: 40%; }
+    }
+
+    /* si la ventana tiene sitio, el torneo va a la derecha */
+    @media (width >= 55rem) {
+      main { grid-template-columns: 1fr 18rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>El Peón de Papel</h1>
+    <nav>
+      <a href="#clases">Clases</a>
+      <a href="#torneo">Torneo</a>
+      <a href="04-ficha.html">Apúntate</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2 id="clases">Clases</h2>
+      <div class="clases">
+        <div class="clase"><strong>Lunes</strong><br>Iniciación, a las 18:00</div>
+        <div class="clase"><strong>Martes</strong><br>Aperturas, a las 19:00</div>
+        <div class="clase"><strong>Miércoles</strong><br>Finales, a las 19:00</div>
+        <div class="clase"><strong>Viernes</strong><br>Partidas rápidas, a las 20:00</div>
+      </div>
+    </section>
+    <section class="hueco">
+      <h2 id="torneo">Torneo</h2>
+      <div class="torneo">
+        <img src="torre.svg" width="260" height="146" alt="Una torre de ajedrez">
+        <p>En enero, a siete rondas. <a href="04-ficha.html">Apúntate</a>.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

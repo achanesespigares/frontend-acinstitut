@@ -1,0 +1,300 @@
+== chromium 159.0.8154.112
+bien un móvil, con «» → 980 
+bien un móvil, con «<meta name="viewport" content="width=device-width, i» → 390 
+bien un móvil, con «<meta name="viewport" content="width=390">» → 390 
+bien 500, max-width 500 y 100 % en 360 → [[500, True], [360, False], [360, False]] 
+bien y en 900 → [500, 900] 
+bien clamp a 360, 480, 700, 960 y 1200 → [24, 24, 35, 48, 48] 
+bien ej. 2 → [16, 24, 32] 
+bien a medida: 24 en 320, 48 en 1200 (con márgenes, a 340 y 1180) → [23.936, 47.96] 
+bien ej. 6 → [16, 28, 40] 
+bien ej. 1: solo se sale la caja → [False, True, False] 
+bien srcset con 1 puntos: la más pequeña que llega → [400, 400, 400, 800, 800, 1600] 
+bien srcset con 2 puntos: la más pequeña que llega → [400, 800, 800, 1600, 1600, 1600] 
+bien srcset con 3 puntos: la más pequeña que llega → [800, 1600, 1600, 1600, 1600, 1600] 
+bien ancho de verdad de las tres fotos → [400, 800, 1600] 
+bien dvh, aspect-ratio y object-fit → [True, True, True] 
+bien los rangos y min-width, lo mismo → ['rgb(255, 0, 0)', 'rgb(0, 0, 255)', 'rgb(255, 0, 0)', 'rgb(0, 0, 255)'] 
+bien @container: hueco de 400, de 200, sin container-type, y preguntándose a sí misma → ['flex', 'block', 'block', 'block'] 
+bien :has cuenta: 3 y 4 → ['rgb(255, 0, 0)', 'rgb(0, 0, 255)'] 
+    la página 12: {320: [False, 1, False, False, True], 400: [False, 1, False, False, True], 520: [True, 2, False, True, True], 700: [True, 3, False, True, True], 860: [True, 3, False, True, True], 900: [True, 2, True, False, True], 1200: [True, 3, True, False, True]}
+bien página 12 a 320, 700 y 1200 → [[False, 1, False, False, True], [True, 3, False, True, True], [True, 3, True, False, True]] 
+bien página 13, aparato en light: el suyo, claro, oscuro → ['rgb(255, 255, 255)', 'rgb(255, 255, 255)', 'rgb(28, 24, 26)'] 
+bien página 13, aparato en dark: el suyo, claro, oscuro → ['rgb(28, 24, 26)', 'rgb(255, 255, 255)', 'rgb(28, 24, 26)'] 
+bien página 13, movimiento reduce → none 
+bien página 13, movimiento no-preference → entra 
+bien ej. 3: sin color-scheme, siempre claro → ['rgb(34, 34, 34)', 'rgb(238, 238, 238)'] 
+bien contrastes de la página 13 → [True, True, True, True, True] 
+bien 760 · sin la línea: «El móvil hace como si midiera 980 y lo encoge todo hasta que cabe. Una letra de 16 se ve como si fuera de 6,4.…» → True 
+bien 760 · con ella: «El móvil mide sus 390, y no encoge nada. La letra de 16 se ve de 16.…» → True 
+bien 760 · la foto: «La ventana mide 360 y la foto, 500. Se sale 152 píxeles: hay que mover la página de lado, y también el texto.…» → True 
+bien 760 · max-width: «La ventana mide 360 y la foto, 336. Cabe.…» → True 
+bien 760 · max-width ancha: «La ventana mide 640 y la foto, 500. Cabe, y no crece más de 500.…» → True 
+bien 760 · 100 %: «La ventana mide 640 y la foto, 616. Cabe, y no crece más de 500.…» → True 
+bien 760 · clamp 360: «El 5 % de 360 son 18. Es poco, y manda el mínimo. El título sale de 24.…» → True 
+bien 760 · clamp 700: «El 5 % de 700 son 35. Está entre 24 y 48, y manda la ventana. El título sale de 35.…» → True 
+bien 760 · clamp 1200: «El 5 % de 1200 son 60. Es mucho, y manda el máximo. El título sale de 48.…» → True 
+bien 760 · srcset 300: «El hueco mide 300 y tu pantalla pone 1 punto por píxel. Hacen falta 300. Tu navegador ha pedido la de 400.…» → True 
+bien 760 · srcset 700: «El hueco mide 700 y tu pantalla pone 1 punto por píxel. Hacen falta 700. Tu navegador ha pedido la de 800.…» → True 
+bien 760 · srcset 1200: «El hueco mide 1200 y tu pantalla pone 1 punto por píxel. Hacen falta 1200. Tu navegador ha pedido la de 1600.…» → True 
+bien de vuelta a 300, o la justa o una que ya tenía → True 
+bien 760 · menú: «La ventana mide 380 y el corte está en 360. Sí llega: el nombre y el menú, en fila. Pero no caben, y se parten…» → True 
+bien 760 · sin llegar: «La ventana mide 380 y el corte está en 700. No llega: uno debajo del otro.…» → True 
+    menú: cortes sin partirse desde 440
+bien y de ahí en adelante, todos → [440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700] 
+bien foto y texto: cortes que van bien en todas las ventanas → [540, 560, 580, 600, 620, 640, 660, 680, 700, 720, 740] 
+bien 760 · a la ventana: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 760 · al hueco: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 760 · los dos, en columna: «Ventana de 360. La tarjeta de la izquierda tiene 213 de hueco y va en columna. La de la derecha tiene 107 y va…» → True 
+bien 760 · cqi: «El 8 % del hueco son 24. El título mide eso: 24. La ventana no cuenta para nada.…» → True 
+bien 760 · cqi 160: «El 8 % del hueco son 12,8. Es poco, y se queda en el mínimo: 16. La ventana no cuenta para nada.…» → True 
+bien 760 · cqi 480: «El 8 % del hueco son 38,4. Es mucho, y se queda en el máximo: 32. La ventana no cuenta para nada.…» → True 
+bien 760 · oscuro, mismo vino: «Contraste del texto: 15,1. Contraste del enlace: 1,7. No llega a 4,5: ese vino era para fondo blanco.…» → True 
+bien 760 · oscuro, otro vino: «Contraste del texto: 15,1. Contraste del enlace: 8,0. Se lee.…» → True 
+bien 760 · claro: «Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 760 · el del aparato: «Lo decide tu aparato, y pide claro. Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 760 · dedo: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien 760 · 20 y 2: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 760 · 24: «El dedo toca 3 botones. Con 24 o más, cumplen el mínimo de la norma.…» → True 
+bien 760 · 44: «El dedo toca un botón. Con 44 o más, cumplen también la recomendación exigente.…» → True 
+bien 760 · ej. 4: 16 y 4: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 760 · ej. 4: 20 y 8: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien 330 · sin la línea: «El móvil hace como si midiera 980 y lo encoge todo hasta que cabe. Una letra de 16 se ve como si fuera de 6,4.…» → True 
+bien 330 · con ella: «El móvil mide sus 390, y no encoge nada. La letra de 16 se ve de 16.…» → True 
+bien 330 · la foto: «La ventana mide 360 y la foto, 500. Se sale 152 píxeles: hay que mover la página de lado, y también el texto.…» → True 
+bien 330 · max-width: «La ventana mide 360 y la foto, 336. Cabe.…» → True 
+bien 330 · max-width ancha: «La ventana mide 640 y la foto, 500. Cabe, y no crece más de 500.…» → True 
+bien 330 · 100 %: «La ventana mide 640 y la foto, 616. Cabe, y no crece más de 500.…» → True 
+bien 330 · clamp 360: «El 5 % de 360 son 18. Es poco, y manda el mínimo. El título sale de 24.…» → True 
+bien 330 · clamp 700: «El 5 % de 700 son 35. Está entre 24 y 48, y manda la ventana. El título sale de 35.…» → True 
+bien 330 · clamp 1200: «El 5 % de 1200 son 60. Es mucho, y manda el máximo. El título sale de 48.…» → True 
+bien 330 · srcset 300: «El hueco mide 300 y tu pantalla pone 1 punto por píxel. Hacen falta 300. Tu navegador ha pedido la de 400.…» → True 
+bien 330 · srcset 700: «El hueco mide 700 y tu pantalla pone 1 punto por píxel. Hacen falta 700. Tu navegador ha pedido la de 800.…» → True 
+bien 330 · srcset 1200: «El hueco mide 1200 y tu pantalla pone 1 punto por píxel. Hacen falta 1200. Tu navegador ha pedido la de 1600.…» → True 
+bien de vuelta a 300, o la justa o una que ya tenía → True 
+bien 330 · menú: «La ventana mide 380 y el corte está en 360. Sí llega: el nombre y el menú, en fila. Pero no caben, y se parten…» → True 
+bien 330 · sin llegar: «La ventana mide 380 y el corte está en 700. No llega: uno debajo del otro.…» → True 
+    menú: cortes sin partirse desde 440
+bien y de ahí en adelante, todos → [440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700] 
+bien 330 · a la ventana: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 330 · al hueco: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 330 · los dos, en columna: «Ventana de 360. La tarjeta de la izquierda tiene 213 de hueco y va en columna. La de la derecha tiene 107 y va…» → True 
+bien 330 · cqi: «El 8 % del hueco son 24. El título mide eso: 24. La ventana no cuenta para nada.…» → True 
+bien 330 · cqi 160: «El 8 % del hueco son 12,8. Es poco, y se queda en el mínimo: 16. La ventana no cuenta para nada.…» → True 
+bien 330 · cqi 480: «El 8 % del hueco son 38,4. Es mucho, y se queda en el máximo: 32. La ventana no cuenta para nada.…» → True 
+bien 330 · oscuro, mismo vino: «Contraste del texto: 15,1. Contraste del enlace: 1,7. No llega a 4,5: ese vino era para fondo blanco.…» → True 
+bien 330 · oscuro, otro vino: «Contraste del texto: 15,1. Contraste del enlace: 8,0. Se lee.…» → True 
+bien 330 · claro: «Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 330 · el del aparato: «Lo decide tu aparato, y pide claro. Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 330 · dedo: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien 330 · 20 y 2: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 330 · 24: «El dedo toca 3 botones. Con 24 o más, cumplen el mínimo de la norma.…» → True 
+bien 330 · 44: «El dedo toca un botón. Con 44 o más, cumplen también la recomendación exigente.…» → True 
+bien 330 · ej. 4: 16 y 4: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 330 · ej. 4: 20 y 8: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien lo que contesta el aparato → ['Oscuro', 'Sí, menos'] 
+bien la cinta: ¿se mueve?, y lo que dice → [False, True] 
+bien cambia sola, sin recargar → Claro 
+bien lo que contesta el aparato → ['Claro', 'No lo pide'] 
+bien la cinta: ¿se mueve?, y lo que dice → [True, False] 
+bien cambia sola, sin recargar → Oscuro 
+== firefox 155.0
+bien 500, max-width 500 y 100 % en 360 → [[500, True], [360, False], [360, False]] 
+bien y en 900 → [500, 900] 
+bien clamp a 360, 480, 700, 960 y 1200 → [24, 24, 35, 48, 48] 
+bien ej. 2 → [16, 24, 32] 
+bien a medida: 24 en 320, 48 en 1200 (con márgenes, a 340 y 1180) → [23.9375, 47.9375] 
+bien ej. 6 → [16, 28, 40] 
+bien ej. 1: solo se sale la caja → [False, True, False] 
+bien srcset con 1 puntos: la más pequeña que llega → [400, 400, 400, 800, 800, 1600] 
+bien srcset con 2 puntos: la más pequeña que llega → [400, 800, 800, 1600, 1600, 1600] 
+bien srcset con 3 puntos: la más pequeña que llega → [800, 1600, 1600, 1600, 1600, 1600] 
+bien ancho de verdad de las tres fotos → [400, 800, 1600] 
+bien dvh, aspect-ratio y object-fit → [True, True, True] 
+bien los rangos y min-width, lo mismo → ['rgb(255, 0, 0)', 'rgb(0, 0, 255)', 'rgb(255, 0, 0)', 'rgb(0, 0, 255)'] 
+bien @container: hueco de 400, de 200, sin container-type, y preguntándose a sí misma → ['flex', 'block', 'block', 'block'] 
+bien :has cuenta: 3 y 4 → ['rgb(255, 0, 0)', 'rgb(0, 0, 255)'] 
+bien con la letra al doble, el corte de 40rem llega a 1280 → [False, False, True] 
+    la página 12: {320: [False, 1, False, False, True], 400: [False, 1, False, False, True], 520: [True, 2, False, True, True], 700: [True, 3, False, True, True], 860: [True, 3, False, True, True], 900: [True, 2, True, False, True], 1200: [True, 3, True, False, True]}
+bien página 12 a 320, 700 y 1200 → [[False, 1, False, False, True], [True, 3, False, True, True], [True, 3, True, False, True]] 
+bien página 13, aparato en light: el suyo, claro, oscuro → ['rgb(255, 255, 255)', 'rgb(255, 255, 255)', 'rgb(28, 24, 26)'] 
+bien página 13, aparato en dark: el suyo, claro, oscuro → ['rgb(28, 24, 26)', 'rgb(255, 255, 255)', 'rgb(28, 24, 26)'] 
+bien página 13, movimiento reduce → none 
+bien página 13, movimiento no-preference → entra 
+bien ej. 3: sin color-scheme, siempre claro → ['rgb(34, 34, 34)', 'rgb(238, 238, 238)'] 
+bien contrastes de la página 13 → [True, True, True, True, True] 
+bien 760 · sin la línea: «El móvil hace como si midiera 980 y lo encoge todo hasta que cabe. Una letra de 16 se ve como si fuera de 6,4.…» → True 
+bien 760 · con ella: «El móvil mide sus 390, y no encoge nada. La letra de 16 se ve de 16.…» → True 
+bien 760 · la foto: «La ventana mide 360 y la foto, 500. Se sale 152 píxeles: hay que mover la página de lado, y también el texto.…» → True 
+bien 760 · max-width: «La ventana mide 360 y la foto, 336. Cabe.…» → True 
+bien 760 · max-width ancha: «La ventana mide 640 y la foto, 500. Cabe, y no crece más de 500.…» → True 
+bien 760 · 100 %: «La ventana mide 640 y la foto, 616. Cabe, y no crece más de 500.…» → True 
+bien 760 · clamp 360: «El 5 % de 360 son 18. Es poco, y manda el mínimo. El título sale de 24.…» → True 
+bien 760 · clamp 700: «El 5 % de 700 son 35. Está entre 24 y 48, y manda la ventana. El título sale de 35.…» → True 
+bien 760 · clamp 1200: «El 5 % de 1200 son 60. Es mucho, y manda el máximo. El título sale de 48.…» → True 
+bien 760 · srcset 300: «El hueco mide 300 y tu pantalla pone 1 punto por píxel. Hacen falta 300. Tu navegador ha pedido la de 400.…» → True 
+bien 760 · srcset 700: «El hueco mide 700 y tu pantalla pone 1 punto por píxel. Hacen falta 700. Tu navegador ha pedido la de 800.…» → True 
+bien 760 · srcset 1200: «El hueco mide 1200 y tu pantalla pone 1 punto por píxel. Hacen falta 1200. Tu navegador ha pedido la de 1600.…» → True 
+bien de vuelta a 300, o la justa o una que ya tenía → True 
+bien 760 · menú: «La ventana mide 380 y el corte está en 360. Sí llega: el nombre y el menú, en fila. Pero no caben, y se parten…» → True 
+bien 760 · sin llegar: «La ventana mide 380 y el corte está en 700. No llega: uno debajo del otro.…» → True 
+    menú: cortes sin partirse desde 440
+bien y de ahí en adelante, todos → [440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700] 
+bien foto y texto: cortes que van bien en todas las ventanas → [540, 560, 580, 600, 620, 640, 660, 680, 700, 720, 740] 
+bien 760 · a la ventana: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 760 · al hueco: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 760 · los dos, en columna: «Ventana de 360. La tarjeta de la izquierda tiene 213 de hueco y va en columna. La de la derecha tiene 107 y va…» → True 
+bien 760 · cqi: «El 8 % del hueco son 24. El título mide eso: 24. La ventana no cuenta para nada.…» → True 
+bien 760 · cqi 160: «El 8 % del hueco son 12,8. Es poco, y se queda en el mínimo: 16. La ventana no cuenta para nada.…» → True 
+bien 760 · cqi 480: «El 8 % del hueco son 38,4. Es mucho, y se queda en el máximo: 32. La ventana no cuenta para nada.…» → True 
+bien 760 · oscuro, mismo vino: «Contraste del texto: 15,1. Contraste del enlace: 1,7. No llega a 4,5: ese vino era para fondo blanco.…» → True 
+bien 760 · oscuro, otro vino: «Contraste del texto: 15,1. Contraste del enlace: 8,0. Se lee.…» → True 
+bien 760 · claro: «Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 760 · el del aparato: «Lo decide tu aparato, y pide claro. Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 760 · dedo: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien 760 · 20 y 2: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 760 · 24: «El dedo toca 3 botones. Con 24 o más, cumplen el mínimo de la norma.…» → True 
+bien 760 · 44: «El dedo toca un botón. Con 44 o más, cumplen también la recomendación exigente.…» → True 
+bien 760 · ej. 4: 16 y 4: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 760 · ej. 4: 20 y 8: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien 330 · sin la línea: «El móvil hace como si midiera 980 y lo encoge todo hasta que cabe. Una letra de 16 se ve como si fuera de 6,4.…» → True 
+bien 330 · con ella: «El móvil mide sus 390, y no encoge nada. La letra de 16 se ve de 16.…» → True 
+bien 330 · la foto: «La ventana mide 360 y la foto, 500. Se sale 152 píxeles: hay que mover la página de lado, y también el texto.…» → True 
+bien 330 · max-width: «La ventana mide 360 y la foto, 336. Cabe.…» → True 
+bien 330 · max-width ancha: «La ventana mide 640 y la foto, 500. Cabe, y no crece más de 500.…» → True 
+bien 330 · 100 %: «La ventana mide 640 y la foto, 616. Cabe, y no crece más de 500.…» → True 
+bien 330 · clamp 360: «El 5 % de 360 son 18. Es poco, y manda el mínimo. El título sale de 24.…» → True 
+bien 330 · clamp 700: «El 5 % de 700 son 35. Está entre 24 y 48, y manda la ventana. El título sale de 35.…» → True 
+bien 330 · clamp 1200: «El 5 % de 1200 son 60. Es mucho, y manda el máximo. El título sale de 48.…» → True 
+bien 330 · srcset 300: «El hueco mide 300 y tu pantalla pone 1 punto por píxel. Hacen falta 300. Tu navegador ha pedido la de 400.…» → True 
+bien 330 · srcset 700: «El hueco mide 700 y tu pantalla pone 1 punto por píxel. Hacen falta 700. Tu navegador ha pedido la de 800.…» → True 
+bien 330 · srcset 1200: «El hueco mide 1200 y tu pantalla pone 1 punto por píxel. Hacen falta 1200. Tu navegador ha pedido la de 1600.…» → True 
+bien de vuelta a 300, o la justa o una que ya tenía → True 
+bien 330 · menú: «La ventana mide 380 y el corte está en 360. Sí llega: el nombre y el menú, en fila. Pero no caben, y se parten…» → True 
+bien 330 · sin llegar: «La ventana mide 380 y el corte está en 700. No llega: uno debajo del otro.…» → True 
+    menú: cortes sin partirse desde 440
+bien y de ahí en adelante, todos → [440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700] 
+bien 330 · a la ventana: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 330 · al hueco: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 330 · los dos, en columna: «Ventana de 360. La tarjeta de la izquierda tiene 213 de hueco y va en columna. La de la derecha tiene 107 y va…» → True 
+bien 330 · cqi: «El 8 % del hueco son 24. El título mide eso: 24. La ventana no cuenta para nada.…» → True 
+bien 330 · cqi 160: «El 8 % del hueco son 12,8. Es poco, y se queda en el mínimo: 16. La ventana no cuenta para nada.…» → True 
+bien 330 · cqi 480: «El 8 % del hueco son 38,4. Es mucho, y se queda en el máximo: 32. La ventana no cuenta para nada.…» → True 
+bien 330 · oscuro, mismo vino: «Contraste del texto: 15,1. Contraste del enlace: 1,7. No llega a 4,5: ese vino era para fondo blanco.…» → True 
+bien 330 · oscuro, otro vino: «Contraste del texto: 15,1. Contraste del enlace: 8,0. Se lee.…» → True 
+bien 330 · claro: «Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 330 · el del aparato: «Lo decide tu aparato, y pide claro. Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 330 · dedo: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien 330 · 20 y 2: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 330 · 24: «El dedo toca 3 botones. Con 24 o más, cumplen el mínimo de la norma.…» → True 
+bien 330 · 44: «El dedo toca un botón. Con 44 o más, cumplen también la recomendación exigente.…» → True 
+bien 330 · ej. 4: 16 y 4: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 330 · ej. 4: 20 y 8: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien lo que contesta el aparato → ['Oscuro', 'Sí, menos'] 
+bien la cinta: ¿se mueve?, y lo que dice → [False, True] 
+bien cambia sola, sin recargar → Claro 
+bien lo que contesta el aparato → ['Claro', 'No lo pide'] 
+bien la cinta: ¿se mueve?, y lo que dice → [True, False] 
+bien cambia sola, sin recargar → Oscuro 
+== webkit 26.6
+bien un móvil, con «» → 980 
+bien un móvil, con «<meta name="viewport" content="width=device-width, i» → 390 
+bien un móvil, con «<meta name="viewport" content="width=390">» → 390 
+bien 500, max-width 500 y 100 % en 360 → [[500, True], [360, False], [360, False]] 
+bien y en 900 → [500, 900] 
+bien clamp a 360, 480, 700, 960 y 1200 → [24, 24, 35, 48, 48] 
+bien ej. 2 → [16, 24, 32] 
+bien a medida: 24 en 320, 48 en 1200 (con márgenes, a 340 y 1180) → [23.936001, 47.959999] 
+bien ej. 6 → [16, 28, 40] 
+bien ej. 1: solo se sale la caja → [False, True, False] 
+bien srcset con 1 puntos: la más pequeña que llega → [400, 400, 400, 800, 800, 1600] 
+bien srcset con 2 puntos: la más pequeña que llega → [400, 800, 800, 1600, 1600, 1600] 
+bien srcset con 3 puntos: la más pequeña que llega → [800, 1600, 1600, 1600, 1600, 1600] 
+bien ancho de verdad de las tres fotos → [400, 800, 1600] 
+bien dvh, aspect-ratio y object-fit → [True, True, True] 
+bien los rangos y min-width, lo mismo → ['rgb(255, 0, 0)', 'rgb(0, 0, 255)', 'rgb(255, 0, 0)', 'rgb(0, 0, 255)'] 
+bien @container: hueco de 400, de 200, sin container-type, y preguntándose a sí misma → ['flex', 'block', 'block', 'block'] 
+bien :has cuenta: 3 y 4 → ['rgb(255, 0, 0)', 'rgb(0, 0, 255)'] 
+    la página 12: {320: [False, 1, False, False, True], 400: [False, 1, False, False, True], 520: [True, 2, False, True, True], 700: [True, 3, False, True, True], 860: [True, 3, False, True, True], 900: [True, 2, True, False, True], 1200: [True, 3, True, False, True]}
+bien página 12 a 320, 700 y 1200 → [[False, 1, False, False, True], [True, 3, False, True, True], [True, 3, True, False, True]] 
+bien página 13, aparato en light: el suyo, claro, oscuro → ['rgb(255, 255, 255)', 'rgb(255, 255, 255)', 'rgb(28, 24, 26)'] 
+bien página 13, aparato en dark: el suyo, claro, oscuro → ['rgb(28, 24, 26)', 'rgb(255, 255, 255)', 'rgb(28, 24, 26)'] 
+bien página 13, movimiento reduce → none 
+bien página 13, movimiento no-preference → entra 
+bien ej. 3: sin color-scheme, siempre claro → ['rgb(34, 34, 34)', 'rgb(238, 238, 238)'] 
+bien contrastes de la página 13 → [True, True, True, True, True] 
+bien 760 · sin la línea: «El móvil hace como si midiera 980 y lo encoge todo hasta que cabe. Una letra de 16 se ve como si fuera de 6,4.…» → True 
+bien 760 · con ella: «El móvil mide sus 390, y no encoge nada. La letra de 16 se ve de 16.…» → True 
+bien 760 · la foto: «La ventana mide 360 y la foto, 500. Se sale 152 píxeles: hay que mover la página de lado, y también el texto.…» → True 
+bien 760 · max-width: «La ventana mide 360 y la foto, 336. Cabe.…» → True 
+bien 760 · max-width ancha: «La ventana mide 640 y la foto, 500. Cabe, y no crece más de 500.…» → True 
+bien 760 · 100 %: «La ventana mide 640 y la foto, 616. Cabe, y no crece más de 500.…» → True 
+bien 760 · clamp 360: «El 5 % de 360 son 18. Es poco, y manda el mínimo. El título sale de 24.…» → True 
+bien 760 · clamp 700: «El 5 % de 700 son 35. Está entre 24 y 48, y manda la ventana. El título sale de 35.…» → True 
+bien 760 · clamp 1200: «El 5 % de 1200 son 60. Es mucho, y manda el máximo. El título sale de 48.…» → True 
+bien 760 · srcset 300: «El hueco mide 300 y tu pantalla pone 1 punto por píxel. Hacen falta 300. Tu navegador ha pedido la de 400.…» → True 
+bien 760 · srcset 700: «El hueco mide 700 y tu pantalla pone 1 punto por píxel. Hacen falta 700. Tu navegador ha pedido la de 800.…» → True 
+bien 760 · srcset 1200: «El hueco mide 1200 y tu pantalla pone 1 punto por píxel. Hacen falta 1200. Tu navegador ha pedido la de 1600.…» → True 
+bien de vuelta a 300, o la justa o una que ya tenía → True 
+bien 760 · menú: «La ventana mide 380 y el corte está en 360. Sí llega: el nombre y el menú, en fila. Pero no caben, y se parten…» → True 
+bien 760 · sin llegar: «La ventana mide 380 y el corte está en 700. No llega: uno debajo del otro.…» → True 
+    menú: cortes sin partirse desde 440
+bien y de ahí en adelante, todos → [440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700] 
+bien foto y texto: cortes que van bien en todas las ventanas → [540, 560, 580, 600, 620, 640, 660, 680, 700, 720, 740] 
+bien 760 · a la ventana: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 760 · al hueco: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 760 · los dos, en columna: «Ventana de 360. La tarjeta de la izquierda tiene 213 de hueco y va en columna. La de la derecha tiene 107 y va…» → True 
+bien 760 · cqi: «El 8 % del hueco son 24. El título mide eso: 24. La ventana no cuenta para nada.…» → True 
+bien 760 · cqi 160: «El 8 % del hueco son 12,8. Es poco, y se queda en el mínimo: 16. La ventana no cuenta para nada.…» → True 
+bien 760 · cqi 480: «El 8 % del hueco son 38,4. Es mucho, y se queda en el máximo: 32. La ventana no cuenta para nada.…» → True 
+bien 760 · oscuro, mismo vino: «Contraste del texto: 15,1. Contraste del enlace: 1,7. No llega a 4,5: ese vino era para fondo blanco.…» → True 
+bien 760 · oscuro, otro vino: «Contraste del texto: 15,1. Contraste del enlace: 8,0. Se lee.…» → True 
+bien 760 · claro: «Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 760 · el del aparato: «Lo decide tu aparato, y pide claro. Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 760 · dedo: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien 760 · 20 y 2: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 760 · 24: «El dedo toca 3 botones. Con 24 o más, cumplen el mínimo de la norma.…» → True 
+bien 760 · 44: «El dedo toca un botón. Con 44 o más, cumplen también la recomendación exigente.…» → True 
+bien 760 · ej. 4: 16 y 4: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 760 · ej. 4: 20 y 8: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien 330 · sin la línea: «El móvil hace como si midiera 980 y lo encoge todo hasta que cabe. Una letra de 16 se ve como si fuera de 6,4.…» → True 
+bien 330 · con ella: «El móvil mide sus 390, y no encoge nada. La letra de 16 se ve de 16.…» → True 
+bien 330 · la foto: «La ventana mide 360 y la foto, 500. Se sale 152 píxeles: hay que mover la página de lado, y también el texto.…» → True 
+bien 330 · max-width: «La ventana mide 360 y la foto, 336. Cabe.…» → True 
+bien 330 · max-width ancha: «La ventana mide 640 y la foto, 500. Cabe, y no crece más de 500.…» → True 
+bien 330 · 100 %: «La ventana mide 640 y la foto, 616. Cabe, y no crece más de 500.…» → True 
+bien 330 · clamp 360: «El 5 % de 360 son 18. Es poco, y manda el mínimo. El título sale de 24.…» → True 
+bien 330 · clamp 700: «El 5 % de 700 son 35. Está entre 24 y 48, y manda la ventana. El título sale de 35.…» → True 
+bien 330 · clamp 1200: «El 5 % de 1200 son 60. Es mucho, y manda el máximo. El título sale de 48.…» → True 
+bien 330 · srcset 300: «El hueco mide 300 y tu pantalla pone 1 punto por píxel. Hacen falta 300. Tu navegador ha pedido la de 400.…» → True 
+bien 330 · srcset 700: «El hueco mide 700 y tu pantalla pone 1 punto por píxel. Hacen falta 700. Tu navegador ha pedido la de 800.…» → True 
+bien 330 · srcset 1200: «El hueco mide 1200 y tu pantalla pone 1 punto por píxel. Hacen falta 1200. Tu navegador ha pedido la de 1600.…» → True 
+bien de vuelta a 300, o la justa o una que ya tenía → True 
+bien 330 · menú: «La ventana mide 380 y el corte está en 360. Sí llega: el nombre y el menú, en fila. Pero no caben, y se parten…» → True 
+bien 330 · sin llegar: «La ventana mide 380 y el corte está en 700. No llega: uno debajo del otro.…» → True 
+    menú: cortes sin partirse desde 440
+bien y de ahí en adelante, todos → [440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700] 
+bien 330 · a la ventana: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 330 · al hueco: «Ventana de 640. La tarjeta de la izquierda tiene 400 de hueco y va en fila. La de la derecha tiene 200 y va en…» → True 
+bien 330 · los dos, en columna: «Ventana de 360. La tarjeta de la izquierda tiene 213 de hueco y va en columna. La de la derecha tiene 107 y va…» → True 
+bien 330 · cqi: «El 8 % del hueco son 24. El título mide eso: 24. La ventana no cuenta para nada.…» → True 
+bien 330 · cqi 160: «El 8 % del hueco son 12,8. Es poco, y se queda en el mínimo: 16. La ventana no cuenta para nada.…» → True 
+bien 330 · cqi 480: «El 8 % del hueco son 38,4. Es mucho, y se queda en el máximo: 32. La ventana no cuenta para nada.…» → True 
+bien 330 · oscuro, mismo vino: «Contraste del texto: 15,1. Contraste del enlace: 1,7. No llega a 4,5: ese vino era para fondo blanco.…» → True 
+bien 330 · oscuro, otro vino: «Contraste del texto: 15,1. Contraste del enlace: 8,0. Se lee.…» → True 
+bien 330 · claro: «Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 330 · el del aparato: «Lo decide tu aparato, y pide claro. Contraste del texto: 15,9. Contraste del enlace: 10,1. Se lee.…» → True 
+bien 330 · dedo: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien 330 · 20 y 2: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 330 · 24: «El dedo toca 3 botones. Con 24 o más, cumplen el mínimo de la norma.…» → True 
+bien 330 · 44: «El dedo toca un botón. Con 44 o más, cumplen también la recomendación exigente.…» → True 
+bien 330 · ej. 4: 16 y 4: «El dedo toca 3 botones. Miden menos de 24 y están pegados: no cumplen la norma.…» → True 
+bien 330 · ej. 4: 20 y 8: «El dedo toca 3 botones. Miden menos de 24, pero están lo bastante separados: la norma lo admite.…» → True 
+bien lo que contesta el aparato → ['Oscuro', 'Sí, menos'] 
+bien la cinta: ¿se mueve?, y lo que dice → [False, True] 
+bien cambia sola, sin recargar → Claro 
+bien lo que contesta el aparato → ['Claro', 'No lo pide'] 
+bien la cinta: ¿se mueve?, y lo que dice → [True, False] 
+bien cambia sola, sin recargar → Oscuro 
+
+MAL: 0
