@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Si usas este libro, cítalo así."
+title: "Mirar y ver · FrontEnd · cómo piensa una página"
+type: software
+authors:
+  - family-names: "Chanes Espigares"
+    given-names: "Antonio"
+license: CC-BY-NC-ND-4.0
+repository-code: "https://github.com/achanesespigares/frontend-acinstitut"
+keywords: ["HTML", "CSS", "FrontEnd", "accesibilidad", "diseño web", "educación", "Jupyter Book"]

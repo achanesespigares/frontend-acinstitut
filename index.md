@@ -1,0 +1,60 @@
+---
+title: Mirar y ver · FrontEnd
+subtitle: cómo piensa una página
+---
+
+Las cajas de las que está hecha una página, quién decide su tamaño y qué las hace cambiar. Eso es lo que se ve en este libro.
+
+:::{note} Por dónde empezar
+Serán 27 capítulos, en siete partes. El libro se está escribiendo: los que tienen enlace ya se pueden leer. Las tres primeras partes no piden saber programar.
+
+Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
+:::
+
+**Parte I · Lo que dice**
+
+1. Qué recibe el navegador
+2. Qué es cada cosa
+3. Enlaces e imágenes
+4. Un formulario
+
+**Parte II · Cómo se ve**
+
+5. Quién gana
+6. [La caja](capitulos/06-caja.md)
+7. Letra y color
+8. En fila
+9. En cuadrícula
+10. Encima y debajo (A fondo)
+
+**Parte III · En cualquier pantalla**
+
+11. Sin medidas fijas
+12. Cuándo cambiar de forma
+13. Lo que prefiere quien mira
+
+**Parte IV · Que responda**
+
+14. Evento, estado, pintar
+15. Lo que ya sabe hacer solo
+16. Traer datos
+17. Que se mueva
+18. De un cambio a un píxel (A fondo)
+
+**Parte V · Que le sirva a todo el mundo**
+
+19. Solo con el teclado
+20. Lo que oye quien no ve
+21. Rápida de verdad
+
+**Parte VI · Proyectos**
+
+22. Una hoja para pantalla y papel
+23. Un tablero con datos
+
+**Parte VII · Con herramientas**
+
+24. Por qué existen los componentes
+25. React, con lo que ya sabes
+26. Vue, Svelte, Astro…
+27. Pedírsela a una IA
