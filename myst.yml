@@ -19,6 +19,12 @@ project:
   toc:
     - file: index.md
     - file: capitulos/00-como-leer.md
+    - title: Parte I · Lo que dice
+      children:
+        - file: capitulos/01-navegador.md
+        - file: capitulos/02-cosa.md
+        - file: capitulos/03-enlaces.md
+        - file: capitulos/04-formulario.md
     - title: Parte II · Cómo se ve
       children:
         - file: capitulos/06-caja.md

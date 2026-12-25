@@ -13,10 +13,10 @@ Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 
 **Parte I · Lo que dice**
 
-1. Qué recibe el navegador
-2. Qué es cada cosa
-3. Enlaces e imágenes
-4. Un formulario
+1. [Qué recibe el navegador](capitulos/01-navegador.md)
+2. [Qué es cada cosa](capitulos/02-cosa.md)
+3. [Enlaces e imágenes](capitulos/03-enlaces.md)
+4. [Un formulario](capitulos/04-formulario.md)
 
 **Parte II · Cómo se ve**
 

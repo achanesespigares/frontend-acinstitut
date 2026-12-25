@@ -1,0 +1,158 @@
+bien cap. 1: «Iniciación» leída con otra tabla → IniciaciÃ³n 
+bien cap. 1: ej. 4 → MiÃ©rcoles 
+bien 02-cosa · Los tres pasos para apuntarse, en orden. → True 
+bien 02-cosa · Un aviso: «El lunes **no hay clase**». L → True 
+bien 02-cosa · Al pulsarlo se abre la página de los tor → True 
+bien 02-cosa · Al pulsarlo se despliega el horario, aqu → True 
+bien 02-cosa · La clasificación: jugador, partidas y pu → True 
+bien 02-cosa · Quieres poner dos cosas una al lado de l → True 
+bien 02-cosa · Una frase de un campeón, copiada tal cua → True 
+bien 02-cosa · Un color distinto para una palabra, y ya → True 
+bien 03-enlaces · La foto de una partida, en una noticia s → True 
+bien 03-enlaces · Una fila de peones dibujados que separa  → True 
+bien 03-enlaces · El logotipo del club, que es un enlace a → True 
+bien 03-enlaces · Un cartel con la fecha y la hora del tor → True 
+bien 03-enlaces · Una gráfica con los puntos de veinte jug → True 
+== chromium 159.0.8154.112
+bien cap. 1: el club → [6, 0] 
+bien erratas: cajas y puestas → [[2, 0], [4, 1], [4, 1]] 
+bien solo un título, la página entera → [4, 3] 
+bien completa → 0 
+bien ej. 1 → [3, 0] 
+bien tbody → [4, 1] 
+bien los espacios cuentan como uno → True 
+bien cap. 2: gemelas → [[0, []], [3, []]] 
+bien cap. 2: zonas → [[2, []], [2, ['Cabecera', 'Navegación', 'Lo principal', 'Pie']]] 
+bien header dentro de main no es zona → [1, ['Lo principal']] 
+bien «Dos páginas gemelas» se ven idénticas → True 
+bien «Las partes de la página» se ven idénticas → True 
+bien cap. 3: direcciones → ['/torneos/horario.html', '/fotos/', '/socios/alta.html', 'Esta misma página, donde pone id="bases"', 'https://git.antonychanes.com/', 'Abre un correo para hola@peon.example'] 
+bien cap. 3: ej. 1 → ['/fotos/2026/febrero.html', '/fotos/2025/enero.html', '/index.html'] 
+bien foto lenta sin medidas: salto → 146 
+bien foto lenta width="260" height="146": salto → 0 
+bien la foto tarda, sin medidas: salta más de 100 → True 
+bien no llega, sin alt → True 
+bien con medidas → True 
+bien no llega, con alt → True 
+bien con todo → True 
+bien rótulo 1 → True 
+bien rótulo 2 → True 
+bien rótulo 3 → True 
+bien ficha 1 → True 
+       ['Nombre: Please fill out this field.', 'Correo: Please fill out this field.', 'Edad: Please fill out this field.', 'Bases: Please check this box if you want to proceed.']
+bien ficha 2 → True 
+       ['Nombre: Sí', 'Correo: Sí', 'Edad: Sí', 'Bases: Sí']
+bien ficha 3 → True 
+       ['Nombre: Sí', "Correo: Please include an '@' in the email address. 'ana.club.example' is missing an '@'.", 'Edad: Sí', 'Bases: Sí']
+bien ficha 4 → True 
+       ['Nombre: Sí', 'Correo: Sí', 'Edad: Value must be greater than or equal to 6.', 'Bases: Sí']
+bien ana@club vale → True 
+bien sin arroba no se envía, y lleva a la casilla → [True, 'correo'] 
+bien se envía, versión 1 → nombre=Ana+Ruiz&correo=ana%40club.example&edad=34&bases=si 
+bien se envía, versión 2 → nombre=Ana+Ruiz&edad=34&bases=si 
+bien 01-club: ninguna caja puesta → 0 
+bien 02-club: ninguna caja puesta → 0 
+bien 03-club: ninguna caja puesta → 0 
+bien 04-ficha: ninguna caja puesta → 0 
+bien gracias: ninguna caja puesta → 0 
+bien la foto del club carga → 260 
+bien la ficha llega → nombre=Ana+Ruiz&correo=ana%40club.example&edad=34&nivel=Empiezo+ahora&bases=on 
+bien type=button no envía; sin él, sí → [0, 1] 
+bien :invalid riñe desde el principio, :user-invalid no → [True, False] 
+bien y después de pasar por ella, sí → True 
+== firefox 155.0
+bien cap. 1: el club → [6, 0] 
+bien erratas: cajas y puestas → [[2, 0], [4, 1], [4, 1]] 
+bien solo un título, la página entera → [4, 3] 
+bien completa → 0 
+bien ej. 1 → [3, 0] 
+bien tbody → [4, 1] 
+bien los espacios cuentan como uno → True 
+bien cap. 2: gemelas → [[0, []], [3, []]] 
+bien cap. 2: zonas → [[2, []], [2, ['Cabecera', 'Navegación', 'Lo principal', 'Pie']]] 
+bien header dentro de main no es zona → [1, ['Lo principal']] 
+bien «Dos páginas gemelas» se ven idénticas → True 
+bien «Las partes de la página» se ven idénticas → True 
+bien cap. 3: direcciones → ['/torneos/horario.html', '/fotos/', '/socios/alta.html', 'Esta misma página, donde pone id="bases"', 'https://git.antonychanes.com/', 'Abre un correo para hola@peon.example'] 
+bien cap. 3: ej. 1 → ['/fotos/2026/febrero.html', '/fotos/2025/enero.html', '/index.html'] 
+bien foto lenta sin medidas: salto → 146 
+bien foto lenta width="260" height="146": salto → 0 
+bien la foto tarda, sin medidas: salta más de 100 → True 
+bien no llega, sin alt → True 
+bien con medidas → True 
+bien no llega, con alt → True 
+bien con todo → True 
+bien rótulo 1 → True 
+bien rótulo 2 → True 
+bien rótulo 3 → True 
+bien ficha 1 → True 
+       ['Nombre: Please fill out this field.', 'Correo: Please fill out this field.', 'Edad: Please enter a number.', 'Bases: Please check this box if you want to proceed.']
+bien ficha 2 → True 
+       ['Nombre: Sí', 'Correo: Sí', 'Edad: Sí', 'Bases: Sí']
+bien ficha 3 → True 
+       ['Nombre: Sí', 'Correo: Please enter an email address.', 'Edad: Sí', 'Bases: Sí']
+bien ficha 4 → True 
+       ['Nombre: Sí', 'Correo: Sí', 'Edad: Please select a value that is no less than 6.', 'Bases: Sí']
+bien ana@club vale → True 
+bien sin arroba no se envía, y lleva a la casilla → [True, 'correo'] 
+bien se envía, versión 1 → nombre=Ana+Ruiz&correo=ana%40club.example&edad=34&bases=si 
+bien se envía, versión 2 → nombre=Ana+Ruiz&edad=34&bases=si 
+bien 01-club: ninguna caja puesta → 0 
+bien 02-club: ninguna caja puesta → 0 
+bien 03-club: ninguna caja puesta → 0 
+bien 04-ficha: ninguna caja puesta → 0 
+bien gracias: ninguna caja puesta → 0 
+bien la foto del club carga → 260 
+bien la ficha llega → nombre=Ana+Ruiz&correo=ana%40club.example&edad=34&nivel=Empiezo+ahora&bases=on 
+bien type=button no envía; sin él, sí → [0, 1] 
+bien :invalid riñe desde el principio, :user-invalid no → [True, False] 
+bien y después de pasar por ella, sí → True 
+== webkit 26.6
+bien cap. 1: el club → [6, 0] 
+bien erratas: cajas y puestas → [[2, 0], [4, 1], [4, 1]] 
+bien solo un título, la página entera → [4, 3] 
+bien completa → 0 
+bien ej. 1 → [3, 0] 
+bien tbody → [4, 1] 
+bien los espacios cuentan como uno → True 
+bien cap. 2: gemelas → [[0, []], [3, []]] 
+bien cap. 2: zonas → [[2, []], [2, ['Cabecera', 'Navegación', 'Lo principal', 'Pie']]] 
+bien header dentro de main no es zona → [1, ['Lo principal']] 
+bien «Dos páginas gemelas» se ven idénticas → True 
+bien «Las partes de la página» se ven idénticas → True 
+bien cap. 3: direcciones → ['/torneos/horario.html', '/fotos/', '/socios/alta.html', 'Esta misma página, donde pone id="bases"', 'https://git.antonychanes.com/', 'Abre un correo para hola@peon.example'] 
+bien cap. 3: ej. 1 → ['/fotos/2026/febrero.html', '/fotos/2025/enero.html', '/index.html'] 
+bien foto lenta sin medidas: salto → 146 
+bien foto lenta width="260" height="146": salto → 0 
+bien la foto tarda, sin medidas: salta más de 100 → True 
+bien no llega, sin alt → True 
+bien con medidas → True 
+bien no llega, con alt → True 
+bien con todo → True 
+bien rótulo 1 → True 
+bien rótulo 2 → True 
+bien rótulo 3 → True 
+bien ficha 1 → True 
+       ['Nombre: Fill out this field', 'Correo: Fill out this field', 'Edad: Fill out this field', 'Bases: Select this checkbox']
+bien ficha 2 → True 
+       ['Nombre: Sí', 'Correo: Sí', 'Edad: Sí', 'Bases: Sí']
+bien ficha 3 → True 
+       ['Nombre: Sí', 'Correo: Enter an email address', 'Edad: Sí', 'Bases: Sí']
+bien ficha 4 → True 
+       ['Nombre: Sí', 'Correo: Sí', 'Edad: Value must be greater than or equal to 6', 'Bases: Sí']
+bien ana@club vale → True 
+bien sin arroba no se envía, y lleva a la casilla → [True, 'correo'] 
+bien se envía, versión 1 → nombre=Ana+Ruiz&correo=ana%40club.example&edad=34&bases=si 
+bien se envía, versión 2 → nombre=Ana+Ruiz&edad=34&bases=si 
+bien 01-club: ninguna caja puesta → 0 
+bien 02-club: ninguna caja puesta → 0 
+bien 03-club: ninguna caja puesta → 0 
+bien 04-ficha: ninguna caja puesta → 0 
+bien gracias: ninguna caja puesta → 0 
+bien la foto del club carga → 260 
+bien la ficha llega → nombre=Ana+Ruiz&correo=ana%40club.example&edad=34&nivel=Empiezo+ahora&bases=on 
+bien type=button no envía; sin él, sí → [0, 1] 
+bien :invalid riñe desde el principio, :user-invalid no → [True, False] 
+bien y después de pasar por ella, sí → True 
+
+MAL: 0

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Peón de Papel</title>
+</head>
+<body>
+  <main>
+    <h1>Apúntate al torneo</h1>
+    <form action="gracias.html">
+      <p>
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" autocomplete="name" required>
+      </p>
+      <p>
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" autocomplete="email" required>
+      </p>
+      <p>
+        <label for="edad">Edad</label>
+        <input id="edad" name="edad" type="number" min="6" max="99" required>
+      </p>
+      <p>
+        <label for="nivel">Nivel</label>
+        <select id="nivel" name="nivel">
+          <option>Empiezo ahora</option>
+          <option>Juego a menudo</option>
+        </select>
+      </p>
+      <p>
+        <input id="bases" name="bases" type="checkbox" required>
+        <label for="bases">Acepto las bases</label>
+      </p>
+      <button>Apuntarme</button>
+    </form>
+  </main>
+</body>
+</html>

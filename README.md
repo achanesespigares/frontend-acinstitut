@@ -1,13 +1,17 @@
 # Mirar y ver · FrontEnd · cómo piensa una página
 
-Libro de FrontEnd de la colección «Mirar y ver» (AC Institut): Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo»). Irá en <https://frontend.antonychanes.com>. Siete partes y 27 capítulos; de momento, el piloto (capítulo 6). La parte VII caduca: llevará su fecha y se revisará cada mes.
+Libro de FrontEnd de la colección «Mirar y ver» (AC Institut): Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo»). Irá en <https://frontend.antonychanes.com>. Siete partes y 27 capítulos; de momento, la parte I (1 a 4) y el capítulo 6. La parte VII caduca: llevará su fecha y se revisará cada mes.
 
 ```
 capitulos/                 un fichero por capítulo
 widgets/viva.mjs           una página viva: su CSS, el resultado de verdad y lo que mide
+widgets/escribe.mjs        escribe HTML y mira qué cajas, qué índice o qué enlaces entiende el navegador
+widgets/imagen.mjs         una foto que tarda, o que no llega
+widgets/formulario.mjs     un formulario de verdad, que no envía nada
+widgets/elige.mjs          casos cortos para decidir
 widgets/{rutas,hilo}.mjs   las dos rutas y «el mismo hilo en otros libros», comunes a la colección
 paginas/                   las páginas completas que se copian y se abren con doble clic
-comprobaciones/NN.py       lo que afirman el texto y los solucionarios, medido con Chromium, Firefox y WebKit si están
+comprobaciones/{01,06}.py  lo que afirman el texto y los solucionarios, medido con Chromium, Firefox y WebKit si están
 herramientas/vista.py      vista previa en una sola página, sin MyST
 ```
 
