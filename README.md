@@ -1,6 +1,6 @@
 # Mirar y ver · FrontEnd · cómo piensa una página
 
-Libro de FrontEnd de la colección «Mirar y ver» (AC Institut): Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo»). En <https://frontend.antonychanes.com>. Siete partes y 27 capítulos; de momento, las partes I a V (1 a 21). La parte VII caduca: llevará su fecha y se revisará cada mes.
+Libro de FrontEnd de la colección «Mirar y ver» (AC Institut): Jupyter Book 2 (motor MyST), dos rutas (base y «A fondo»). En <https://frontend.antonychanes.com>. Siete partes y 27 capítulos; de momento, las partes I a VI (1 a 23). La parte VII caduca: llevará su fecha y se revisará cada mes.
 
 ```
 capitulos/                 un fichero por capítulo
@@ -15,11 +15,14 @@ widgets/trabajo.mjs       cuánto tarda tu aparato en cada cosa
 widgets/teclado.mjs       una página para recorrerla con las teclas, también desde el móvil
 widgets/oye.mjs           lo que el navegador le cuenta a un lector de pantalla
 widgets/carga.mjs         doce descargas grabadas, y lo que ha tardado la página que se lee
+widgets/pagina.mjs        una página entera del club, con el ancho que elijas
+widgets/hojas.mjs         la misma página, impresa en papel paso a paso
 widgets/elige.mjs          casos cortos para decidir
 widgets/{rutas,hilo}.mjs   las dos rutas y «el mismo hilo en otros libros», comunes a la colección
 paginas/                   las páginas completas que se copian y se abren con doble clic
-comprobaciones/{01,05,06,11,14,19}.py lo que afirman el texto y los solucionarios, medido con Chromium, Firefox y WebKit si están
+comprobaciones/{01,05,06,11,14,19,22}.py lo que afirman el texto y los solucionarios, medido con Chromium, Firefox y WebKit si están
 herramientas/graba-carga.py graba las descargas del capítulo 21 en un Chrome de verdad (carga.json)
+herramientas/graba-hojas.py imprime con Chrome las hojas del capítulo 22 (paginas/hojas)
 herramientas/vista.py      vista previa en una sola página, sin MyST
 ```
 

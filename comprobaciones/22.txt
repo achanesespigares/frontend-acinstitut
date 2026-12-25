@@ -1,0 +1,233 @@
+== chromium 159.0.8154.112
+bien 760 · empieza por la que toca → table-header-group 
+bien en el móvil, fichas → none 
+bien y no se sale → True 
+bien en el ordenador, tabla → table-header-group 
+bien paso 1: hojas → 4 
+bien y lo dice → True 
+bien paso 2: hojas → 2 
+bien y lo dice → True 
+bien paso 3: hojas → 2 
+bien y lo dice → True 
+bien paso 4: hojas → 2 
+bien y lo dice → True 
+bien paso 5: hojas → 1 
+bien y lo dice → True 
+bien tabla: cuarenta números → 40 
+bien y cabe → [True, True] 
+bien cuatro colores → 4 
+bien y cabe → [True, True] 
+bien una en color → 1 
+bien y cabe → [True, True] 
+bien desde 0, la verdad → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 29 %. Parece que se ha ido medio club, y son cinco personas.
+bien desde 50, exagera → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 81 %. El dibujo ya exagera.
+bien números sin decir nada → 12, 24, 8, 9 
+bien restando → 8, 9, 12, 24 
+bien nombres sin decir nada → 1 
+bien nombres → Ana, Zoe, Ángel, Íñigo 
+bien nombres → Ana, Ángel, Íñigo, Zoe 
+bien 330 · empieza por la que toca → none 
+bien en el móvil, fichas → none 
+bien y no se sale → True 
+bien en el ordenador, tabla → table-header-group 
+bien paso 1: hojas → 4 
+bien y lo dice → True 
+bien paso 2: hojas → 2 
+bien y lo dice → True 
+bien paso 3: hojas → 2 
+bien y lo dice → True 
+bien paso 4: hojas → 2 
+bien y lo dice → True 
+bien paso 5: hojas → 1 
+bien y lo dice → True 
+bien tabla: cuarenta números → 40 
+bien y cabe → [True, True] 
+bien cuatro colores → 4 
+bien y cabe → [True, True] 
+bien una en color → 1 
+bien y cabe → [True, True] 
+bien desde 0, la verdad → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 29 %. Parece que se ha ido medio club, y son cinco personas.
+bien desde 50, exagera → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 81 %. El dibujo ya exagera.
+bien números sin decir nada → 12, 24, 8, 9 
+bien restando → 8, 9, 12, 24 
+bien nombres sin decir nada → 1 
+bien nombres → Ana, Zoe, Ángel, Íñigo 
+bien nombres → Ana, Ángel, Íñigo, Zoe 
+bien con doble clic, iniciación → ['Iniciación crece: de 12 a 24 personas. Está llena desde mayo.', '24', '+12', '0'] 
+bien con las flechas → ['Aperturas casi no cambia: de 14 a 12 personas.', '12', '−2', '12'] 
+bien rápidas → ['Rápidas se vacía: de 20 a 9 personas.', '9', '−11', '15'] 
+bien lo que se oye del gráfico → Gráfico. Rápidas se vacía: de 20 a 9 personas. 
+bien y el nombre junto a la línea → Rápidas 
+bien en el móvil se repinta → [True, True, True] 
+bien la tabla también cabe → True 
+bien los totales → (55, 53, 57, 52, 57, 52) 
+bien la tabla se anuncia como tabla en el móvil → 1 
+bien veinte clases en seis días → [6, 20] 
+bien números a la española → 12.345,6 
+bien [100, 25, 3] → ['100,25,3', '100,25,3', '100,25,9'] 
+bien ::details-content → True 
+bien un A4 mide → 794 
+bien la hoja del club, en una → 1 
+bien sin menú ni botones, con la dirección y el aviso → [False, False, True, True] 
+bien dos clases más: salta lo de debajo → [2, True, False, True] 
+bien cuatro más: salta el sábado, entero → [2, False, 4, True] 
+bien lo plegado no sale → False 
+bien con lo del capítulo, sí → True 
+bien números de página → True 
+bien el tablero, con sus cuarenta números → True 
+bien y sin las opciones → False 
+bien sin errores sueltos → [] 
+== firefox 155.0
+bien 760 · empieza por la que toca → table-header-group 
+bien en el móvil, fichas → none 
+bien y no se sale → True 
+bien en el ordenador, tabla → table-header-group 
+bien paso 1: hojas → 4 
+bien y lo dice → True 
+bien paso 2: hojas → 2 
+bien y lo dice → True 
+bien paso 3: hojas → 2 
+bien y lo dice → True 
+bien paso 4: hojas → 2 
+bien y lo dice → True 
+bien paso 5: hojas → 1 
+bien y lo dice → True 
+bien tabla: cuarenta números → 40 
+bien y cabe → [True, True] 
+bien cuatro colores → 4 
+bien y cabe → [True, True] 
+bien una en color → 1 
+bien y cabe → [True, True] 
+bien desde 0, la verdad → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 29 %. Parece que se ha ido medio club, y son cinco personas.
+bien desde 50, exagera → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 81 %. El dibujo ya exagera.
+bien números sin decir nada → 12, 24, 8, 9 
+bien restando → 8, 9, 12, 24 
+bien nombres sin decir nada → 1 
+bien nombres → Ana, Zoe, Ángel, Íñigo 
+bien nombres → Ana, Ángel, Íñigo, Zoe 
+bien 330 · empieza por la que toca → none 
+bien en el móvil, fichas → none 
+bien y no se sale → True 
+bien en el ordenador, tabla → table-header-group 
+bien paso 1: hojas → 4 
+bien y lo dice → True 
+bien paso 2: hojas → 2 
+bien y lo dice → True 
+bien paso 3: hojas → 2 
+bien y lo dice → True 
+bien paso 4: hojas → 2 
+bien y lo dice → True 
+bien paso 5: hojas → 1 
+bien y lo dice → True 
+bien tabla: cuarenta números → 40 
+bien y cabe → [True, True] 
+bien cuatro colores → 4 
+bien y cabe → [True, True] 
+bien una en color → 1 
+bien y cabe → [True, True] 
+bien desde 0, la verdad → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 29 %. Parece que se ha ido medio club, y son cinco personas.
+bien desde 50, exagera → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 81 %. El dibujo ya exagera.
+bien números sin decir nada → 12, 24, 8, 9 
+bien restando → 8, 9, 12, 24 
+bien nombres sin decir nada → 1 
+bien nombres → Ana, Zoe, Ángel, Íñigo 
+bien nombres → Ana, Ángel, Íñigo, Zoe 
+bien con doble clic, iniciación → ['Iniciación crece: de 12 a 24 personas. Está llena desde mayo.', '24', '+12', '0'] 
+bien con las flechas → ['Aperturas casi no cambia: de 14 a 12 personas.', '12', '−2', '12'] 
+bien rápidas → ['Rápidas se vacía: de 20 a 9 personas.', '9', '−11', '15'] 
+bien lo que se oye del gráfico → Gráfico. Rápidas se vacía: de 20 a 9 personas. 
+bien y el nombre junto a la línea → Rápidas 
+bien en el móvil se repinta → [True, True, True] 
+bien la tabla también cabe → True 
+bien los totales → (55, 53, 57, 52, 57, 52) 
+bien la tabla se anuncia como tabla en el móvil → 1 
+bien veinte clases en seis días → [6, 20] 
+bien números a la española → 12.345,6 
+bien [100, 25, 3] → ['100,25,3', '100,25,3', '100,25,9'] 
+bien ::details-content → True 
+bien sin errores sueltos → [] 
+== webkit 26.6
+bien 760 · empieza por la que toca → table-header-group 
+bien en el móvil, fichas → none 
+bien y no se sale → True 
+bien en el ordenador, tabla → table-header-group 
+bien paso 1: hojas → 4 
+bien y lo dice → True 
+bien paso 2: hojas → 2 
+bien y lo dice → True 
+bien paso 3: hojas → 2 
+bien y lo dice → True 
+bien paso 4: hojas → 2 
+bien y lo dice → True 
+bien paso 5: hojas → 1 
+bien y lo dice → True 
+bien tabla: cuarenta números → 40 
+bien y cabe → [True, True] 
+bien cuatro colores → 4 
+bien y cabe → [True, True] 
+bien una en color → 1 
+bien y cabe → [True, True] 
+bien desde 0, la verdad → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 29 %. Parece que se ha ido medio club, y son cinco personas.
+bien desde 50, exagera → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 81 %. El dibujo ya exagera.
+bien números sin decir nada → 12, 24, 8, 9 
+bien restando → 8, 9, 12, 24 
+bien nombres sin decir nada → 1 
+bien nombres → Ana, Zoe, Ángel, Íñigo 
+bien nombres → Ana, Ángel, Íñigo, Zoe 
+bien 330 · empieza por la que toca → none 
+bien en el móvil, fichas → none 
+bien y no se sale → True 
+bien en el ordenador, tabla → table-header-group 
+bien paso 1: hojas → 4 
+bien y lo dice → True 
+bien paso 2: hojas → 2 
+bien y lo dice → True 
+bien paso 3: hojas → 2 
+bien y lo dice → True 
+bien paso 4: hojas → 2 
+bien y lo dice → True 
+bien paso 5: hojas → 1 
+bien y lo dice → True 
+bien tabla: cuarenta números → 40 
+bien y cabe → [True, True] 
+bien cuatro colores → 4 
+bien y cabe → [True, True] 
+bien una en color → 1 
+bien y cabe → [True, True] 
+bien desde 0, la verdad → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 29 %. Parece que se ha ido medio club, y son cinco personas.
+bien desde 50, exagera → True 
+     En personas, diciembre es el 91 % de octubre. Su barra mide el 81 %. El dibujo ya exagera.
+bien números sin decir nada → 12, 24, 8, 9 
+bien restando → 8, 9, 12, 24 
+bien nombres sin decir nada → 1 
+bien nombres → Ana, Zoe, Ángel, Íñigo 
+bien nombres → Ana, Ángel, Íñigo, Zoe 
+bien con doble clic, iniciación → ['Iniciación crece: de 12 a 24 personas. Está llena desde mayo.', '24', '+12', '0'] 
+bien con las flechas → ['Aperturas casi no cambia: de 14 a 12 personas.', '12', '−2', '12'] 
+bien rápidas → ['Rápidas se vacía: de 20 a 9 personas.', '9', '−11', '15'] 
+bien lo que se oye del gráfico → Gráfico. Rápidas se vacía: de 20 a 9 personas. 
+bien y el nombre junto a la línea → Rápidas 
+bien en el móvil se repinta → [True, True, True] 
+bien la tabla también cabe → True 
+bien los totales → (55, 53, 57, 52, 57, 52) 
+bien la tabla se anuncia como tabla en el móvil → 1 
+bien veinte clases en seis días → [6, 20] 
+bien números a la española → 12.345,6 
+bien [100, 25, 3] → ['100,25,3', '100,25,3', '100,25,9'] 
+bien ::details-content → True 
+bien sin errores sueltos → [] 
+bien 210 mm → 794 
+bien 148 mm → 559 
+bien 97 entre 96 → 1.01 
+MAL: 0

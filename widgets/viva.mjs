@@ -213,6 +213,16 @@ export const LEE = {
     const n = R.querySelectorAll("li").length, q = i.vale("ida");
     return !q ? "Mira la lista, sin fijarte en ninguna, y pulsa «Quitar una»." : "Quedan " + n + ". Se ha ido la del **" + q + "**. " + (v.modo.includes("start") ? "Las demás se han movido a su sitio nuevo **delante de ti**." : "¿Has visto cuál era, o has tenido que repasarlas?");
   },
+  mirar(R, v) {
+    return { tabla: "Cuarenta números, y hay que leerlos **todos**. Está todo, y no se ve nada.", colores: "Ya se ve que algo sube y algo baja. ¿El qué? Hay que ir a la lista de colores y volver, **cuatro veces**.", una: "**Iniciación se ha llenado.** Lo has visto sin buscarlo, y las otras tres siguen ahí para comparar." }[v.modo];
+  },
+  desde(R, v) {
+    const h = m => R.querySelector('[data-m="' + m + '"]').getBoundingClientRect().height, k = Math.round(100 * h("dic") / h("oct")), z = Math.round(100 * 52 / 57);
+    return "En personas, diciembre es el " + z + " % de octubre. Su barra mide el **" + k + " %**. " + (Math.abs(k - z) < 2 ? "El dibujo **dice la verdad**." : k > 65 ? "El dibujo ya exagera." : "Parece que se ha ido medio club, y son **cinco personas**.");
+  },
+  ordena(R, v, i) {
+    return "`" + (i.vale("salida") || []).join("`, `") + "`. " + (v.modo === "l.sort()" ? (v.lista.includes("24") ? "El 12 va antes que el 8: los compara **como palabras**, y el 1 va antes que el 8." : "«Ángel» y «Íñigo», al final: para él, las letras con tilde van **después de la zeta**.") : "Ahora sí.");
+  },
   empuja(R, v, i) {
     const s = i.vale("salto"), t = i.vale("toca"), f = !R.querySelector("#ficha").classList.contains("oculto"), g = v.modo.includes("min-height"); if (!f) return "Pulsa «Abrir la página» y ve a por «Apuntarme»."; if (!R.querySelector(".socio")) return "Falta algo por llegar…";
     return "Ha llegado el aviso, y «Apuntarme» ha bajado **" + px(s) + "**. " + (t === "socio" ? "Querías apuntarte y has tocado **«Hazte socio»**. " : t === "apuntar" ? "Le has dado a la que querías. " : "") + (g ? "Su sitio ya estaba guardado, y nada se mueve." : "Todo lo de debajo se ha movido con él.");
@@ -234,6 +244,7 @@ function render({ model, el }) {
   let R, css, H, carga, todos = [];
   const lista = x => { R = x; css = R.querySelectorAll("style")[1]; H = R.querySelector(".hoja"); todos = cuenta ? [...H.querySelectorAll(cuenta.cuenta)] : []; };
   const cuerpo = (raiz, hoja) => "<style>" + raiz + ".hoja{" + hoja + "}" + (g("base") || "") + "</style><style></style>";
+  if (g("mudo")) q(".vv-cod").style.display = "none";   // cuando el código no viene al caso
   if (PROG) q(".vv").append(q(".vv-cod"));   // con programa, primero la página y lo que se cuenta; el código, después
   if (g("marco")) {
     carga = () => { H = null; const f = document.createElement("iframe"); f.title = T; f.style.height = g("marco") + "px";
@@ -278,7 +289,7 @@ function render({ model, el }) {
   }
   el.querySelectorAll("input").forEach(x => x.oninput = () => { V[M[x.dataset.i].nombre] = +x.value; if (RECARGA) carga(); pinta(); });
   el.querySelectorAll(".vv-ops button").forEach(b => b.onclick = () => { V[M[b.parentElement.dataset.i].nombre] = b.dataset.v; if (RECARGA) carga(); pinta(); });
-  let w = 0; const o = new ResizeObserver(() => { if (E.clientWidth !== w) { w = E.clientWidth; if (w) pinta(); } }); o.observe(E); pinta(); if (document.fonts) document.fonts.ready.then(() => E.isConnected && pinta());
+  let w = 0; const o = new ResizeObserver(() => { if (E.clientWidth !== w) { w = E.clientWidth; if (w) requestAnimationFrame(() => E.isConnected && pinta()); } }); o.observe(E); pinta(); if (document.fonts) document.fonts.ready.then(() => E.isConnected && pinta());
   return () => o.disconnect();
 }
 export default { render };

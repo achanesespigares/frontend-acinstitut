@@ -49,8 +49,8 @@ Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 
 **Parte VI · Proyectos**
 
-22. Una hoja para pantalla y papel
-23. Un tablero con datos
+22. [Una hoja para pantalla y papel](capitulos/22-papel.md)
+23. [Un tablero con datos](capitulos/23-tablero.md)
 
 **Parte VII · Con herramientas**
 

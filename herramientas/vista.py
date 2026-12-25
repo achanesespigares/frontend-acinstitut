@@ -7,7 +7,7 @@ import json, pathlib, re, shutil, html
 from markdown_it import MarkdownIt
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; SAL = RAIZ / "vista"
 md = MarkdownIt("commonmark", {"html": True}).enable(["table"])
-PARTES = [("", ["index", "00-como-leer"]), ("Lo que dice", ["01-navegador", "02-cosa", "03-enlaces", "04-formulario"]), ("Cómo se ve", ["05-gana", "06-caja", "07-letra", "08-fila", "09-cuadricula", "10-encima"]), ("En cualquier pantalla", ["11-medidas", "12-forma", "13-prefiere"]), ("Que responda", ["14-estado", "15-solo", "16-datos", "17-mover", "18-pixel"]), ("Que le sirva a todo el mundo", ["19-teclado", "20-oido", "21-rapida"])]
+PARTES = [("", ["index", "00-como-leer"]), ("Lo que dice", ["01-navegador", "02-cosa", "03-enlaces", "04-formulario"]), ("Cómo se ve", ["05-gana", "06-caja", "07-letra", "08-fila", "09-cuadricula", "10-encima"]), ("En cualquier pantalla", ["11-medidas", "12-forma", "13-prefiere"]), ("Que responda", ["14-estado", "15-solo", "16-datos", "17-mover", "18-pixel"]), ("Que le sirva a todo el mundo", ["19-teclado", "20-oido", "21-rapida"]), ("Proyectos", ["22-papel", "23-tablero"])]
 idc = lambda f: "inicio" if f == "index" else "c-" + f
 def formula(m):
     """Las fórmulas del libro son sumas cortas: basta con letras en cursiva y dos símbolos."""

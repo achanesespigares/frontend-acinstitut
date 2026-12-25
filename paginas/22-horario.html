@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clases · El Peón de Papel</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      max-width: 60rem;
+      margin-inline: auto;
+      padding: 1rem;
+      color: #222;
+      background: #fff;
+      font: 1rem/1.4 Georgia, "Times New Roman", serif;
+    }
+    h1, a, caption { color: #7A1F36; }
+    h1 { line-height: 1.2; }
+    nav, .acciones { display: flex; flex-wrap: wrap; gap: 1rem; }
+    :focus-visible { outline: 3px solid #7A1F36; outline-offset: 3px; }
+
+    button, .boton {
+      min-height: 44px;
+      padding: 0.6rem 1rem;
+      border: 1px solid #7A1F36;
+      border-radius: 0.5rem;
+      color: #7A1F36;
+      background: #fff;
+      font: inherit;
+      text-decoration: none;
+    }
+    .boton { color: #fff; background: #7A1F36; }
+
+    .salta { position: absolute; top: -5rem; padding: 0.75rem 1rem; color: #fff; background: #7A1F36; }
+    .salta:focus { top: 0; }
+
+    table { width: 100%; border-collapse: collapse; }
+    caption { padding-block: 0.5rem; font-weight: bold; text-align: left; }
+    th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #ccc; text-align: left; }
+    thead th { color: #fff; background: #7A1F36; }
+    tbody th { padding-top: 1rem; color: #7A1F36; font-size: 1.125rem; }
+
+    .solo-papel { display: none; }
+
+    @media screen and (width < 50rem) {
+      thead { display: none; }
+      table, caption, tbody, tr, th, td { display: block; }
+      tr { padding-block: 0.5rem; border-bottom: 1px solid #ccc; }
+      td { padding: 0; border: 0; }
+      td:nth-child(1), td:nth-child(2) { font-weight: bold; }
+      tbody th { padding: 1rem 0 0; border: 0; }
+      tbody tr:first-child { border: 0; padding: 0; }
+    }
+
+    @page { size: A4; margin: 12mm; }
+
+    @media print {
+      tbody { break-inside: avoid; }
+      nav, .salta, .acciones { display: none; }
+      .solo-papel { display: block; }
+      thead th { color: #000; background: none; border-bottom: 2pt solid #000; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; }
+      body { max-width: none; padding: 0; font-size: 10.5pt; }
+      th, td { padding: 2.5pt 6pt; }
+      tbody th { padding-top: 7pt; }
+    }
+  </style>
+</head>
+<body>
+  <a class="salta" href="#contenido">Saltar al contenido</a>
+  <nav>
+    <a href="01-club.html">Inicio</a>
+    <a href="22-horario.html" aria-current="page">Clases</a>
+    <a href="15-club.html">Torneo</a>
+  </nav>
+
+  <main id="contenido" tabindex="-1">
+    <h1>Clases de El Peón de Papel</h1>
+    <p>De enero a junio de 2027. Calle del Alfil, 8.</p>
+    <p class="acciones">
+      <a class="boton" href="04-ficha.html">Apuntarme</a>
+      <button onclick="print()">Imprimir</button>
+    </p>
+
+    <table>
+      <caption>Horario de la semana</caption>
+      <thead>
+        <tr><th scope="col">Hora</th><th scope="col">Clase</th><th scope="col">Para quién</th><th scope="col">Sala</th><th scope="col">Quién la da</th></tr>
+      </thead>
+      <tbody>
+        <tr><th colspan="5" scope="rowgroup">Lunes</th></tr>
+        <tr><td>17:00</td><td>Iniciación</td><td>De 6 a 9 años</td><td>Sala pequeña</td><td>Nora</td></tr>
+        <tr><td>18:00</td><td>Iniciación</td><td>De 10 a 14 años</td><td>Sala pequeña</td><td>Nora</td></tr>
+        <tr><td>19:00</td><td>Táctica</td><td>Con un año de club</td><td>Sala grande</td><td>Iván</td></tr>
+        <tr><td>20:30</td><td>Partidas libres</td><td>Todo el mundo</td><td>Sala grande</td><td>Samir</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="5" scope="rowgroup">Martes</th></tr>
+        <tr><td>17:00</td><td>Finales de peones</td><td>De 10 a 14 años</td><td>Sala pequeña</td><td>Berta</td></tr>
+        <tr><td>18:30</td><td>Aperturas</td><td>Con un año de club</td><td>Sala grande</td><td>Iván</td></tr>
+        <tr><td>20:00</td><td>Iniciación</td><td>Personas adultas</td><td>Sala pequeña</td><td>Berta</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="5" scope="rowgroup">Miércoles</th></tr>
+        <tr><td>17:00</td><td>Iniciación</td><td>De 6 a 9 años</td><td>Sala pequeña</td><td>Nora</td></tr>
+        <tr><td>18:00</td><td>Iniciación</td><td>De 10 a 14 años</td><td>Sala pequeña</td><td>Nora</td></tr>
+        <tr><td>19:00</td><td>Finales de torre</td><td>Con un año de club</td><td>Sala grande</td><td>Berta</td></tr>
+        <tr><td>20:30</td><td>Partidas libres</td><td>Todo el mundo</td><td>Sala grande</td><td>Samir</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="5" scope="rowgroup">Jueves</th></tr>
+        <tr><td>17:00</td><td>Táctica</td><td>De 10 a 14 años</td><td>Sala pequeña</td><td>Iván</td></tr>
+        <tr><td>18:30</td><td>Aperturas</td><td>Con un año de club</td><td>Sala grande</td><td>Iván</td></tr>
+        <tr><td>20:00</td><td>Iniciación</td><td>Personas adultas</td><td>Sala pequeña</td><td>Berta</td></tr>
+        <tr><td>21:00</td><td>Análisis de partidas</td><td>Quien juega torneos</td><td>Sala grande</td><td>Samir</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="5" scope="rowgroup">Viernes</th></tr>
+        <tr><td>17:00</td><td>Ajedrez en familia</td><td>Con una persona adulta</td><td>Sala grande</td><td>Nora</td></tr>
+        <tr><td>18:30</td><td>Partidas rápidas</td><td>Todo el mundo</td><td>Sala grande</td><td>Samir</td></tr>
+        <tr><td>20:00</td><td>Partidas rápidas</td><td>Quien juega torneos</td><td>Sala grande</td><td>Samir</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th colspan="5" scope="rowgroup">Sábado</th></tr>
+        <tr><td>10:00</td><td>Ajedrez en familia</td><td>Con una persona adulta</td><td>Sala grande</td><td>Nora</td></tr>
+        <tr><td>11:30</td><td>Torneo del mes</td><td>Todo el mundo</td><td>Las dos salas</td><td>Berta</td></tr>
+      </tbody>
+    </table>
+
+    <p>La primera clase es gratis. Los cambios se avisan en
+      <a href="https://peon.example/avisos">la página de avisos</a>.</p>
+    <p class="solo-papel">Si algo no cuadra, manda la web: peon.example.</p>
+  </main>
+</body>
+</html>
