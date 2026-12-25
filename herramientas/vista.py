@@ -7,16 +7,17 @@ import json, pathlib, re, shutil, html
 from markdown_it import MarkdownIt
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; SAL = RAIZ / "vista"
 md = MarkdownIt("commonmark", {"html": True}).enable(["table"])
-PARTES = [("", ["index", "00-como-leer"]), ("Lo que dice", ["01-navegador", "02-cosa", "03-enlaces", "04-formulario"]), ("Cómo se ve", ["06-caja"])]
+PARTES = [("", ["index", "00-como-leer"]), ("Lo que dice", ["01-navegador", "02-cosa", "03-enlaces", "04-formulario"]), ("Cómo se ve", ["05-gana", "06-caja", "07-letra", "08-fila", "09-cuadricula", "10-encima"])]
 idc = lambda f: "inicio" if f == "index" else "c-" + f
 def formula(m):
     """Las fórmulas del libro son sumas cortas: basta con letras en cursiva y dos símbolos."""
-    t = m[1].replace(r"\cdot", "·").replace(r"\max", "máx").replace("-", "−")
-    return '<span class="mat">' + re.sub(r"(?<![a-zá])([a-z])(?![a-zá])", r"<i>\1</i>", t) + "</span>"
+    t = m[1].replace(r"\cdot", "·").replace(r"\max", "máx").replace("-", "−").replace("{,}", ",").replace(r"\le", "≤")
+    t = re.sub(r"\\text\{([^}]*)\}", r"\1", t); t = re.sub(r"\\frac\{(.*)\}\{(.*)\}", r"(\1) / (\2)", t); t = re.sub(r"([A-Za-z])_(\d)", r"<i>\1</i><sub>\2</sub>", t); t = re.sub(r"(?<![\w<>/áéíóú])([A-Z])(?![\w>áéíóú])", r"<i>\1</i>", t)
+    return '<span class="mat">' + re.sub(r"(?<![a-zá<>/])([a-z])(?![a-zá>])", r"<i>\1</i>", t) + "</span>"
 def bloques(lineas):
     """Convierte las directivas de MyST que usa el libro; el resto es Markdown."""
     sal, i, buf = [], 0, []
-    lineas = [l if l.startswith("{") else re.sub(r"\$([^$]+)\$", formula, l) for l in lineas]
+    lineas = [l if l.startswith("{") else re.sub(r"\${1,2}([^$]+)\${1,2}", formula, l) for l in lineas]
     def suelta():
         if buf: sal.append(md.render("\n".join(buf))); buf.clear()
     while i < len(lineas):
@@ -68,7 +69,7 @@ for c in ("widgets", "paginas"): shutil.copytree(RAIZ / c, SAL / c, dirs_exist_o
 (SAL / "index.html").write_text(f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FrontEnd · primeros capítulos</title>
-<meta name="claude:search" content="Primeros capítulos del libro de FrontEnd en español: qué recibe el navegador, qué es cada cosa, enlaces e imágenes, formularios y la caja de CSS. Páginas vivas que se miden en el navegador, modo predicción, ejercicios y solucionario.">
+<meta name="claude:search" content="Primeros capítulos del libro de FrontEnd en español: qué recibe el navegador, qué es cada cosa, enlaces e imágenes, formularios, y cómo decide CSS: quién gana, la caja, letra y contraste, filas, cuadrículas y qué queda encima. Páginas vivas que se miden en el navegador, modo predicción, ejercicios y solucionario.">
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Arimo:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 :root{{color-scheme:light dark;--bg:light-dark(#fff,#161214);--ink:light-dark(#111,#f1ecee);--mut:light-dark(#555,#b9b0b4);--ac:light-dark(#7A1F36,#e79aad);--sua:light-dark(#F6F0EE,#2a2024);--lin:light-dark(#d4d4d4,#443a3e);--cod:light-dark(#f4f4f4,#211b1e)}}
@@ -98,8 +99,8 @@ li{{margin:.35em 0}}.mat{{font-family:Georgia,'Times New Roman',serif;font-size:
 <header>{logo}<strong>FrontEnd</strong><span class="pil">Primeros capítulos</span><button>Capítulos</button></header>
 <main><nav aria-label="Capítulos">{"".join(nav)}</nav><div>{"".join(arts)}</div></main>
 <script type="module">
-import viva from "./widgets/viva.mjs"; import escribe from "./widgets/escribe.mjs"; import elige from "./widgets/elige.mjs"; import imagen from "./widgets/imagen.mjs"; import formulario from "./widgets/formulario.mjs"; import rutas from "./widgets/rutas.mjs"; import hilo from "./widgets/hilo.mjs";
-const W = {{ viva, escribe, elige, imagen, formulario, rutas, hilo }};
+import viva from "./widgets/viva.mjs"; import escribe from "./widgets/escribe.mjs"; import elige from "./widgets/elige.mjs"; import imagen from "./widgets/imagen.mjs"; import formulario from "./widgets/formulario.mjs"; import quien from "./widgets/quien.mjs"; import contraste from "./widgets/contraste.mjs"; import rutas from "./widgets/rutas.mjs"; import hilo from "./widgets/hilo.mjs";
+const W = {{ viva, escribe, elige, imagen, formulario, quien, contraste, rutas, hilo }};
 const N = document.querySelector("nav"), B = document.querySelector("header button");
 function ve() {{
   const id = decodeURIComponent(location.hash.slice(1)) || "inicio", a = document.getElementById(id) || document.getElementById("inicio");

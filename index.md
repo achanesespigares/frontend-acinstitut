@@ -20,12 +20,12 @@ Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 
 **Parte II · Cómo se ve**
 
-5. Quién gana
+5. [Quién gana](capitulos/05-gana.md)
 6. [La caja](capitulos/06-caja.md)
-7. Letra y color
-8. En fila
-9. En cuadrícula
-10. Encima y debajo (A fondo)
+7. [Letra y color](capitulos/07-letra.md)
+8. [En fila](capitulos/08-fila.md)
+9. [En cuadrícula](capitulos/09-cuadricula.md)
+10. [Encima y debajo](capitulos/10-encima.md) (A fondo)
 
 **Parte III · En cualquier pantalla**
 

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Peón de Papel</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #222;
+      background: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 2rem;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #ccc;
+    }
+    header h1 { margin: 0; }
+
+    nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+
+    h1, h2 { color: #7A1F36; line-height: 1.2; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+
+    a { color: #7A1F36; }
+
+    main { max-width: 60rem; margin-inline: auto; padding: 1.5rem; }
+
+    .clases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+      gap: 1rem;
+    }
+    .clase { padding: 1rem; border: 1px solid #ccc; }
+    .clase h3 { margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>El Peón de Papel</h1>
+    <nav>
+      <a href="#clases">Clases</a>
+      <a href="#torneo">Torneo</a>
+      <a href="04-ficha.html">Apúntate</a>
+    </nav>
+  </header>
+  <main>
+    <h2 id="clases">Clases</h2>
+    <div class="clases">
+      <div class="clase"><h3>Lunes</h3>Iniciación, a las 18:00</div>
+      <div class="clase"><h3>Martes</h3>Aperturas, a las 19:00</div>
+      <div class="clase"><h3>Miércoles</h3>Finales de torre, a las 19:00</div>
+      <div class="clase"><h3>Viernes</h3>Partidas rápidas, a las 20:00</div>
+      <div class="clase" id="torneo"><h3>Torneo de invierno</h3>En enero, a siete rondas</div>
+    </div>
+  </main>
+</body>
+</html>

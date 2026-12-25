@@ -1,0 +1,557 @@
+== chromium 159.0.8154.112
+bien el orden de las clases en el HTML da igual → ['rgb(0, 128, 0)', 'rgb(0, 128, 0)'] 
+bien dos etiquetas no pueden con una clase → rgb(255, 0, 0) 
+bien once clases no llegan a un id → rgb(255, 0, 0) 
+bien un id en la caja no puede con una etiqueta en el párrafo → rgb(255, 0, 0) 
+bien qué se hereda y qué no → ['rgb(255, 0, 0)', '30px', 'center', '0px', '0px', 'rgba(0, 0, 0, 0)'] 
+bien !important contra style, e important contra important → ['rgb(255, 0, 0)', 'rgb(0, 128, 0)'] 
+bien :where no pesa → rgb(0, 0, 255) 
+bien una regla dentro de otra → rgb(0, 128, 0) 
+bien los botones no heredan la letra; con font: inherit, sí → [False, '30px'] 
+bien capa ajena con id, y lo suelto le gana → rgb(0, 0, 255) 
+bien ej. 2 → rgb(0, 128, 0) 
+bien ej. 4: el enlace no hereda, y con inherit sí → [False, 'rgb(255, 0, 0)'] 
+bien ej. 5 → ['rgb(179, 38, 30)', 'rgb(0, 128, 0)', 'rgb(128, 128, 128)'] 
+bien quién gana: 128 combinaciones, sin desacuerdos → [] 
+bien contraste #999999 #ffffff → True 
+bien contraste #000000 #ffffff → True 
+bien contraste #777777 #ffffff → True 
+bien contraste #767676 #ffffff → True 
+bien blanco sobre amarillo no llega a 3 → True 
+bien al sol pierden todos → True 
+bien la página 7: letra y enlaces pasan de 4,5 → [True, True] 
+bien ej. 3: rem a 20 → [50, 17.5] 
+bien en 55ch caben unas 70 letras → True 
+bien text-wrap: balance → True 
+bien crecer 2, 1, 1 → [190, 145, 145] 
+bien encoger 300 y 150 en 360 → [240, 120] 
+bien ej. 1 → [180, 180, 240] 
+bien ej. 6 → [325, 125] 
+bien flex 1 parte de cero; auto, de lo suyo → [True, False] 
+bien ej. 3: la foto se aplasta; con flex-shrink 0, no → [True, False] 
+bien ej. 5: margen auto → 600 
+bien página 8: nombre y menú, uno a cada lado → [24, 24, True] 
+bien 120 1fr 2fr → [120, 106.656, 213.344] 
+bien ej. 1 → [200, 325, 325] 
+bien ej. 2 → [235, 235, 235, 235] 
+bien caben: 480 y 300 → [3, 2] 
+bien la cuenta de las que caben → True 
+bien 1fr no baja de su palabra; con minmax(0,1fr), sí → [False, True] 
+bien ej. 5: la fila entera → 479.984375 
+bien ej. 6: sobresale 20; con min(), no → [300, 280] 
+bien subgrid → True 
+bien página 9 a 1000: columnas, y sin salirse → [3, True] 
+bien página 9 a 600: columnas, y sin salirse → [2, True] 
+bien página 9 a 320: columnas, y sin salirse → [1, True] 
+bien ej. 1: tapa la última → b 
+bien z-index sin position no hace nada; en una fila, sí → ['b', 'a'] 
+bien hace carpeta: opacity:.99 → b 
+bien hace carpeta: transform:scale(1) → b 
+bien hace carpeta: filter:blur(0) → b 
+bien hace carpeta: clip-path:inset(-99px) → b 
+bien hace carpeta: isolation:isolate → b 
+bien hace carpeta: position:sticky → b 
+bien hace carpeta: position:fixed;top:0 → b 
+bien no la hace → ['a', 'a', 'a'] 
+bien ej. 5 → b 
+bien ej. 3: sticky sin top no se pega; con top, sí → [-450, 0] 
+bien sticky no se pega con overflow hidden fuera, ni pasa de su caja → [-500, -420] 
+bien fixed dentro de transform → -500 
+bien ej. 4: la pegatina → [40, 200] 
+bien el menú: cerrado, se abre, Escape, se abre, fuera → [False, True, False, True, False] 
+bien ej. 6: sin popover → [True, True] 
+bien 760 · cortas: «Salen 13 líneas, y en cada una caben unas 26 letras. Son cortas: el ojo no para de saltar.…» → True 
+bien 760 · 55ch: «Salen 5 líneas, y en cada una caben unas 70 letras. Se leen a gusto.…» → True 
+bien 760 · a tope: Salen 3 líneas, y en cada una caben unas 107 letras. Son largas: al volver, el ojo se equi → True 
+bien 760 · rem 16: «El navegador pide letra de 16. Con 16px sale de 16; con 1rem, de 16. De momento, iguales.…» → True 
+bien 760 · rem 32: «El navegador pide letra de 32. Con 16px sale de 16; con 1rem, de 32. La primera no ha hecho caso a q…» → True 
+bien 760 · menú: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 10 entre cad…» → True 
+bien 760 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 760 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 760 · crecer: «Sobran 180. Se hacen 4 partes de 45, y cada una se lleva las suyas: 2 + 1 + 1. Miden 190, 145 y 145.…» → True 
+bien 760 · nadie: «Las tres miden 100. Sobran 180 píxeles y nadie los quiere: se quedan vacíos.…» → True 
+bien 760 · encoger: «Piden 450 y hay 360. Faltan 90. El tablero cede 60 y el reloj, 30. Quedan en 240 y 120.…» → True 
+bien 760 · tablero no: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 90. Quedan en 300 y 60.…» → True 
+bien 760 · ninguno: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 0. Quedan en 300 y 150. Aun así, se sa…» → True 
+bien 760 · sobra: «Piden 300 y 150, que son 450. Caben, y nadie se encoge.…» → True 
+bien 760 · correo: «Les has pedido lo mismo, y miden 235 y 95. La primera no baja de lo que mide su palabra más larga.…» → True 
+bien 760 · min-width 0: «Miden 165 y 165, iguales. Pero el correo se sale de la suya.…» → True 
+bien 760 · anywhere: «Miden 165 y 165, iguales. Y el correo se parte cuando no cabe.…» → True 
+bien 760 · tres: «Una fila. Cada tarjeta mide 152.…» → True 
+bien 760 · cinco: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 2, y miden 234. No caen debajo de las de ar…» → True 
+bien 760 · seis: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 3, y miden 152. Esta vez cuadran.…» → True 
+bien 760 · fr: «De 480 se quitan 120 de la primera columna y 40 de huecos. Quedan 320, en 3 partes de 106,7. Las col…» → True 
+bien 760 · 480: «En 480 caben 3 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 760 · 300: «En 300 caben 2 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 760 · 200: «En 200 caben 1 columna de 130 como poco. Lo que sobra se reparte, y cada una mide 200.…» → True 
+bien 760 · horario: «Columna 3, el miércoles. Empieza en la fila 2 y ocupa 2.…» → True 
+bien 760 · fila 5: «Columna 3, el miércoles. Empieza en la fila 5 y ocupa 2. No había tantas filas, y la cuadrícula ha a…» → True 
+bien 760 · lunes: «Columna 1, el lunes. Empieza en la fila 2 y ocupa 2. Ese sitio ya era de Iniciación, y se montan. Na…» → True 
+bien 760 · se ve la última → finales 
+bien 760 · plano: «Una columna: todo, uno debajo de otro. El HTML es el mismo en los tres planos: cabecera, menú, clase…» → True 
+bien 760 · izquierda: «Dos columnas. El HTML es el mismo en los tres planos: cabecera, menú, clases y pie, por ese orden.…» → True 
+bien 760 · auto-fit: «Las columnas sin nadie se cierran. Las dos clases se reparten todo, y mide 234 cada una.…» → True 
+bien 760 · auto-fill: «Hay sitio para 4 columnas y solo dos clases. Las otras se quedan vacías, y cada clase mide 111.…» → True 
+bien 760 · static: arriba y hueco → [-60, True] 
+bien 760 · static: «Va donde le toca. top no le hace nada. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 760 · relative: arriba y hueco → [-60, True] 
+bien 760 · relative: «Se dibuja movida, pero guarda su sitio. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 760 · absolute: arriba y hueco → [-120, False] 
+bien 760 · absolute: «Ha dejado su sitio, y lo de debajo ha subido. Se va con la página. Has bajado 120, y la cinta está a…» → True 
+bien sin «otra cosa» → False 
+bien 760 · fixed: arriba y hueco → [0, False] 
+bien 760 · fixed: «Ha dejado su sitio y se queda quieta en la ventana, bajes lo que bajes. Has bajado 120, y la cinta e…» → True 
+bien sin «otra cosa» → False 
+bien 760 · sticky: arriba y hueco → [0, True] 
+bien 760 · sticky: «Guarda su sitio. Al bajar, se pega arriba en cuanto llega. Has bajado 120, y la cinta está a 0 del b…» → True 
+bien sin «otra cosa» → False 
+bien 760 · pila 00:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 01: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 760 · pila 02:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 10:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 11: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 760 · pila 12: y la foto: 10 contra 2. Queda encima el menú. → False 
+bien 760 · pila 20:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 21: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 760 · pila 22: la foto: 9999 contra 2. Queda encima el menú. → False 
+bien 760 · carpeta 0 → [False, 'menu'] 
+bien 760 · carpeta 1 → [True, 'foto'] 
+bien 760 · carpeta 2 → [True, 'foto'] 
+bien 760 · carpeta 3 → [True, 'foto'] 
+bien 760 · capa de arriba → ['foto', 'menu'] 
+bien 760 · y vuelve → foto 
+bien 330 · cortas: «Salen 13 líneas, y en cada una caben unas 26 letras. Son cortas: el ojo no para de saltar.…» → True 
+bien 330 · 55ch: «Salen 8 líneas, y en cada una caben unas 41 letras. Son cortas: el ojo no para de saltar. En tu pant…» → True 
+bien 330 · rem 16: «El navegador pide letra de 16. Con 16px sale de 16; con 1rem, de 16. De momento, iguales.…» → True 
+bien 330 · rem 32: «El navegador pide letra de 32. Con 16px sale de 16; con 1rem, de 32. La primera no ha hecho caso a q…» → True 
+bien 330 · menú: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 10 entre cad…» → True 
+bien 330 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 330 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 330 · crecer: «Sobran 180. Se hacen 4 partes de 45, y cada una se lleva las suyas: 2 + 1 + 1. Miden 190, 145 y 145.…» → True 
+bien 330 · nadie: «Las tres miden 100. Sobran 180 píxeles y nadie los quiere: se quedan vacíos.…» → True 
+bien 330 · encoger: «Piden 450 y hay 360. Faltan 90. El tablero cede 60 y el reloj, 30. Quedan en 240 y 120.…» → True 
+bien 330 · tablero no: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 90. Quedan en 300 y 60.…» → True 
+bien 330 · ninguno: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 0. Quedan en 300 y 150. Aun así, se sa…» → True 
+bien 330 · sobra: «Piden 300 y 150, que son 450. Caben, y nadie se encoge.…» → True 
+bien 330 · correo: «Les has pedido lo mismo, y miden 235 y 95. La primera no baja de lo que mide su palabra más larga.…» → True 
+bien 330 · min-width 0: «Miden 165 y 165, iguales. Pero el correo se sale de la suya.…» → True 
+bien 330 · anywhere: «Miden 165 y 165, iguales. Y el correo se parte cuando no cabe.…» → True 
+bien 330 · tres: «Una fila. Cada tarjeta mide 152.…» → True 
+bien 330 · cinco: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 2, y miden 234. No caen debajo de las de ar…» → True 
+bien 330 · seis: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 3, y miden 152. Esta vez cuadran.…» → True 
+bien 330 · fr: «De 480 se quitan 120 de la primera columna y 40 de huecos. Quedan 320, en 3 partes de 106,7. Las col…» → True 
+bien 330 · 480: «En 480 caben 3 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 330 · 300: «En 300 caben 2 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 330 · 200: «En 200 caben 1 columna de 130 como poco. Lo que sobra se reparte, y cada una mide 200.…» → True 
+bien 330 · horario: «Columna 3, el miércoles. Empieza en la fila 2 y ocupa 2.…» → True 
+bien 330 · fila 5: «Columna 3, el miércoles. Empieza en la fila 5 y ocupa 2. No había tantas filas, y la cuadrícula ha a…» → True 
+bien 330 · lunes: «Columna 1, el lunes. Empieza en la fila 2 y ocupa 2. Ese sitio ya era de Iniciación, y se montan. Na…» → True 
+bien 330 · se ve la última → finales 
+bien 330 · plano: «Una columna: todo, uno debajo de otro. El HTML es el mismo en los tres planos: cabecera, menú, clase…» → True 
+bien 330 · izquierda: «Dos columnas. El HTML es el mismo en los tres planos: cabecera, menú, clases y pie, por ese orden.…» → True 
+bien 330 · auto-fit: «Las columnas sin nadie se cierran. Las dos clases se reparten todo, y mide 234 cada una.…» → True 
+bien 330 · auto-fill: «Hay sitio para 4 columnas y solo dos clases. Las otras se quedan vacías, y cada clase mide 111.…» → True 
+bien 330 · static: arriba y hueco → [-60, True] 
+bien 330 · static: «Va donde le toca. top no le hace nada. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 330 · relative: arriba y hueco → [-60, True] 
+bien 330 · relative: «Se dibuja movida, pero guarda su sitio. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 330 · absolute: arriba y hueco → [-120, False] 
+bien 330 · absolute: «Ha dejado su sitio, y lo de debajo ha subido. Se va con la página. Has bajado 120, y la cinta está a…» → True 
+bien sin «otra cosa» → False 
+bien 330 · fixed: arriba y hueco → [0, False] 
+bien 330 · fixed: «Ha dejado su sitio y se queda quieta en la ventana, bajes lo que bajes. Has bajado 120, y la cinta e…» → True 
+bien sin «otra cosa» → False 
+bien 330 · sticky: arriba y hueco → [0, True] 
+bien 330 · sticky: «Guarda su sitio. Al bajar, se pega arriba en cuanto llega. Has bajado 120, y la cinta está a 0 del b…» → True 
+bien sin «otra cosa» → False 
+bien 330 · pila 00:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 01: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 330 · pila 02:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 10:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 11: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 330 · pila 12: y la foto: 10 contra 2. Queda encima el menú. → False 
+bien 330 · pila 20:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 21: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 330 · pila 22: la foto: 9999 contra 2. Queda encima el menú. → False 
+bien 330 · carpeta 0 → [False, 'menu'] 
+bien 330 · carpeta 1 → [True, 'foto'] 
+bien 330 · carpeta 2 → [True, 'foto'] 
+bien 330 · carpeta 3 → [True, 'foto'] 
+bien 330 · capa de arriba → ['foto', 'menu'] 
+bien 330 · y vuelve → foto 
+== firefox 155.0
+bien el orden de las clases en el HTML da igual → ['rgb(0, 128, 0)', 'rgb(0, 128, 0)'] 
+bien dos etiquetas no pueden con una clase → rgb(255, 0, 0) 
+bien once clases no llegan a un id → rgb(255, 0, 0) 
+bien un id en la caja no puede con una etiqueta en el párrafo → rgb(255, 0, 0) 
+bien qué se hereda y qué no → ['rgb(255, 0, 0)', '30px', 'center', '0px', '0px', 'rgba(0, 0, 0, 0)'] 
+bien !important contra style, e important contra important → ['rgb(255, 0, 0)', 'rgb(0, 128, 0)'] 
+bien :where no pesa → rgb(0, 0, 255) 
+bien una regla dentro de otra → rgb(0, 128, 0) 
+bien los botones no heredan la letra; con font: inherit, sí → [False, '30px'] 
+bien capa ajena con id, y lo suelto le gana → rgb(0, 0, 255) 
+bien ej. 2 → rgb(0, 128, 0) 
+bien ej. 4: el enlace no hereda, y con inherit sí → [False, 'rgb(255, 0, 0)'] 
+bien ej. 5 → ['rgb(179, 38, 30)', 'rgb(0, 128, 0)', 'rgb(128, 128, 128)'] 
+bien quién gana: 128 combinaciones, sin desacuerdos → [] 
+bien contraste #999999 #ffffff → True 
+bien contraste #000000 #ffffff → True 
+bien contraste #777777 #ffffff → True 
+bien contraste #767676 #ffffff → True 
+bien blanco sobre amarillo no llega a 3 → True 
+bien al sol pierden todos → True 
+bien la página 7: letra y enlaces pasan de 4,5 → [True, True] 
+bien ej. 3: rem a 20 → [50, 17.5] 
+bien en 55ch caben unas 70 letras → True 
+bien text-wrap: balance → True 
+bien crecer 2, 1, 1 → [190, 145, 145] 
+bien encoger 300 y 150 en 360 → [240, 120] 
+bien ej. 1 → [180, 180, 240] 
+bien ej. 6 → [325, 125] 
+bien flex 1 parte de cero; auto, de lo suyo → [True, False] 
+bien ej. 3: la foto se aplasta; con flex-shrink 0, no → [True, False] 
+bien ej. 5: margen auto → 600 
+bien página 8: nombre y menú, uno a cada lado → [24, 24, True] 
+bien 120 1fr 2fr → [120, 106.667, 213.333] 
+bien ej. 1 → [200, 325, 325] 
+bien ej. 2 → [235, 235, 235, 235] 
+bien caben: 480 y 300 → [3, 2] 
+bien la cuenta de las que caben → True 
+bien 1fr no baja de su palabra; con minmax(0,1fr), sí → [False, True] 
+bien ej. 5: la fila entera → 480 
+bien ej. 6: sobresale 20; con min(), no → [300, 280] 
+bien subgrid → True 
+bien página 9 a 1000: columnas, y sin salirse → [3, True] 
+bien página 9 a 600: columnas, y sin salirse → [2, True] 
+bien página 9 a 320: columnas, y sin salirse → [1, True] 
+bien ej. 1: tapa la última → b 
+bien z-index sin position no hace nada; en una fila, sí → ['b', 'a'] 
+bien hace carpeta: opacity:.99 → b 
+bien hace carpeta: transform:scale(1) → b 
+bien hace carpeta: filter:blur(0) → b 
+bien hace carpeta: clip-path:inset(-99px) → b 
+bien hace carpeta: isolation:isolate → b 
+bien hace carpeta: position:sticky → b 
+bien hace carpeta: position:fixed;top:0 → b 
+bien no la hace → ['a', 'a', 'a'] 
+bien ej. 5 → b 
+bien ej. 3: sticky sin top no se pega; con top, sí → [-450, 0] 
+bien sticky no se pega con overflow hidden fuera, ni pasa de su caja → [-500, -420] 
+bien fixed dentro de transform → -500 
+bien ej. 4: la pegatina → [40, 200] 
+bien el menú: cerrado, se abre, Escape, se abre, fuera → [False, True, False, True, False] 
+bien ej. 6: sin popover → [True, True] 
+bien 760 · cortas: «Salen 13 líneas, y en cada una caben unas 26 letras. Son cortas: el ojo no para de saltar.…» → True 
+bien 760 · 55ch: «Salen 5 líneas, y en cada una caben unas 70 letras. Se leen a gusto.…» → True 
+bien 760 · a tope: Salen 3 líneas, y en cada una caben unas 107 letras. Son largas: al volver, el ojo se equi → True 
+bien 760 · rem 16: «El navegador pide letra de 16. Con 16px sale de 16; con 1rem, de 16. De momento, iguales.…» → True 
+bien 760 · rem 32: «El navegador pide letra de 32. Con 16px sale de 16; con 1rem, de 32. La primera no ha hecho caso a q…» → True 
+bien 760 · menú: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 10 entre cad…» → True 
+bien 760 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 760 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 760 · crecer: «Sobran 180. Se hacen 4 partes de 45, y cada una se lleva las suyas: 2 + 1 + 1. Miden 190, 145 y 145.…» → True 
+bien 760 · nadie: «Las tres miden 100. Sobran 180 píxeles y nadie los quiere: se quedan vacíos.…» → True 
+bien 760 · encoger: «Piden 450 y hay 360. Faltan 90. El tablero cede 60 y el reloj, 30. Quedan en 240 y 120.…» → True 
+bien 760 · tablero no: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 90. Quedan en 300 y 60.…» → True 
+bien 760 · ninguno: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 0. Quedan en 300 y 150. Aun así, se sa…» → True 
+bien 760 · sobra: «Piden 300 y 150, que son 450. Caben, y nadie se encoge.…» → True 
+bien 760 · correo: «Les has pedido lo mismo, y miden 235 y 95. La primera no baja de lo que mide su palabra más larga.…» → True 
+bien 760 · min-width 0: «Miden 165 y 165, iguales. Pero el correo se sale de la suya.…» → True 
+bien 760 · anywhere: «Miden 165 y 165, iguales. Y el correo se parte cuando no cabe.…» → True 
+bien 760 · tres: «Una fila. Cada tarjeta mide 152.…» → True 
+bien 760 · cinco: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 2, y miden 234. No caen debajo de las de ar…» → True 
+bien 760 · seis: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 3, y miden 152. Esta vez cuadran.…» → True 
+bien 760 · fr: «De 480 se quitan 120 de la primera columna y 40 de huecos. Quedan 320, en 3 partes de 106,7. Las col…» → True 
+bien 760 · 480: «En 480 caben 3 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 760 · 300: «En 300 caben 2 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 760 · 200: «En 200 caben 1 columna de 130 como poco. Lo que sobra se reparte, y cada una mide 200.…» → True 
+bien 760 · horario: «Columna 3, el miércoles. Empieza en la fila 2 y ocupa 2.…» → True 
+bien 760 · fila 5: «Columna 3, el miércoles. Empieza en la fila 5 y ocupa 2. No había tantas filas, y la cuadrícula ha a…» → True 
+bien 760 · lunes: «Columna 1, el lunes. Empieza en la fila 2 y ocupa 2. Ese sitio ya era de Iniciación, y se montan. Na…» → True 
+bien 760 · se ve la última → finales 
+bien 760 · plano: «Una columna: todo, uno debajo de otro. El HTML es el mismo en los tres planos: cabecera, menú, clase…» → True 
+bien 760 · izquierda: «Dos columnas. El HTML es el mismo en los tres planos: cabecera, menú, clases y pie, por ese orden.…» → True 
+bien 760 · auto-fit: «Las columnas sin nadie se cierran. Las dos clases se reparten todo, y mide 234 cada una.…» → True 
+bien 760 · auto-fill: «Hay sitio para 4 columnas y solo dos clases. Las otras se quedan vacías, y cada clase mide 111.…» → True 
+bien 760 · static: arriba y hueco → [-60, True] 
+bien 760 · static: «Va donde le toca. top no le hace nada. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 760 · relative: arriba y hueco → [-60, True] 
+bien 760 · relative: «Se dibuja movida, pero guarda su sitio. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 760 · absolute: arriba y hueco → [-120, False] 
+bien 760 · absolute: «Ha dejado su sitio, y lo de debajo ha subido. Se va con la página. Has bajado 120, y la cinta está a…» → True 
+bien sin «otra cosa» → False 
+bien 760 · fixed: arriba y hueco → [0, False] 
+bien 760 · fixed: «Ha dejado su sitio y se queda quieta en la ventana, bajes lo que bajes. Has bajado 120, y la cinta e…» → True 
+bien sin «otra cosa» → False 
+bien 760 · sticky: arriba y hueco → [0, True] 
+bien 760 · sticky: «Guarda su sitio. Al bajar, se pega arriba en cuanto llega. Has bajado 120, y la cinta está a 0 del b…» → True 
+bien sin «otra cosa» → False 
+bien 760 · pila 00:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 01: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 760 · pila 02:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 10:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 11: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 760 · pila 12: y la foto: 10 contra 2. Queda encima el menú. → False 
+bien 760 · pila 20:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 21: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 760 · pila 22: la foto: 9999 contra 2. Queda encima el menú. → False 
+bien 760 · carpeta 0 → [False, 'menu'] 
+bien 760 · carpeta 1 → [True, 'foto'] 
+bien 760 · carpeta 2 → [True, 'foto'] 
+bien 760 · carpeta 3 → [True, 'foto'] 
+bien 760 · capa de arriba → ['foto', 'menu'] 
+bien 760 · y vuelve → foto 
+bien 330 · cortas: «Salen 13 líneas, y en cada una caben unas 26 letras. Son cortas: el ojo no para de saltar.…» → True 
+bien 330 · 55ch: «Salen 8 líneas, y en cada una caben unas 41 letras. Son cortas: el ojo no para de saltar. En tu pant…» → True 
+bien 330 · rem 16: «El navegador pide letra de 16. Con 16px sale de 16; con 1rem, de 16. De momento, iguales.…» → True 
+bien 330 · rem 32: «El navegador pide letra de 32. Con 16px sale de 16; con 1rem, de 32. La primera no ha hecho caso a q…» → True 
+bien 330 · menú: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 10 entre cad…» → True 
+bien 330 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 330 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 330 · crecer: «Sobran 180. Se hacen 4 partes de 45, y cada una se lleva las suyas: 2 + 1 + 1. Miden 190, 145 y 145.…» → True 
+bien 330 · nadie: «Las tres miden 100. Sobran 180 píxeles y nadie los quiere: se quedan vacíos.…» → True 
+bien 330 · encoger: «Piden 450 y hay 360. Faltan 90. El tablero cede 60 y el reloj, 30. Quedan en 240 y 120.…» → True 
+bien 330 · tablero no: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 90. Quedan en 300 y 60.…» → True 
+bien 330 · ninguno: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 0. Quedan en 300 y 150. Aun así, se sa…» → True 
+bien 330 · sobra: «Piden 300 y 150, que son 450. Caben, y nadie se encoge.…» → True 
+bien 330 · correo: «Les has pedido lo mismo, y miden 235 y 95. La primera no baja de lo que mide su palabra más larga.…» → True 
+bien 330 · min-width 0: «Miden 165 y 165, iguales. Pero el correo se sale de la suya.…» → True 
+bien 330 · anywhere: «Miden 165 y 165, iguales. Y el correo se parte cuando no cabe.…» → True 
+bien 330 · tres: «Una fila. Cada tarjeta mide 152.…» → True 
+bien 330 · cinco: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 2, y miden 234. No caen debajo de las de ar…» → True 
+bien 330 · seis: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 3, y miden 152. Esta vez cuadran.…» → True 
+bien 330 · fr: «De 480 se quitan 120 de la primera columna y 40 de huecos. Quedan 320, en 3 partes de 106,7. Las col…» → True 
+bien 330 · 480: «En 480 caben 3 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 330 · 300: «En 300 caben 2 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 330 · 200: «En 200 caben 1 columna de 130 como poco. Lo que sobra se reparte, y cada una mide 200.…» → True 
+bien 330 · horario: «Columna 3, el miércoles. Empieza en la fila 2 y ocupa 2.…» → True 
+bien 330 · fila 5: «Columna 3, el miércoles. Empieza en la fila 5 y ocupa 2. No había tantas filas, y la cuadrícula ha a…» → True 
+bien 330 · lunes: «Columna 1, el lunes. Empieza en la fila 2 y ocupa 2. Ese sitio ya era de Iniciación, y se montan. Na…» → True 
+bien 330 · se ve la última → finales 
+bien 330 · plano: «Una columna: todo, uno debajo de otro. El HTML es el mismo en los tres planos: cabecera, menú, clase…» → True 
+bien 330 · izquierda: «Dos columnas. El HTML es el mismo en los tres planos: cabecera, menú, clases y pie, por ese orden.…» → True 
+bien 330 · auto-fit: «Las columnas sin nadie se cierran. Las dos clases se reparten todo, y mide 234 cada una.…» → True 
+bien 330 · auto-fill: «Hay sitio para 4 columnas y solo dos clases. Las otras se quedan vacías, y cada clase mide 111.…» → True 
+bien 330 · static: arriba y hueco → [-60, True] 
+bien 330 · static: «Va donde le toca. top no le hace nada. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 330 · relative: arriba y hueco → [-60, True] 
+bien 330 · relative: «Se dibuja movida, pero guarda su sitio. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 330 · absolute: arriba y hueco → [-120, False] 
+bien 330 · absolute: «Ha dejado su sitio, y lo de debajo ha subido. Se va con la página. Has bajado 120, y la cinta está a…» → True 
+bien sin «otra cosa» → False 
+bien 330 · fixed: arriba y hueco → [0, False] 
+bien 330 · fixed: «Ha dejado su sitio y se queda quieta en la ventana, bajes lo que bajes. Has bajado 120, y la cinta e…» → True 
+bien sin «otra cosa» → False 
+bien 330 · sticky: arriba y hueco → [0, True] 
+bien 330 · sticky: «Guarda su sitio. Al bajar, se pega arriba en cuanto llega. Has bajado 120, y la cinta está a 0 del b…» → True 
+bien sin «otra cosa» → False 
+bien 330 · pila 00:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 01: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 330 · pila 02:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 10:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 11: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 330 · pila 12: y la foto: 10 contra 2. Queda encima el menú. → False 
+bien 330 · pila 20:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 21: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 330 · pila 22: la foto: 9999 contra 2. Queda encima el menú. → False 
+bien 330 · carpeta 0 → [False, 'menu'] 
+bien 330 · carpeta 1 → [True, 'foto'] 
+bien 330 · carpeta 2 → [True, 'foto'] 
+bien 330 · carpeta 3 → [True, 'foto'] 
+bien 330 · capa de arriba → ['foto', 'menu'] 
+bien 330 · y vuelve → foto 
+== webkit 26.6
+bien el orden de las clases en el HTML da igual → ['rgb(0, 128, 0)', 'rgb(0, 128, 0)'] 
+bien dos etiquetas no pueden con una clase → rgb(255, 0, 0) 
+bien once clases no llegan a un id → rgb(255, 0, 0) 
+bien un id en la caja no puede con una etiqueta en el párrafo → rgb(255, 0, 0) 
+bien qué se hereda y qué no → ['rgb(255, 0, 0)', '30px', 'center', '0px', '0px', 'rgba(0, 0, 0, 0)'] 
+bien !important contra style, e important contra important → ['rgb(255, 0, 0)', 'rgb(0, 128, 0)'] 
+bien :where no pesa → rgb(0, 0, 255) 
+bien una regla dentro de otra → rgb(0, 128, 0) 
+bien los botones no heredan la letra; con font: inherit, sí → [False, '30px'] 
+bien capa ajena con id, y lo suelto le gana → rgb(0, 0, 255) 
+bien ej. 2 → rgb(0, 128, 0) 
+bien ej. 4: el enlace no hereda, y con inherit sí → [False, 'rgb(255, 0, 0)'] 
+bien ej. 5 → ['rgb(179, 38, 30)', 'rgb(0, 128, 0)', 'rgb(128, 128, 128)'] 
+bien quién gana: 128 combinaciones, sin desacuerdos → [] 
+bien contraste #999999 #ffffff → True 
+bien contraste #000000 #ffffff → True 
+bien contraste #777777 #ffffff → True 
+bien contraste #767676 #ffffff → True 
+bien blanco sobre amarillo no llega a 3 → True 
+bien al sol pierden todos → True 
+bien la página 7: letra y enlaces pasan de 4,5 → [True, True] 
+bien ej. 3: rem a 20 → [50, 17.5] 
+bien en 55ch caben unas 70 letras → True 
+bien text-wrap: balance → True 
+bien crecer 2, 1, 1 → [190, 145, 145] 
+bien encoger 300 y 150 en 360 → [240, 120] 
+bien ej. 1 → [180, 180, 240] 
+bien ej. 6 → [325, 125] 
+bien flex 1 parte de cero; auto, de lo suyo → [True, False] 
+bien ej. 3: la foto se aplasta; con flex-shrink 0, no → [True, False] 
+bien ej. 5: margen auto → 600 
+bien página 8: nombre y menú, uno a cada lado → [24, 24, True] 
+bien 120 1fr 2fr → [120, 106.65625, 213.34375] 
+bien ej. 1 → [200, 325, 325] 
+bien ej. 2 → [235, 235, 235, 235] 
+bien caben: 480 y 300 → [3, 2] 
+bien la cuenta de las que caben → True 
+bien 1fr no baja de su palabra; con minmax(0,1fr), sí → [False, True] 
+bien ej. 5: la fila entera → 480 
+bien ej. 6: sobresale 20; con min(), no → [300, 280] 
+bien subgrid → True 
+bien página 9 a 1000: columnas, y sin salirse → [3, True] 
+bien página 9 a 600: columnas, y sin salirse → [2, True] 
+bien página 9 a 320: columnas, y sin salirse → [1, True] 
+bien ej. 1: tapa la última → b 
+bien z-index sin position no hace nada; en una fila, sí → ['b', 'a'] 
+bien hace carpeta: opacity:.99 → b 
+bien hace carpeta: transform:scale(1) → b 
+bien hace carpeta: filter:blur(0) → b 
+bien hace carpeta: clip-path:inset(-99px) → b 
+bien hace carpeta: isolation:isolate → b 
+bien hace carpeta: position:sticky → b 
+bien hace carpeta: position:fixed;top:0 → b 
+bien no la hace → ['a', 'a', 'a'] 
+bien ej. 5 → b 
+bien ej. 3: sticky sin top no se pega; con top, sí → [-450, 0] 
+bien sticky no se pega con overflow hidden fuera, ni pasa de su caja → [-500, -420] 
+bien fixed dentro de transform → -500 
+bien ej. 4: la pegatina → [40, 200] 
+bien el menú: cerrado, se abre, Escape, se abre, fuera → [False, True, False, True, False] 
+bien ej. 6: sin popover → [True, True] 
+bien 760 · cortas: «Salen 13 líneas, y en cada una caben unas 26 letras. Son cortas: el ojo no para de saltar.…» → True 
+bien 760 · 55ch: «Salen 5 líneas, y en cada una caben unas 70 letras. Se leen a gusto.…» → True 
+bien 760 · a tope: Salen 3 líneas, y en cada una caben unas 107 letras. Son largas: al volver, el ojo se equi → True 
+bien 760 · rem 16: «El navegador pide letra de 16. Con 16px sale de 16; con 1rem, de 16. De momento, iguales.…» → True 
+bien 760 · rem 32: «El navegador pide letra de 32. Con 16px sale de 16; con 1rem, de 32. La primera no ha hecho caso a q…» → True 
+bien 760 · menú: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 10 entre cad…» → True 
+bien 760 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 760 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 760 · crecer: «Sobran 180. Se hacen 4 partes de 45, y cada una se lleva las suyas: 2 + 1 + 1. Miden 190, 145 y 145.…» → True 
+bien 760 · nadie: «Las tres miden 100. Sobran 180 píxeles y nadie los quiere: se quedan vacíos.…» → True 
+bien 760 · encoger: «Piden 450 y hay 360. Faltan 90. El tablero cede 60 y el reloj, 30. Quedan en 240 y 120.…» → True 
+bien 760 · tablero no: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 90. Quedan en 300 y 60.…» → True 
+bien 760 · ninguno: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 0. Quedan en 300 y 150. Aun así, se sa…» → True 
+bien 760 · sobra: «Piden 300 y 150, que son 450. Caben, y nadie se encoge.…» → True 
+bien 760 · correo: «Les has pedido lo mismo, y miden 235 y 95. La primera no baja de lo que mide su palabra más larga.…» → True 
+bien 760 · min-width 0: «Miden 165 y 165, iguales. Pero el correo se sale de la suya.…» → True 
+bien 760 · anywhere: «Miden 165 y 165, iguales. Y el correo se parte cuando no cabe.…» → True 
+bien 760 · tres: «Una fila. Cada tarjeta mide 152.…» → True 
+bien 760 · cinco: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 2, y miden 234. No caen debajo de las de ar…» → True 
+bien 760 · seis: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 3, y miden 152. Esta vez cuadran.…» → True 
+bien 760 · fr: «De 480 se quitan 120 de la primera columna y 40 de huecos. Quedan 320, en 3 partes de 106,7. Las col…» → True 
+bien 760 · 480: «En 480 caben 3 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 760 · 300: «En 300 caben 2 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 760 · 200: «En 200 caben 1 columna de 130 como poco. Lo que sobra se reparte, y cada una mide 200.…» → True 
+bien 760 · horario: «Columna 3, el miércoles. Empieza en la fila 2 y ocupa 2.…» → True 
+bien 760 · fila 5: «Columna 3, el miércoles. Empieza en la fila 5 y ocupa 2. No había tantas filas, y la cuadrícula ha a…» → True 
+bien 760 · lunes: «Columna 1, el lunes. Empieza en la fila 2 y ocupa 2. Ese sitio ya era de Iniciación, y se montan. Na…» → True 
+bien 760 · se ve la última → finales 
+bien 760 · plano: «Una columna: todo, uno debajo de otro. El HTML es el mismo en los tres planos: cabecera, menú, clase…» → True 
+bien 760 · izquierda: «Dos columnas. El HTML es el mismo en los tres planos: cabecera, menú, clases y pie, por ese orden.…» → True 
+bien 760 · auto-fit: «Las columnas sin nadie se cierran. Las dos clases se reparten todo, y mide 234 cada una.…» → True 
+bien 760 · auto-fill: «Hay sitio para 4 columnas y solo dos clases. Las otras se quedan vacías, y cada clase mide 111.…» → True 
+bien 760 · static: arriba y hueco → [-60, True] 
+bien 760 · static: «Va donde le toca. top no le hace nada. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 760 · relative: arriba y hueco → [-60, True] 
+bien 760 · relative: «Se dibuja movida, pero guarda su sitio. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 760 · absolute: arriba y hueco → [-120, False] 
+bien 760 · absolute: «Ha dejado su sitio, y lo de debajo ha subido. Se va con la página. Has bajado 120, y la cinta está a…» → True 
+bien sin «otra cosa» → False 
+bien 760 · fixed: arriba y hueco → [0, False] 
+bien 760 · fixed: «Ha dejado su sitio y se queda quieta en la ventana, bajes lo que bajes. Has bajado 120, y la cinta e…» → True 
+bien sin «otra cosa» → False 
+bien 760 · sticky: arriba y hueco → [0, True] 
+bien 760 · sticky: «Guarda su sitio. Al bajar, se pega arriba en cuanto llega. Has bajado 120, y la cinta está a 0 del b…» → True 
+bien sin «otra cosa» → False 
+bien 760 · pila 00:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 01: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 760 · pila 02:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 10:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 11: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 760 · pila 12: y la foto: 10 contra 2. Queda encima el menú. → False 
+bien 760 · pila 20:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 760 · pila 21: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 760 · pila 22: la foto: 9999 contra 2. Queda encima el menú. → False 
+bien 760 · carpeta 0 → [False, 'menu'] 
+bien 760 · carpeta 1 → [True, 'foto'] 
+bien 760 · carpeta 2 → [True, 'foto'] 
+bien 760 · carpeta 3 → [True, 'foto'] 
+bien 760 · capa de arriba → ['foto', 'menu'] 
+bien 760 · y vuelve → foto 
+bien 330 · cortas: «Salen 13 líneas, y en cada una caben unas 26 letras. Son cortas: el ojo no para de saltar.…» → True 
+bien 330 · 55ch: «Salen 8 líneas, y en cada una caben unas 41 letras. Son cortas: el ojo no para de saltar. En tu pant…» → True 
+bien 330 · rem 16: «El navegador pide letra de 16. Con 16px sale de 16; con 1rem, de 16. De momento, iguales.…» → True 
+bien 330 · rem 32: «El navegador pide letra de 32. Con 16px sale de 16; con 1rem, de 32. La primera no ha hecho caso a q…» → True 
+bien 330 · menú: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 10 entre cad…» → True 
+bien 330 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 330 · extremos: «La fila mide 420 y los enlaces, 255 entre todos. Los 165 que sobran van así: 0 delante, 82 entre cad…» → True 
+bien 330 · crecer: «Sobran 180. Se hacen 4 partes de 45, y cada una se lleva las suyas: 2 + 1 + 1. Miden 190, 145 y 145.…» → True 
+bien 330 · nadie: «Las tres miden 100. Sobran 180 píxeles y nadie los quiere: se quedan vacíos.…» → True 
+bien 330 · encoger: «Piden 450 y hay 360. Faltan 90. El tablero cede 60 y el reloj, 30. Quedan en 240 y 120.…» → True 
+bien 330 · tablero no: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 90. Quedan en 300 y 60.…» → True 
+bien 330 · ninguno: «Piden 450 y hay 360. Faltan 90. El tablero cede 0 y el reloj, 0. Quedan en 300 y 150. Aun así, se sa…» → True 
+bien 330 · sobra: «Piden 300 y 150, que son 450. Caben, y nadie se encoge.…» → True 
+bien 330 · correo: «Les has pedido lo mismo, y miden 235 y 95. La primera no baja de lo que mide su palabra más larga.…» → True 
+bien 330 · min-width 0: «Miden 165 y 165, iguales. Pero el correo se sale de la suya.…» → True 
+bien 330 · anywhere: «Miden 165 y 165, iguales. Y el correo se parte cuando no cabe.…» → True 
+bien 330 · tres: «Una fila. Cada tarjeta mide 152.…» → True 
+bien 330 · cinco: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 2, y miden 234. No caen debajo de las de ar…» → True 
+bien 330 · seis: «2 filas. Arriba, cada tarjeta mide 152. En la última hay 3, y miden 152. Esta vez cuadran.…» → True 
+bien 330 · fr: «De 480 se quitan 120 de la primera columna y 40 de huecos. Quedan 320, en 3 partes de 106,7. Las col…» → True 
+bien 330 · 480: «En 480 caben 3 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 330 · 300: «En 300 caben 2 columnas de 130 como poco, con sus huecos de 12. Lo que sobra se reparte, y cada una …» → True 
+bien 330 · 200: «En 200 caben 1 columna de 130 como poco. Lo que sobra se reparte, y cada una mide 200.…» → True 
+bien 330 · horario: «Columna 3, el miércoles. Empieza en la fila 2 y ocupa 2.…» → True 
+bien 330 · fila 5: «Columna 3, el miércoles. Empieza en la fila 5 y ocupa 2. No había tantas filas, y la cuadrícula ha a…» → True 
+bien 330 · lunes: «Columna 1, el lunes. Empieza en la fila 2 y ocupa 2. Ese sitio ya era de Iniciación, y se montan. Na…» → True 
+bien 330 · se ve la última → finales 
+bien 330 · plano: «Una columna: todo, uno debajo de otro. El HTML es el mismo en los tres planos: cabecera, menú, clase…» → True 
+bien 330 · izquierda: «Dos columnas. El HTML es el mismo en los tres planos: cabecera, menú, clases y pie, por ese orden.…» → True 
+bien 330 · auto-fit: «Las columnas sin nadie se cierran. Las dos clases se reparten todo, y mide 234 cada una.…» → True 
+bien 330 · auto-fill: «Hay sitio para 4 columnas y solo dos clases. Las otras se quedan vacías, y cada clase mide 111.…» → True 
+bien 330 · static: arriba y hueco → [-60, True] 
+bien 330 · static: «Va donde le toca. top no le hace nada. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 330 · relative: arriba y hueco → [-60, True] 
+bien 330 · relative: «Se dibuja movida, pero guarda su sitio. Has bajado 120, y la cinta está a -60 del borde.…» → True 
+bien sin «otra cosa» → False 
+bien 330 · absolute: arriba y hueco → [-120, False] 
+bien 330 · absolute: «Ha dejado su sitio, y lo de debajo ha subido. Se va con la página. Has bajado 120, y la cinta está a…» → True 
+bien sin «otra cosa» → False 
+bien 330 · fixed: arriba y hueco → [0, False] 
+bien 330 · fixed: «Ha dejado su sitio y se queda quieta en la ventana, bajes lo que bajes. Has bajado 120, y la cinta e…» → True 
+bien sin «otra cosa» → False 
+bien 330 · sticky: arriba y hueco → [0, True] 
+bien 330 · sticky: «Guarda su sitio. Al bajar, se pega arriba en cuanto llega. Has bajado 120, y la cinta está a 0 del b…» → True 
+bien sin «otra cosa» → False 
+bien 330 · pila 00:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 01: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 330 · pila 02:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 10:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 11: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 330 · pila 12: y la foto: 10 contra 2. Queda encima el menú. → False 
+bien 330 · pila 20:  y la foto: 1 contra 2. Queda encima la foto. → True 
+bien 330 · pila 21: tra 2. Queda encima la cabecera, con su menú. → False 
+bien 330 · pila 22: la foto: 9999 contra 2. Queda encima el menú. → False 
+bien 330 · carpeta 0 → [False, 'menu'] 
+bien 330 · carpeta 1 → [True, 'foto'] 
+bien 330 · carpeta 2 → [True, 'foto'] 
+bien 330 · carpeta 3 → [True, 'foto'] 
+bien 330 · capa de arriba → ['foto', 'menu'] 
+bien 330 · y vuelve → foto 
+
+MAL: 0

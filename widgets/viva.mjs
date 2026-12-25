@@ -1,5 +1,6 @@
 // viva.mjs · Una página viva: su CSS, el resultado de verdad y lo que mide (libro de FrontEnd · AC Institut · anywidget para MyST / Jupyter Book 2)
 // Nada está dibujado: el trozo de página se monta con ese HTML y ese CSS, aislado del resto, y las medidas las da el navegador de quien lee.
+// Con «marco», la página va en un marco propio, con su barra y su html (para rem, fixed, sticky y popover). Con «ve» se enseña ese texto en vez del CSS.
 // En el capítulo: html, css (con huecos {nombre}), base (colores y letra, que no se enseñan), mandos, capas (qué caja se pinta por capas) y lee (qué se cuenta).
 const ESTILOS = `
 .vv{ --acento:#7A1F36; --suave:#F6F0EE; --oscuro:#5A1628; --verde:#0b6b62; --banda:#6B6B6B; --fila:#D4D4D4; --fondo:#F4F4F4; --sub:#333; --tinta:#111;
@@ -15,6 +16,7 @@ const ESTILOS = `
 .vv-dos{ display:grid; grid-template-columns:fit-content(52%) minmax(0,1fr); gap:14px; align-items:stretch; } @container (max-width:600px){ .vv-dos{ grid-template-columns:minmax(0,1fr); } .vv-cod{ order:2; } }
 .vv-cod{ margin:0; background:var(--fondo); border:0; border-radius:8px; padding:12px 14px; font:500 13.5px/1.65 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; color:var(--tinta); } .vv-cod mark{ background:var(--acento); color:#fff; border-radius:3px; padding:0 4px; }
 .vv-esc{ background:var(--fondo); background-image:radial-gradient(#d9d2d4 1px,transparent 1px); background-size:14px 14px; border-radius:8px; padding:14px; overflow:hidden; display:flex; flex-direction:column; justify-content:center; }
+.vv-dos.apila{ grid-template-columns:minmax(0,1fr); } .vv-dos.apila .vv-cod{ order:2; } .vv-esc iframe{ display:block; width:100%; border:1px solid var(--fila); border-radius:6px; background:#fff; }
 .vv-ley{ list-style:none; display:flex; flex-wrap:wrap; gap:6px 18px; margin:0; padding:0; font-size:14px; } .vv-ley li{ display:flex; align-items:center; gap:7px; margin:0; padding:0; } .vv-ley i{ width:15px; height:15px; border:1px solid var(--tinta); flex:none; }
 .vv-narr{ padding:10px 12px; background:var(--suave); min-height:4.6em; } @container (max-width:560px){ .vv-narr{ min-height:7.8em; } }
 `;
@@ -53,18 +55,98 @@ export const LEE = {
     const fuera = Math.round((e.top - y) / k), dentro = Math.round((t.getBoundingClientRect().top - e.top) / k);
     return fuera > 0 ? "El título tiene un margen de 30 por encima. Dentro de la caja no hay **ninguno**: los " + fuera + " píxeles han salido **fuera**, y es la caja entera la que ha bajado." : "Ahora sí. Los 30 del margen se quedan **dentro**, y con el relleno el título está a " + px(dentro) + " del borde.";
   },
+  letra(R) {
+    const [a, b] = R.querySelectorAll("p"), t = x => parseFloat(getComputedStyle(x).fontSize), n = parseFloat(getComputedStyle(R.documentElement).fontSize);
+    return "El navegador pide letra de " + es(n) + ". Con `16px` sale de " + es(t(a)) + "; con `1rem`, de **" + es(t(b)) + "**. " + (n === 16 ? "De momento, iguales." : "La primera **no ha hecho caso** a quien lee.");
+  },
+  linea(R, v) {
+    const p = R.querySelector(".texto"), l = Math.round(p.offsetHeight / parseFloat(getComputedStyle(p).lineHeight)), w = p.style, entera = (w.whiteSpace = "nowrap", w.width = "max-content", w.maxWidth = "none", p.offsetWidth); w.cssText = "";
+    const n = Math.round(p.textContent.length * p.offsetWidth / entera), tope = p.offsetWidth >= p.parentElement.offsetWidth - 1;
+    return "Salen " + l + (l === 1 ? " línea" : " líneas") + ", y en cada una caben unas **" + n + " letras**. " + (n > 75 ? "Son largas: al volver, el ojo se equivoca de línea." : n < 45 ? "Son cortas: el ojo no para de saltar." : "Se leen a gusto.") + (tope ? " En tu pantalla ya no pueden ser más largas." : "") + (+v.alto < 1.3 ? " Y van muy apretadas." : "");
+  },
+  sobra(R) {
+    const f = R.querySelector(".menu"), t = [...f.children], W = f.offsetWidth, s = t.reduce((a, x) => a + x.offsetWidth, 0), a = t[0].offsetLeft - f.offsetLeft, b = t[1].offsetLeft - t[0].offsetLeft - t[0].offsetWidth, u = t[t.length - 1], d = W - (u.offsetLeft - f.offsetLeft) - u.offsetWidth;
+    return "La fila mide " + W + " y los enlaces, " + s + " entre todos. Los " + (W - s) + " que sobran van así: **" + a + "** delante, **" + b + "** entre cada dos y **" + d + "** detrás.";
+  },
+  crece(R, v) {
+    const t = [...R.querySelectorAll(".clase")], w = t.map(x => x.offsetWidth), p = [+v.a, +v.b, +v.c], s = p[0] + p[1] + p[2], L = R.querySelector(".fila").offsetWidth - 300;
+    if (!s) return "Las tres miden 100. Sobran " + L + " píxeles y **nadie los quiere**: se quedan vacíos.";
+    return "Sobran " + L + ". Se hacen **" + s + (s === 1 ? " parte" : " partes") + "** de " + es(L / s) + ", y cada una se lleva las suyas: " + p.join(" + ") + ". Miden **" + w.join(", ").replace(/, (\d+)$/, " y $1") + "**.";
+  },
+  encoge(R, v) {
+    const f = R.querySelector(".fila"), [a, b] = [...f.children].map(x => x.offsetWidth), W = f.offsetWidth, F = 450 - W, s = a + b - W;
+    if (F <= 0) return "Piden 300 y 150, que son 450. Caben, y **nadie se encoge**.";
+    return "Piden 450 y hay " + W + ". Faltan **" + F + "**. El tablero cede " + (300 - a) + " y el reloj, " + (150 - b) + ". Quedan en **" + a + " y " + b + "**." + (s > 0 ? " Aun así, **se salen " + px(s) + "**." : "");
+  },
+  palabra(R) {
+    const [a, b] = R.querySelectorAll(".tarjeta"), sale = a.scrollWidth - a.clientWidth;
+    if (a.offsetWidth !== b.offsetWidth) return "Les has pedido lo mismo, y miden **" + a.offsetWidth + " y " + b.offsetWidth + "**. La primera no baja de lo que mide su palabra más larga.";
+    return "Miden **" + a.offsetWidth + " y " + b.offsetWidth + "**, iguales. " + (sale > 1 ? "Pero el correo **se sale** de la suya." : "Y el correo se parte cuando no cabe.");
+  },
+  baja(R, v) {
+    const t = [...R.querySelectorAll(".clase")].filter(x => x.offsetWidth), F = [...new Set(t.map(x => x.offsetTop))].map(y => t.filter(x => x.offsetTop === y)), u = F[F.length - 1], a = F[0][0].offsetWidth, b = u[0].offsetWidth;
+    return (F.length === 1 ? "Una fila. Cada tarjeta mide " + a + "." : F.length + " filas. Arriba, cada tarjeta mide " + a + ". En la última hay " + u.length + ", y miden **" + b + "**. " + (Math.abs(a - b) < 2 ? "Esta vez cuadran." : "**No caen debajo** de las de arriba."));
+  },
+  fr(R, v) {
+    const f = R.querySelector(".clases"), w = [...f.children].map(x => x.offsetWidth), s = +v.a + +v.b, L = f.offsetWidth - 160;
+    return "De " + f.offsetWidth + " se quitan 120 de la primera columna y 40 de huecos. Quedan **" + L + "**, en " + s + " partes de " + es(L / s) + ". Las columnas miden **" + w[0] + ", " + w[1] + " y " + w[2] + "**.";
+  },
+  caben(R, v) {
+    const f = R.querySelector(".clases"), n = getComputedStyle(f).gridTemplateColumns.split(" ").length, w = f.firstElementChild.offsetWidth;
+    return "En " + v.ancho + " caben **" + n + (n === 1 ? " columna" : " columnas") + "** de " + v.min + " como poco" + (n > 1 ? ", con sus huecos de 12" : "") + ". Lo que sobra se reparte, y cada una mide **" + w + "**.";
+  },
+  plano(R) {
+    const f = R.querySelector(".pagina"), n = getComputedStyle(f).gridTemplateColumns.split(" ").length;
+    return (n === 1 ? "Una columna: todo, uno debajo de otro. " : "Dos columnas. ") + "El HTML es **el mismo** en los tres planos: cabecera, menú, clases y pie, por ese orden.";
+  },
+  horario(R, v) {
+    const n = getComputedStyle(R.querySelector(".horario")).gridTemplateRows.split(" ").length, d = +v.dia, h = +v.fila, D = ["lunes", "martes", "miércoles", "jueves", "viernes"][d - 1], choca = d === 1 && h <= 3;
+    return "Columna " + d + ", el " + D + ". Empieza en la fila " + h + " y ocupa " + v.dura + "." + (n > 5 ? " No había tantas filas, y la cuadrícula **ha añadido una**." : "") + (choca ? " Ese sitio ya era de Iniciación, y **se montan**. Nadie se queja." : "");
+  },
+  vacias(R, v) {
+    const c = getComputedStyle(R.querySelector(".clases")).gridTemplateColumns.split(" ").map(parseFloat), n = c.filter(x => x > 0).length, w = R.querySelector(".clase").offsetWidth;
+    return n > 2 ? "Hay sitio para " + n + " columnas y solo dos clases. Las otras se quedan **vacías**, y cada clase mide " + w + "." : "Las columnas sin nadie **se cierran**. Las dos clases se reparten todo, y mide " + w + " cada una.";
+  },
+  sitio(R, v) {
+    const x = R.querySelector(".cinta"), y = Math.round(x.getBoundingClientRect().top), s = Math.round(R.scrollingElement.scrollTop), k = getComputedStyle(x).position, hueco = x.nextElementSibling.offsetTop - x.previousElementSibling.offsetTop - x.previousElementSibling.offsetHeight > 30;
+    return ({ static: "Va donde le toca. `top` no le hace **nada**.", relative: "Se dibuja movida, pero **guarda su sitio**.", absolute: "**Ha dejado su sitio**, y lo de debajo ha subido. Se va con la página.", fixed: "**Ha dejado su sitio** y se queda quieta en la ventana, bajes lo que bajes.", sticky: "**Guarda su sitio**. Al bajar, se pega arriba en cuanto llega." })[k] + " Has bajado " + s + ", y la cinta está a " + y + " del borde." + (hueco === (k === "absolute" || k === "fixed") ? " (Tu navegador hace otra cosa con el hueco.)" : "");
+  },
+  pila(R, v) {
+    const c = R.querySelector(".cabecera"), z = x => getComputedStyle(x).zIndex, zc = z(c), zm = +z(R.querySelector(".menu")), zf = +z(R.querySelector(".foto"));
+    if (zc === "auto") return "La cabecera no es una carpeta. Se comparan el menú y la foto: " + zm + " contra " + zf + ". Queda encima **" + (zm > zf ? "el menú" : "la foto") + "**.";
+    return "La cabecera es una carpeta, y el " + zm + " del menú **solo cuenta dentro de ella**. Fuera se comparan la cabecera y la foto: " + zc + " contra " + zf + ". Queda encima **" + (+zc > zf ? "la cabecera, con su menú" : "la foto") + "**.";
+  },
+  grupo(R) {
+    const c = getComputedStyle(R.querySelector(".tarjeta")), g = c.opacity < 1 || c.transform !== "none" || c.isolation === "isolate";
+    return g ? "Esa línea hace que la tarjeta sea una **carpeta**. El 9999 se queda dentro, y la foto lo tapa." : "La tarjeta no es una carpeta. El menú se compara con la foto, 9999 contra 1, y **queda encima**.";
+  },
+  capa(R, v) {
+    const m = R.querySelector(".menu"), p = v.modo === "popover";
+    if (p !== m.hasAttribute("popover")) { if (p) { m.setAttribute("popover", "manual"); m.showPopover(); } else m.removeAttribute("popover"); }
+    return p ? "El menú está en la **capa de arriba**: fuera de la tarjeta, por encima de la foto y sin que nadie lo recorte." : "La tarjeta corta lo que se le sale, y la foto tapa lo demás. El 9999 **no sirve de nada**.";
+  },
 };
 const MEMO = new Map();
 function render({ model, el }) {
   const g = k => model.get(k), T = g("titulo"), M = g("mandos") || [], V = MEMO.get(T) || Object.fromEntries(M.map(m => [m.nombre, m.valor])); MEMO.set(T, V);
   el.innerHTML = "<style>" + ESTILOS + '</style><div class="vv"><div class="vv-cab"><span class="vv-tit"></span><span class="vv-etq"></span></div><p class="vv-idea"></p><div class="vv-man">' + M.map((m, i) => m.opciones
     ? '<div class="vv-ops" role="group" data-i="' + i + '">' + m.opciones.map(o => '<button type="button" data-v="' + esc(o[0]) + '">' + esc(o[1]) + "</button>").join("") + "</div>"
-    : '<label class="vv-des">' + esc(m.texto) + ': <b></b><input type="range" data-i="' + i + '" min="' + m.min + '" max="' + m.max + '" step="' + (m.paso || 1) + '"></label>').join("") + '</div><div class="vv-dos"><pre class="vv-cod"></pre><div class="vv-esc"><div class="vv-caj"></div></div></div>' + (g("capas") ? '<ul class="vv-ley">' + Object.entries(TONO).map(([k, t]) => '<li><i style="background:' + t + '"></i><span data-k="' + k + '"></span></li>').join("") + "</ul>" : "") + '<p class="vv-narr" aria-live="polite"></p></div>';
+    : '<label class="vv-des">' + esc(m.texto) + ': <b></b><input type="range" data-i="' + i + '" min="' + m.min + '" max="' + m.max + '" step="' + (m.paso || 1) + '"></label>').join("") + '</div><div class="vv-dos' + (g("ancho") ? " apila" : "") + '"><pre class="vv-cod"></pre><div class="vv-esc"><div class="vv-caj"></div></div></div>' + (g("capas") ? '<ul class="vv-ley">' + Object.entries(TONO).map(([k, t]) => '<li><i style="background:' + t + '"></i><span data-k="' + k + '"></span></li>').join("") + "</ul>" : "") + '<p class="vv-narr" aria-live="polite"></p></div>';
   const q = s => el.querySelector(s), E = q(".vv-esc"), C = q(".vv-caj"), L = g("lienzo");
   q(".vv-tit").textContent = T; q(".vv-etq").textContent = g("etiqueta") || ""; q(".vv-idea").innerHTML = md(g("idea") || "");
-  const R = C.attachShadow({ mode: "open" }), pon = (t, f) => t.replace(/\{(\w+)\}/g, (x, k) => (k in V ? f(V[k]) : x));
-  R.innerHTML = "<style>:host{all:initial;display:block}.hoja{position:relative;font:16px/1.4 Arimo,'Liberation Sans',Arial,sans-serif;color:#111;" + (L ? "width:" + L + "px;transform-origin:0 0;" : "") + "}" + (g("base") || "") + '</style><style></style><div class="hoja">' + g("html") + "</div>";
-  const css = R.querySelectorAll("style")[1], H = R.querySelector(".hoja"), cuenta = M.find(m => m.cuenta), todos = cuenta ? [...H.querySelectorAll(cuenta.cuenta)] : [];
+  const pon = (t, f) => t.replace(/\{(\w+)\}/g, (x, k) => (k in V ? f(V[k]) : x)), cuenta = M.find(m => m.cuenta), ve = g("ve") || g("css"), letra = "font:16px/1.4 Arimo,'Liberation Sans',Arial,sans-serif;color:#111;";
+  let R, css, H, todos = [];
+  const lista = x => { R = x; css = R.querySelectorAll("style")[1]; H = R.querySelector(".hoja"); todos = cuenta ? [...H.querySelectorAll(cuenta.cuenta)] : []; };
+  const cuerpo = (raiz, hoja) => "<style>" + raiz + ".hoja{" + hoja + "}" + (g("base") || "") + "</style><style></style>";
+  if (g("marco")) {
+    const f = document.createElement("iframe"); f.title = T; f.style.height = g("marco") + "px"; C.append(f);
+    f.onload = () => { lista(f.contentDocument); f.contentWindow.addEventListener("scroll", cuenta_, { passive: true }); pinta(); };
+    f.srcdoc = '<!doctype html><html lang="es"><head>' + cuerpo("body{margin:0;" + letra + "}", "") + '</head><body><div class="hoja">' + g("html") + "</div></body></html>";
+  } else {
+    const o = C.attachShadow({ mode: "open" });
+    o.innerHTML = cuerpo(":host{all:initial;display:block}", "position:relative;" + letra + (L ? "width:" + L + "px;transform-origin:0 0;" : "")) + '<div class="hoja">' + g("html") + "</div>"; lista(o);
+  }
+  function cuenta_() { q(".vv-narr").innerHTML = md(LEE[g("lee")](R, V)); }
   function capas() {
     H.querySelectorAll(".vv-capa").forEach(x => x.remove()); const x = H.querySelector(g("capas")), m = mide(x), X = x.offsetLeft, Y = x.offsetTop;
     const pinta = (k, l, t, w, h) => { const d = document.createElement("div"); d.className = "vv-capa"; d.style.cssText = "position:absolute;z-index:-1;left:" + l + "px;top:" + t + "px;width:" + w + "px;height:" + h + "px;background:" + TONO[k]; H.append(d); };
@@ -74,11 +156,12 @@ function render({ model, el }) {
     const n = { margen: "Margen: " + es(m.marginLeft), borde: "Borde: " + es(m.borderLeft), relleno: "Relleno: " + es(m.paddingLeft), contenido: "Contenido: " + es(m.dentro) + " de ancho" }; for (const k in n) q('[data-k="' + k + '"]').textContent = n[k];
   }
   function pinta() {
-    M.forEach((m, i) => { if (m.opciones) el.querySelectorAll('.vv-ops[data-i="' + i + '"] button').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === String(V[m.nombre]))); else { const x = q('input[data-i="' + i + '"]'); x.value = V[m.nombre]; x.previousElementSibling.textContent = V[m.nombre] + (m.unidad || ""); } });
-    css.textContent = pon(g("css"), v => v); q(".vv-cod").innerHTML = g("css").split(/(\{\w+\})/).map(s => { const k = s.slice(1, -1); return /^\{\w+\}$/.test(s) && k in V ? "<mark>" + esc(V[k]) + "</mark>" : esc(s); }).join("");
+    M.forEach((m, i) => { if (m.opciones) el.querySelectorAll('.vv-ops[data-i="' + i + '"] button').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === String(V[m.nombre]))); else { const x = q('input[data-i="' + i + '"]'); x.value = V[m.nombre]; x.previousElementSibling.textContent = String(V[m.nombre]).replace(".", ",") + (m.unidad || ""); } });
+    if (H) css.textContent = pon(g("css"), v => v); q(".vv-cod").innerHTML = ve.split(/(\{\w+\})/).map(s => { const k = s.slice(1, -1); return /^\{\w+\}$/.test(s) && k in V ? "<mark>" + esc(V[k]) + "</mark>" : esc(s); }).join("");
+    if (!H) return;
     if (cuenta) todos.forEach((x, i) => { x.style.display = i < V[cuenta.nombre] ? "" : "none"; });
     if (L) { const p = E.clientWidth - 28, k = Math.min(1, p / L); H.style.transform = k < 1 ? "scale(" + k + ")" : ""; C.style.width = L * k + "px"; C.style.margin = "0 auto"; C.style.height = H.offsetHeight * k + "px"; }
-    if (g("capas")) capas(); q(".vv-narr").innerHTML = md(LEE[g("lee")](R, V));
+    if (g("capas")) capas(); cuenta_();
   }
   el.querySelectorAll("input").forEach(x => x.oninput = () => { V[M[x.dataset.i].nombre] = +x.value; pinta(); });
   el.querySelectorAll(".vv-ops button").forEach(b => b.onclick = () => { V[M[b.parentElement.dataset.i].nombre] = b.dataset.v; pinta(); });
