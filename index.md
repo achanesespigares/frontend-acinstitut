@@ -58,3 +58,9 @@ Si empiezas de cero: [cómo leer este libro](capitulos/00-como-leer.md).
 25. [React, con lo que ya sabes](capitulos/25-react.md)
 26. [Vue, Svelte, Astro…](capitulos/26-cual.md)
 27. [Pedírsela a una IA](capitulos/27-pedirsela.md)
+
+:::{note} Cómo citar este libro
+Chanes Espigares, A. (2026). *Mirar y ver · FrontEnd · cómo piensa una página* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25641645](https://zenodo.org/records/25641645)
+
+Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25641644](https://zenodo.org/records/25641644), que lleva siempre a la última.
+:::
